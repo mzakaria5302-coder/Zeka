@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -13,6 +14,10 @@
       --gold: #f5c542;
       --text: #ffffff;
       --muted: #cbd5e1;
+      --icon-bg: linear-gradient(165deg, #fbf6e8 0%, #efe2be 48%, #d4b46a 100%);
+      --icon-border: #c59b38;
+      --gk-bg: linear-gradient(165deg, #16324f 0%, #0f4c5c 52%, #132a4a 100%);
+      --gk-border: #38bdf8;
     }
 
     * {
@@ -33,6 +38,33 @@
       justify-content: center;
       align-items: center;
       padding: 12px;
+    }
+
+    @keyframes cardPopOut {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.92);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-3px) scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes playerEmergence {
+      0% {
+        transform: translateY(10px) scale(0.94);
+      }
+      65% {
+        transform: translateY(-6px) scale(1.06);
+      }
+      100% {
+        transform: translateY(-4px) scale(1.03);
+      }
     }
 
     .screen {
@@ -76,11 +108,11 @@
     }
 
     .goats-box {
-      margin-top: 44px;
+      margin-top: 48px;
       background: var(--tile-grad);
       border: 2px solid rgba(255, 255, 255, 0.35);
       border-radius: 18px;
-      padding: 86px 12px 14px;
+      padding: 88px 12px 14px;
       position: relative;
       text-align: center;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
@@ -89,73 +121,84 @@
 
     .trio {
       position: absolute;
-      top: -48px;
+      top: -54px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       width: 100%;
+      overflow: visible;
     }
 
     .g-card {
-      width: 104px;
-      border-radius: 12px;
-      padding: 6px 5px;
-      background: linear-gradient(160deg, #991b1b, #450a0a);
-      border: 2px solid var(--gold);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      width: 108px;
+      border-radius: 14px 14px 10px 10px;
+      padding: 6px 5px 7px;
+      background: var(--icon-bg);
+      color: #1e293b;
+      border: 2px solid var(--icon-border);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
       transition: transform 0.2s ease;
+      position: relative;
+      overflow: visible;
+      animation: cardPopOut 0.45s ease both;
     }
 
     .g-card.mid {
-      width: 118px;
+      width: 120px;
       transform: translateY(-9px);
       z-index: 2;
     }
 
     .g-card:hover {
-      transform: translateY(-13px) scale(1.03);
+      transform: translateY(-14px) scale(1.03);
     }
 
     .g-ovr {
       font-size: 1.15rem;
       font-weight: 900;
-      color: var(--gold);
+      color: #78350f;
       line-height: 1;
     }
 
     .g-pos {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #fde68a;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #92400e;
     }
 
     .g-avatar {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      margin: 4px auto;
-      background: #1e293b;
-      border: 1.5px solid var(--gold);
+      width: 64px;
+      height: 66px;
+      margin: -14px auto 2px;
+      position: relative;
+      z-index: 3;
       display: grid;
-      place-items: center;
+      place-items: end center;
       font-weight: 900;
-      font-size: 0.9rem;
-      color: #fde68a;
-      overflow: hidden;
+      font-size: 0.92rem;
+      color: #78350f;
+      overflow: visible;
+      animation: playerEmergence 0.55s ease both;
     }
 
     .g-avatar img {
-      width: 100%;
-      height: 100%;
+      width: 64px;
+      height: 74px;
       object-fit: cover;
+      object-position: 50% 14%;
+      border-radius: 12px 12px 6px 6px;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.45));
     }
 
     .g-name {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 900;
+      color: #1e293b;
+      border-top: 1px solid rgba(120, 53, 15, 0.25);
+      padding-top: 2px;
     }
 
     .goats-label {
@@ -352,19 +395,19 @@
     .pitch {
       position: relative;
       border-radius: 16px;
-      padding: 14px 8px;
+      padding: 18px 8px;
       border: 2px solid rgba(255, 255, 255, 0.45);
       background:
         repeating-linear-gradient(
           to bottom,
-          rgba(21, 128, 61, 0.65) 0px,
-          rgba(21, 128, 61, 0.65) 44px,
-          rgba(22, 101, 52, 0.72) 44px,
-          rgba(22, 101, 52, 0.72) 88px
+          rgba(21, 128, 61, 0.68) 0px,
+          rgba(21, 128, 61, 0.68) 44px,
+          rgba(22, 101, 52, 0.76) 44px,
+          rgba(22, 101, 52, 0.76) 88px
         );
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 18px;
       box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35);
     }
 
@@ -373,49 +416,74 @@
       justify-content: space-around;
       align-items: flex-start;
       gap: 6px;
+      overflow: visible;
     }
 
     .slot-box {
       flex: 1;
       max-width: 112px;
-      background: rgba(15, 23, 42, 0.86);
-      border: 1.5px solid var(--gold);
-      border-radius: 12px;
+      background: var(--icon-bg);
+      color: #1e293b;
+      border: 2px solid var(--icon-border);
+      border-radius: 12px 12px 9px 9px;
       padding: 6px 5px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
+      position: relative;
+      overflow: visible;
+      animation: cardPopOut 0.4s ease both;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .slot-box.gk-slot {
+      background: var(--gk-bg);
+      color: #f8fafc;
+      border-color: var(--gk-border);
     }
 
     .slot-badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 900;
-      color: var(--gold);
-      background: rgba(245, 197, 66, 0.14);
+      color: #78350f;
+      background: rgba(255, 255, 255, 0.55);
       padding: 1px 7px;
       border-radius: 999px;
     }
 
+    .slot-box.gk-slot .slot-badge {
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.22);
+    }
+
     .slot-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #1e293b;
-      border: 1.5px solid #fde68a;
+      width: 48px;
+      height: 50px;
+      margin-top: -12px;
+      position: relative;
+      z-index: 3;
       display: grid;
-      place-items: center;
+      place-items: end center;
       font-weight: 900;
       font-size: 0.82rem;
-      color: #fde68a;
-      overflow: hidden;
+      color: #78350f;
+      overflow: visible;
+      animation: playerEmergence 0.5s ease both;
+    }
+
+    .slot-box.gk-slot .slot-avatar {
+      color: #e0f2fe;
     }
 
     .slot-avatar img {
-      width: 100%;
-      height: 100%;
+      width: 48px;
+      height: 56px;
       object-fit: cover;
+      object-position: 50% 14%;
+      border-radius: 10px 10px 5px 5px;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
     }
 
     .slot-name {
@@ -444,19 +512,31 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
+      gap: 14px;
+      padding-top: 8px;
     }
 
     .fut-card {
-      background: linear-gradient(160deg, #991b1b, #1e1b4b);
-      border: 1.5px solid var(--gold);
-      border-radius: 14px;
-      padding: 10px 8px;
+      background: var(--icon-bg);
+      color: #1e293b;
+      border: 2px solid var(--icon-border);
+      border-radius: 15px 15px 11px 11px;
+      padding: 8px 8px 9px;
       text-align: center;
       display: flex;
       flex-direction: column;
       gap: 4px;
+      position: relative;
+      overflow: visible;
+      animation: cardPopOut 0.42s ease both;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .fut-card.gk-card {
+      background: var(--gk-bg);
+      color: #f8fafc;
+      border-color: var(--gk-border);
     }
 
     .fut-top {
@@ -465,28 +545,39 @@
       align-items: center;
       font-weight: 900;
       font-size: 0.85rem;
-      color: var(--gold);
+      color: #78350f;
+    }
+
+    .fut-card.gk-card .fut-top {
+      color: #7dd3fc;
     }
 
     .fut-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      margin: 2px auto;
-      background: #0f172a;
-      border: 1.5px solid var(--gold);
+      width: 68px;
+      height: 72px;
+      margin: -16px auto 2px;
+      position: relative;
+      z-index: 3;
       display: grid;
-      place-items: center;
+      place-items: end center;
       font-weight: 900;
       font-size: 1rem;
-      color: #fde68a;
-      overflow: hidden;
+      color: #78350f;
+      overflow: visible;
+      animation: playerEmergence 0.52s ease both;
+    }
+
+    .fut-card.gk-card .fut-avatar {
+      color: #e0f2fe;
     }
 
     .fut-avatar img {
-      width: 100%;
-      height: 100%;
+      width: 68px;
+      height: 80px;
       object-fit: cover;
+      object-position: 50% 14%;
+      border-radius: 14px 14px 6px 6px;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.45));
     }
 
     .fut-name {
@@ -499,14 +590,19 @@
 
     .fut-nation {
       font-size: 0.74rem;
-      color: #e2e8f0;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .fut-card.gk-card .fut-nation {
+      color: #cbd5e1;
     }
 
     .fut-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 2px;
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(15, 23, 42, 0.88);
       border-radius: 8px;
       padding: 5px;
       font-size: 0.72rem;
@@ -691,52 +787,4 @@
       { id: "p-1", name: "Lionel Messi", ovr: 96, pos: "RW", nation: "🇦🇷 Argentina", club: "FC Barcelona", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_WC2022.jpg", price: 1500000, pac: 94, sho: 94, pas: 97, dri: 99 },
       { id: "p-2", name: "Cristiano Ronaldo (2008)", ovr: 96, pos: "ST", nation: "🇵🇹 Portugal", club: "Manchester Utd", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_-_Celtic_2008.jpg", price: 1550000, pac: 95, sho: 98, pas: 88, dri: 97 },
       { id: "p-3", name: "Neymar Jr (2011)", ovr: 95, pos: "LW", nation: "🇧🇷 Brazil", club: "Santos FC", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Neymar_Santos_2011.jpg", price: 1250000, pac: 94, sho: 93, pas: 94, dri: 97 },
-      { id: "p-4", name: "Kylian Mbappé", ovr: 91, pos: "ST", nation: "🇫🇷 France", club: "Real Madrid", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Kylian_Mbappe_-_France_v_Senegal_-_16_June_2026.jpg", price: 820000, pac: 97, sho: 90, pas: 81, dri: 92 },
-      { id: "p-5", name: "Erling Haaland", ovr: 91, pos: "ST", nation: "🇳🇴 Norway", club: "Manchester City", img: "", price: 760000, pac: 89, sho: 93, pas: 66, dri: 80 },
-      { id: "p-6", name: "Mohamed Salah", ovr: 89, pos: "RW", nation: "🇪🇬 Egypt", club: "Liverpool", img: "", price: 520000, pac: 89, sho: 87, pas: 82, dri: 88 },
-      { id: "p-7", name: "Vinícius Jr", ovr: 90, pos: "LW", nation: "🇧🇷 Brazil", club: "Real Madrid", img: "", price: 640000, pac: 95, sho: 84, pas: 81, dri: 91 },
-      { id: "p-8", name: "Jude Bellingham", ovr: 90, pos: "CAM", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 England", club: "Real Madrid", img: "", price: 610000, pac: 81, sho: 87, pas: 83, dri: 88 }
-    ];
-
-    const FIRST_NAMES = ["Lucas", "Mateo", "Thiago", "Enzo", "Julián", "Pedri", "Gavi", "Lamine", "Bukayo", "Martin", "Declan", "Florian", "Jamal", "Rafael", "Bruno", "Federico", "Lautaro", "Viktor", "Cole", "Phil"];
-    const LAST_NAMES = ["Silva", "Santos", "Fernandes", "Alvarez", "Martinez", "Saka", "Odegaard", "Rice", "Wirtz", "Musiala", "Leao", "Dias", "Chiesa", "Isak", "Palmer", "Foden", "Saliba", "Hakimi", "Torres", "Gomez"];
-    const NATIONS = ["🇧🇷 Brazil", "🇦🇷 Argentina", "🇫🇷 France", "🇪🇸 Spain", "🏴󠁧󠁢󠁥󠁮󠁧󠁿 England", "🇵🇹 Portugal", "🇩🇪 Germany", "🇮🇹 Italy", "🇳🇱 Netherlands", "🇪🇬 Egypt", "🇲🇦 Morocco", "🇳🇴 Norway"];
-    const CLUBS = ["Real Madrid", "FC Barcelona", "Manchester City", "Liverpool", "Arsenal", "Bayern Munich", "Inter Milan", "PSG", "AC Milan", "Juventus"];
-    const POSITIONS = ["ST", "LW", "RW", "CAM", "CM", "CDM", "LB", "CB", "RB", "GK"];
-
-    const FORMATIONS = {
-      "4-4-2": [
-        ["ST1", "ST2"],
-        ["LM", "CM1", "CM2", "RM"],
-        ["LB", "CB1", "CB2", "RB"],
-        ["GK"]
-      ],
-      "4-3-3": [
-        ["LW", "ST", "RW"],
-        ["CM1", "CDM", "CM2"],
-        ["LB", "CB1", "CB2", "RB"],
-        ["GK"]
-      ],
-      "4-2-3-1": [
-        ["ST"],
-        ["LAM", "CAM", "RAM"],
-        ["CDM1", "CDM2"],
-        ["LB", "CB1", "CB2", "RB"],
-        ["GK"]
-      ],
-      "3-5-2": [
-        ["ST1", "ST2"],
-        ["LM", "CM1", "CAM", "CM2", "RM"],
-        ["CB1", "CB2", "CB3"],
-        ["GK"]
-      ],
-      "5-3-2": [
-        ["ST1", "ST2"],
-        ["CM1", "CM2", "CM3"],
-        ["LWB", "CB1", "CB2", "CB3", "RWB"],
-        ["GK"]
-      ]
-    };
-
-    function normalizeSlotPos(slot) {
-      const clean = slot.replace(/\d+$/, 
+      { id: "p-4", name: "Kylian Mbappé", ovr: 91, pos: "ST", nation: "🇫🇷 France", club: "Real Madrid", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Kylian_Mbappe_-_France_v_Senegal_-_16_June_202
