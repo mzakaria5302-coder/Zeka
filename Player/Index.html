@@ -1,1 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لاعبو قارة أفريقيا ودولهم</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background-color: #f4f6f9;
+      color: #1e293b;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    h1 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.6rem;
+      color: #0f172a;
+    }
+
+    p.subtitle {
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    input, select {
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background-color: #fff;
+      color: #0f172a;
+    }
+
+    input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    select {
+      min-width: 180px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      text-align: right;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background-color: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 24px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>لاعبو قارة أفريقيا ودولهم</h1>
+    <p class="subtitle">قائمة تفاعلية مع إمكانية البحث بالاسم أو التصفية حسب الدولة</p>
+
+    <div class="controls">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="ابحث باسم اللاعب أو المركز..."
+        aria-label="ابحث باسم اللاعب"
+      />
+      <select id="countryFilter" aria-label="تصفية حسب الدولة">
+        <option value="">كل الدول</option>
+      </select>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>اسم اللاعب</th>
+          <th>الدولة</th>
+          <th>المركز</th>
+        </tr>
+      </thead>
+      <tbody id="playersTableBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const africanPlayers = [
+      { name: "Mohamed Salah", country: "Egypt", position: "Forward" },
+      { name: "Achraf Hakimi", country: "Morocco", position: "Defender" },
+      { name: "Victor Osimhen", country: "Nigeria", position: "Forward" },
+      { name: "Sadio Mané", country: "Senegal", position: "Forward" },
+      { name: "Riyad Mahrez", country: "Algeria", position: "Forward" },
+      { name: "Thomas Partey", country: "Ghana", position: "Midfielder" },
+      { name: "Yves Bissouma", country: "Mali", position: "Midfielder" },
+      { name: "Serhou Guirassy", country: "Guinea", position: "Forward" },
+      { name: "André Onana", country: "Cameroon", position: "Goalkeeper" },
+      { name: "Sébastien Haller", country: "Ivory Coast", position: "Forward" },
+      { name: "Percy Tau", country: "South Africa", position: "Forward" },
+      { name: "Youssef Msakni", country: "Tunisia", position: "Midfielder" }
+    ];
+
+    const searchInput = document.getElementById("searchInput");
+    const countryFilter = document.getElementById("countryFilter");
+    const tableBody = document.getElementById("playersTableBody");
+
+    // تعبئة قائمة الدول تلقائيًا بدون تكرار
+    const countries = [...new Set(africanPlayers.map(p => p.country))].sort();
+    countries.forEach(country => {
+      const option = document.createElement("option");
+      option.value = country;
+      option.textContent = country;
+      countryFilter.appendChild(option);
+    });
+
+    function renderPlayers() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedCountry = countryFilter.value;
+
+      const filtered = africanPlayers.filter(player => {
+        const matchesCountry = !selectedCountry || player.country === selectedCountry;
+        const matchesQuery =
+          !query ||
+          player.name.toLowerCase().includes(query) ||
+          player.position.toLowerCase().includes(query) ||
+          player.country.toLowerCase().includes(query);
+        return matchesCountry && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="4" class="empty">لا توجد نتائج مطابقة.</td></tr>`;
+        return;
+      }
+
+      tableBody.innerHTML = filtered
+        .map(
+          (player, index) => `
+          <tr>
+            <td>${index + 1}</td>
+            <td><strong>${player.name}</strong></td>
+            <td><span class="badge">${player.country}</span></td>
+            <td>${player.position}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    searchInput.addEventListener("input", renderPlayers);
+    countryFilter.addEventListener("change", renderPlayers);
+
+    renderPlayers();
+  </script>
+</body>
+</html>
 
