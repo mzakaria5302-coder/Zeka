@@ -13,9 +13,9 @@
       --gold: #f5c542;
       --text: #ffffff;
       --muted: #cbd5e1;
-      --icon-bg: linear-gradient(165deg, #fbf6e8 0%, #efe2be 48%, #d4b46a 100%);
-      --icon-border: #c59b38;
-      --gk-bg: linear-gradient(165deg, #16324f 0%, #0f4c5c 52%, #132a4a 100%);
+      --icon-bg: linear-gradient(165deg, #fffdf7 0%, #f5e6be 52%, #dfb65b 100%);
+      --icon-border: #d4a13a;
+      --gk-bg: linear-gradient(165deg, #0f2942 0%, #0e5a6d 55%, #16325b 100%);
       --gk-border: #38bdf8;
     }
 
@@ -63,6 +63,21 @@
       }
       100% {
         transform: translateY(-6px) scale(1.04);
+      }
+    }
+
+    @keyframes deployFromCenter {
+      0% {
+        opacity: 0;
+        transform: translate(var(--start-x, 0px), var(--start-y, 0px)) scale(0.45);
+      }
+      72% {
+        opacity: 1;
+        transform: translate(0px, -4px) scale(1.04);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(0px, 0px) scale(1);
       }
     }
 
@@ -367,8 +382,8 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      background: linear-gradient(135deg, rgba(30, 58, 138, 0.75), rgba(15, 118, 110, 0.75));
-      border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 64, 175, 0.85));
+      border: 1.5px solid #38bdf8;
       border-radius: 12px;
       padding: 10px;
       text-align: center;
@@ -377,12 +392,12 @@
     .squad-stat-val {
       font-size: 1.35rem;
       font-weight: 900;
-      color: var(--gold);
+      color: #fde047;
     }
 
     .squad-stat-lbl {
       font-size: 0.75rem;
-      color: var(--muted);
+      color: #e2e8f0;
       font-weight: 700;
     }
 
@@ -391,8 +406,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid rgba(245, 197, 66, 0.35);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 12px;
       padding: 10px 12px;
       flex-wrap: wrap;
@@ -407,21 +422,23 @@
 
     .pitch {
       position: relative;
-      border-radius: 16px;
-      padding: 22px 8px 18px;
-      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-radius: 18px;
+      padding: 24px 8px 20px;
+      border: 2px solid rgba(255, 255, 255, 0.55);
       background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.14) 0 54px, transparent 55px),
+        linear-gradient(to bottom, transparent 49.6%, rgba(255, 255, 255, 0.28) 49.6%, rgba(255, 255, 255, 0.28) 50.4%, transparent 50.4%),
         repeating-linear-gradient(
           to bottom,
-          rgba(21, 128, 61, 0.68) 0px,
-          rgba(21, 128, 61, 0.68) 44px,
-          rgba(22, 101, 52, 0.76) 44px,
-          rgba(22, 101, 52, 0.76) 88px
+          rgba(13, 148, 136, 0.72) 0px,
+          rgba(13, 148, 136, 0.72) 44px,
+          rgba(15, 118, 110, 0.82) 44px,
+          rgba(15, 118, 110, 0.82) 88px
         );
       display: flex;
       flex-direction: column;
-      gap: 22px;
-      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35);
+      gap: 20px;
+      box-shadow: inset 0 0 34px rgba(2, 6, 23, 0.45);
     }
 
     .pitch-line {
@@ -432,9 +449,19 @@
       overflow: visible;
     }
 
-    .slot-box {
+    .slot-wrapper {
       flex: 1;
       max-width: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      animation: deployFromCenter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--delay, 0ms);
+    }
+
+    .slot-box {
+      width: 100%;
       background: var(--icon-bg);
       color: #1e293b;
       border: 2px solid var(--icon-border);
@@ -447,8 +474,7 @@
       gap: 3px;
       position: relative;
       overflow: visible;
-      animation: cardPopOut 0.4s ease both;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 7px 15px rgba(0, 0, 0, 0.48);
     }
 
     .slot-box.gk-slot {
@@ -457,18 +483,18 @@
       border-color: var(--gk-border);
     }
 
-    .slot-badge {
-      font-size: 0.7rem;
+    .slot-pos-pill {
+      width: 100%;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border: 1px solid rgba(191, 219, 254, 0.55);
+      border-radius: 7px;
+      padding: 2px 6px;
+      font-size: 0.68rem;
       font-weight: 900;
-      color: #78350f;
-      background: rgba(255, 255, 255, 0.55);
-      padding: 1px 7px;
-      border-radius: 999px;
-    }
-
-    .slot-box.gk-slot .slot-badge {
-      color: #e0f2fe;
-      background: rgba(56, 189, 248, 0.22);
+      letter-spacing: 0.4px;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.4);
     }
 
     .slot-avatar {
@@ -483,7 +509,8 @@
       font-size: 0.82rem;
       color: #78350f;
       overflow: visible;
-      animation: playerEmergence 0.5s ease both;
+      animation: playerEmergence 0.55s ease both;
+      animation-delay: var(--delay, 0ms);
     }
 
     .slot-box.gk-slot .slot-avatar {
@@ -653,7 +680,7 @@
     }
 
     .btn-blue {
-      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: #fff;
     }
 
@@ -845,6 +872,13 @@
     const POSITIONS = ["ST", "LW", "RW", "CAM", "CM", "CDM", "LB", "CB", "RB", "GK"];
 
     const FORMATIONS = {
+      "3-4-1-2": [
+        ["ST1", "ST2"],
+        ["CAM"],
+        ["LM", "CM1", "CM2", "RM"],
+        ["CB1", "CB2", "CB3"],
+        ["GK"]
+      ],
       "4-4-2": [
         ["ST1", "ST2"],
         ["LM", "CM1", "CM2", "RM"],
@@ -889,7 +923,7 @@
     }
 
     function getFormationSlots(formationName) {
-      const rows = FORMATIONS[formationName] || FORMATIONS["4-4-2"];
+      const rows = FORMATIONS[formationName] || FORMATIONS["3-4-1-2"];
       return rows.flat();
     }
 
@@ -928,11 +962,12 @@
 
     const PLAYERS_DB = generatePlayers();
     const PLAYER_MAP = new Map(PLAYERS_DB.map((p) => [p.id, p]));
-    const STORAGE_KEY = "goats_single_screen_v6";
+    const STORAGE_KEY = "goats_single_screen_v7";
 
     const DEFAULT_SQUAD = {
       ST1: "p-2",
       ST2: "p-4",
+      CAM: "p-8",
       LM: "p-3",
       RM: "p-1",
       GK: null
@@ -943,8 +978,8 @@
       level: 27,
       packsOpened: 0,
       tradesDone: 0,
-      formation: "4-4-2",
-      owned: ["p-1", "p-2", "p-3", "p-4", "p-6"],
+      formation: "3-4-1-2",
+      owned: ["p-1", "p-2", "p-3", "p-4", "p-6", "p-8"],
       squad: { ...DEFAULT_SQUAD }
     };
 
@@ -958,7 +993,7 @@
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
         if (saved && Array.isArray(saved.owned)) {
-          const formation = FORMATIONS[saved.formation] ? saved.formation : "4-4-2";
+          const formation = FORMATIONS[saved.formation] ? saved.formation : "3-4-1-2";
           return {
             ...DEFAULT_STATE,
             ...saved,
@@ -1071,7 +1106,7 @@
 
         uniqueOwned.forEach((p) => {
           if (usedIds.has(p.id)) return;
-          const posBonus = p.pos === targetPos ? 18 : 0;
+          const posBonus = p.pos === targetPos ? 26 : 0;
           const clubSynergy = pickedPlayers.filter((x) => x.club === p.club).length * 4;
           const nationSynergy = pickedPlayers.filter((x) => x.nation === p.nation).length * 3;
           const totalCandidateScore = p.ovr + posBonus + clubSynergy + nationSynergy;
@@ -1094,7 +1129,7 @@
       state.squad = nextSquad;
       saveState();
       renderModal("squad");
-      toast(`تمت تعبئة أفضل تشكيلة (${state.formation}) حسب التقييم والتناغم!`);
+      toast(`تمت تعبئة أفضل تشكيلة (${state.formation}) حسب المركز والتناغم!`);
     }
 
     function getStatLabels(pos) {
@@ -1322,7 +1357,9 @@
         const activeSlots = getFormationSlots(state.formation);
         const selectedIds = new Set(activeSlots.map((s) => state.squad[s]).filter(Boolean));
         const m = calculateSquadMetrics();
-        const rows = FORMATIONS[state.formation] || FORMATIONS["4-4-2"];
+        const rows = FORMATIONS[state.formation] || FORMATIONS["3-4-1-2"];
+        const midLineIdx = Math.floor((rows.length - 1) / 2);
+        let slotOrder = 0;
 
         bodyEl.innerHTML = `
           <div class="squad-summary">
@@ -1345,7 +1382,7 @@
 
           <div class="formation-bar">
             <div class="formation-controls">
-              <label for="formationSelect" style="font-size:0.85rem;font-weight:900;color:var(--gold);">التقسيمة:</label>
+              <label for="formationSelect" style="font-size:0.85rem;font-weight:900;color:#38bdf8;">التقسيمة:</label>
               <select id="formationSelect" class="select" onchange="changeFormation(this.value)">
                 ${Object.keys(FORMATIONS).map((f) => `<option value="${f}" ${state.formation === f ? "selected" : ""}>${f}</option>`).join("")}
               </select>
@@ -1354,42 +1391,50 @@
           </div>
 
           <div class="pitch">
-            ${rows.map((line) => `
-              <div class="pitch-line">
-                ${line.map((slot) => {
-                  const currentId = state.squad[slot];
-                  const p = currentId ? PLAYER_MAP.get(currentId) : null;
-                  const targetPos = normalizeSlotPos(slot);
-                  const isGK = targetPos === "GK";
-                  const [s1, s2, s3, s4] = p ? getStatLabels(p.pos) : ["PAC", "SHO", "PAS", "DRI"];
-                  const initials = p ? p.name.split(" ").slice(0, 2).map((w) => w[0]).join("") : "+";
-                  const avatar = p && p.img
-                    ? `<img src="${p.img}" alt="${p.name}" onerror="this.remove(); this.parentElement.textContent='${initials}'" />`
-                    : initials;
-                  const fitLabel = p
-                    ? (p.pos === targetPos ? `<span class="slot-fit" style="color:${isGK ? "#7dd3fc" : "#15803d"};">✓ ${p.ovr}</span>` : `<span class="slot-fit" style="color:#b45309;">! ${p.pos}</span>`)
-                    : `<span class="slot-fit" style="color:${isGK ? "#cbd5e1" : "#64748b"};">فارغ</span>`;
+            ${rows.map((line, lineIdx) => {
+              const yOffset = (midLineIdx - lineIdx) * 85;
+              const midColIdx = (line.length - 1) / 2;
+              return `
+                <div class="pitch-line">
+                  ${line.map((slot, colIdx) => {
+                    const currentId = state.squad[slot];
+                    const p = currentId ? PLAYER_MAP.get(currentId) : null;
+                    const targetPos = normalizeSlotPos(slot);
+                    const isGK = targetPos === "GK";
+                    const xOffset = (midColIdx - colIdx) * 95;
+                    const delayMs = slotOrder++ * 45;
+                    const [s1, s2, s3, s4] = p ? getStatLabels(p.pos) : ["PAC", "SHO", "PAS", "DRI"];
+                    const initials = p ? p.name.split(" ").slice(0, 2).map((w) => w[0]).join("") : "+";
+                    const avatar = p && p.img
+                      ? `<img src="${p.img}" alt="${p.name}" onerror="this.remove(); this.parentElement.textContent='${initials}'" />`
+                      : initials;
+                    const fitLabel = p
+                      ? (p.pos === targetPos ? `<span class="slot-fit" style="color:${isGK ? "#7dd3fc" : "#0f766e"};">✓ ${p.ovr}</span>` : `<span class="slot-fit" style="color:#b45309;">! ${p.pos}</span>`)
+                      : `<span class="slot-fit" style="color:${isGK ? "#cbd5e1" : "#64748b"};">فارغ</span>`;
 
-                  return `
-                    <div class="slot-box ${isGK ? "gk-slot" : ""}">
-                      <span class="slot-badge">${slot}</span>
-                      <div class="slot-avatar">${avatar}</div>
-                      <div class="slot-name" title="${p ? p.name : "اختر لاعبًا"}">${p ? p.name : "اختر لاعب"}</div>
-                      ${p ? `<div class="slot-stats"><span>${s1} ${p.pac}</span><span>${s2} ${p.sho}</span><span>${s3} ${p.pas}</span><span>${s4} ${p.dri}</span></div>` : ""}
-                      ${fitLabel}
-                      <select class="slot-select" onchange="updateSquadSlot('${slot}', this.value)">
-                        <option value="">-- فارغ --</option>
-                        ${uniqueOwned.map((id) => {
-                          const item = PLAYER_MAP.get(id);
-                          const isUsedElsewhere = selectedIds.has(id) && currentId !== id;
-                          return `<option value="${id}" ${currentId === id ? "selected" : ""} ${isUsedElsewhere ? "disabled" : ""}>${item.ovr} ${item.name} (${item.pos})${isUsedElsewhere ? " [مستخدم]" : ""}</option>`;
-                        }).join("")}
-                      </select>
-                    </div>
-                  `;
-                }).join("")}
-              </div>
-            `).join("")}
+                    return `
+                      <div class="slot-wrapper" style="--start-x:${xOffset}px;--start-y:${yOffset}px;--delay:${delayMs}ms;">
+                        <div class="slot-box ${isGK ? "gk-slot" : ""}">
+                          <div class="slot-avatar" style="--delay:${delayMs}ms;">${avatar}</div>
+                          <div class="slot-name" title="${p ? p.name : "اختر لاعبًا"}">${p ? p.name : "اختر لاعب"}</div>
+                          ${p ? `<div class="slot-stats"><span>${s1} ${p.pac}</span><span>${s2} ${p.sho}</span><span>${s3} ${p.pas}</span><span>${s4} ${p.dri}</span></div>` : ""}
+                          ${fitLabel}
+                          <select class="slot-select" onchange="updateSquadSlot('${slot}', this.value)">
+                            <option value="">-- فارغ --</option>
+                            ${uniqueOwned.map((id) => {
+                              const item = PLAYER_MAP.get(id);
+                              const isUsedElsewhere = selectedIds.has(id) && currentId !== id;
+                              return `<option value="${id}" ${currentId === id ? "selected" : ""} ${isUsedElsewhere ? "disabled" : ""}>${item.ovr} ${item.name} (${item.pos})${isUsedElsewhere ? " [مستخدم]" : ""}</option>`;
+                            }).join("")}
+                          </select>
+                        </div>
+                        <span class="slot-pos-pill">${targetPos}</span>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              `;
+            }).join("")}
           </div>
         `;
 
