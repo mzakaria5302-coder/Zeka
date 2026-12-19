@@ -13,10 +13,10 @@
       --gold: #f5c542;
       --text: #ffffff;
       --muted: #cbd5e1;
-      --icon-bg: linear-gradient(165deg, #fffdf7 0%, #f5e6be 52%, #dfb65b 100%);
-      --icon-border: #d4a13a;
-      --gk-bg: linear-gradient(165deg, #0f2942 0%, #0e5a6d 55%, #16325b 100%);
-      --gk-border: #38bdf8;
+      --fc27-gold: linear-gradient(165deg, #fff6cf 0%, #ebd07a 42%, #b98b29 100%);
+      --fc27-gold-border: #f3d27a;
+      --fc27-special: linear-gradient(165deg, #1b2845 0%, #274060 55%, #111827 100%);
+      --fc27-special-border: #38bdf8;
     }
 
     * {
@@ -148,11 +148,11 @@
 
     .g-card {
       width: 108px;
-      border-radius: 14px 14px 10px 10px;
-      padding: 6px 5px 7px;
-      background: var(--icon-bg);
-      color: #1e293b;
-      border: 2px solid var(--icon-border);
+      clip-path: polygon(12% 0%, 88% 0%, 100% 10%, 100% 82%, 50% 100%, 0% 82%, 0% 10%);
+      padding: 8px 6px 14px;
+      background: var(--fc27-gold);
+      color: #1c1917;
+      border-top: 2px solid var(--fc27-gold-border);
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
       transition: transform 0.2s ease;
       position: relative;
@@ -173,14 +173,14 @@
     .g-ovr {
       font-size: 1.12rem;
       font-weight: 900;
-      color: #78350f;
+      color: #451a03;
       line-height: 1;
     }
 
     .g-pos {
       font-size: 0.68rem;
-      font-weight: 800;
-      color: #92400e;
+      font-weight: 900;
+      color: #78350f;
     }
 
     .g-avatar {
@@ -193,7 +193,7 @@
       place-items: end center;
       font-weight: 900;
       font-size: 0.92rem;
-      color: #78350f;
+      color: #451a03;
       overflow: visible;
       animation: playerEmergence 0.55s ease both;
     }
@@ -210,22 +210,9 @@
     .g-name {
       font-size: 0.75rem;
       font-weight: 900;
-      color: #1e293b;
-      border-top: 1px solid rgba(120, 53, 15, 0.25);
+      color: #1c1917;
+      border-top: 1px solid rgba(69, 26, 3, 0.28);
       padding-top: 2px;
-    }
-
-    .g-mini-stats {
-      margin-top: 3px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px;
-      background: rgba(15, 23, 42, 0.88);
-      border-radius: 6px;
-      padding: 3px;
-      font-size: 0.62rem;
-      font-weight: 800;
-      color: #fde68a;
     }
 
     .goats-label {
@@ -420,6 +407,13 @@
       flex-wrap: wrap;
     }
 
+    .formation-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .pitch {
       position: relative;
       border-radius: 18px;
@@ -460,41 +454,43 @@
       animation-delay: var(--delay, 0ms);
     }
 
+    .slot-wrapper.no-anim,
+    .slot-wrapper.no-anim .slot-avatar {
+      animation: none !important;
+    }
+
     .slot-box {
       width: 100%;
-      background: var(--icon-bg);
-      color: #1e293b;
-      border: 2px solid var(--icon-border);
-      border-radius: 12px 12px 9px 9px;
-      padding: 6px 5px;
+      clip-path: polygon(12% 0%, 88% 0%, 100% 10%, 100% 82%, 50% 100%, 0% 82%, 0% 10%);
+      background: var(--fc27-gold);
+      color: #1c1917;
+      border-top: 2px solid var(--fc27-gold-border);
+      padding: 7px 5px 12px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       position: relative;
       overflow: visible;
       box-shadow: 0 7px 15px rgba(0, 0, 0, 0.48);
     }
 
     .slot-box.gk-slot {
-      background: var(--gk-bg);
+      background: var(--fc27-special);
       color: #f8fafc;
-      border-color: var(--gk-border);
+      border-top-color: var(--fc27-special-border);
     }
 
-    .slot-pos-pill {
-      width: 100%;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff;
-      border: 1px solid rgba(191, 219, 254, 0.55);
-      border-radius: 7px;
-      padding: 2px 6px;
+    .slot-meta {
       font-size: 0.68rem;
       font-weight: 900;
-      letter-spacing: 0.4px;
-      text-align: center;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.4);
+      line-height: 1.1;
+      color: #451a03;
+    }
+
+    .slot-box.gk-slot .slot-meta {
+      color: #7dd3fc;
     }
 
     .slot-avatar {
@@ -507,7 +503,7 @@
       place-items: end center;
       font-weight: 900;
       font-size: 0.82rem;
-      color: #78350f;
+      color: #451a03;
       overflow: visible;
       animation: playerEmergence 0.55s ease both;
       animation-delay: var(--delay, 0ms);
@@ -535,24 +531,6 @@
       text-overflow: ellipsis;
     }
 
-    .slot-stats {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: rgba(15, 23, 42, 0.88);
-      border-radius: 6px;
-      padding: 2px 3px;
-      font-size: 0.58rem;
-      font-weight: 800;
-      color: #fde68a;
-    }
-
-    .slot-fit {
-      font-size: 0.65rem;
-      font-weight: 800;
-    }
-
     .slot-select {
       width: 100%;
       padding: 4px 5px;
@@ -571,11 +549,11 @@
     }
 
     .fut-card {
-      background: var(--icon-bg);
-      color: #1e293b;
-      border: 2px solid var(--icon-border);
-      border-radius: 15px 15px 11px 11px;
-      padding: 8px 8px 9px;
+      clip-path: polygon(12% 0%, 88% 0%, 100% 10%, 100% 84%, 50% 100%, 0% 84%, 0% 10%);
+      background: var(--fc27-gold);
+      color: #1c1917;
+      border-top: 2px solid var(--fc27-gold-border);
+      padding: 9px 8px 16px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -587,9 +565,9 @@
     }
 
     .fut-card.gk-card {
-      background: var(--gk-bg);
+      background: var(--fc27-special);
       color: #f8fafc;
-      border-color: var(--gk-border);
+      border-top-color: var(--fc27-special-border);
     }
 
     .fut-top {
@@ -598,7 +576,7 @@
       align-items: center;
       font-weight: 900;
       font-size: 0.85rem;
-      color: #78350f;
+      color: #451a03;
     }
 
     .fut-card.gk-card .fut-top {
@@ -615,7 +593,7 @@
       place-items: end center;
       font-weight: 900;
       font-size: 1rem;
-      color: #78350f;
+      color: #451a03;
       overflow: visible;
       animation: playerEmergence 0.52s ease both;
     }
@@ -644,23 +622,11 @@
     .fut-nation {
       font-size: 0.74rem;
       font-weight: 700;
-      color: #475569;
+      color: #451a03;
     }
 
     .fut-card.gk-card .fut-nation {
       color: #cbd5e1;
-    }
-
-    .fut-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3px;
-      background: rgba(15, 23, 42, 0.92);
-      border-radius: 8px;
-      padding: 6px 5px;
-      font-size: 0.73rem;
-      font-weight: 800;
-      color: #fde68a;
     }
 
     .btn {
@@ -682,6 +648,11 @@
     .btn-blue {
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111827;
     }
 
     .filter-row {
@@ -749,12 +720,6 @@
             <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_WC2022.jpg" alt="Messi" onerror="this.remove(); this.parentElement.textContent='LM';" />
           </div>
           <div class="g-name">MESSI</div>
-          <div class="g-mini-stats">
-            <span>PAC 94</span>
-            <span>SHO 94</span>
-            <span>PAS 97</span>
-            <span>DRI 99</span>
-          </div>
         </div>
         <div class="g-card mid">
           <div class="g-ovr">96</div>
@@ -763,12 +728,6 @@
             <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_-_Celtic_2008.jpg" alt="Ronaldo 2008" onerror="this.remove(); this.parentElement.textContent='CR';" />
           </div>
           <div class="g-name">RONALDO</div>
-          <div class="g-mini-stats">
-            <span>PAC 95</span>
-            <span>SHO 98</span>
-            <span>PAS 88</span>
-            <span>DRI 97</span>
-          </div>
         </div>
         <div class="g-card">
           <div class="g-ovr">95</div>
@@ -777,12 +736,6 @@
             <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Neymar_Santos_2011.jpg" alt="Neymar Jr 2011" onerror="this.remove(); this.parentElement.textContent='NJ';" />
           </div>
           <div class="g-name">NEYMAR JR</div>
-          <div class="g-mini-stats">
-            <span>PAC 94</span>
-            <span>SHO 93</span>
-            <span>PAS 94</span>
-            <span>DRI 97</span>
-          </div>
         </div>
       </div>
       <div class="goats-label">FOOTBALL GOATS</div>
@@ -962,7 +915,7 @@
 
     const PLAYERS_DB = generatePlayers();
     const PLAYER_MAP = new Map(PLAYERS_DB.map((p) => [p.id, p]));
-    const STORAGE_KEY = "goats_single_screen_v7";
+    const STORAGE_KEY = "goats_single_screen_v9";
 
     const DEFAULT_SQUAD = {
       ST1: "p-2",
@@ -1069,6 +1022,17 @@
       return { filledCount, totalSlots, squadRating, activeAvg, chemistry, totalScore: squadRating + chemistry };
     }
 
+    function replayCenterAnimation() {
+      const wrappers = document.querySelectorAll("#modalBody .slot-wrapper");
+      if (!wrappers.length) return;
+      wrappers.forEach((el) => el.classList.add("no-anim"));
+      void document.getElementById("modalBody").offsetHeight;
+      requestAnimationFrame(() => {
+        wrappers.forEach((el) => el.classList.remove("no-anim"));
+      });
+      toast("تمت إعادة حركة انطلاق اللاعبين من المنتصف!");
+    }
+
     function changeFormation(newFormation) {
       if (!FORMATIONS[newFormation]) return;
       state.formation = newFormation;
@@ -1132,16 +1096,9 @@
       toast(`تمت تعبئة أفضل تشكيلة (${state.formation}) حسب المركز والتناغم!`);
     }
 
-    function getStatLabels(pos) {
-      return pos === "GK"
-        ? ["DIV", "HAN", "KIC", "REF"]
-        : ["PAC", "SHO", "PAS", "DRI"];
-    }
-
     function renderCardHTML(p, actionHTML = "") {
       const initials = p.name.split(" ").slice(0, 2).map((w) => w[0]).join("");
       const isGK = p.pos === "GK";
-      const [s1, s2, s3, s4] = getStatLabels(p.pos);
       const avatar = p.img
         ? `<img src="${p.img}" alt="${p.name}" onerror="this.remove(); this.parentElement.textContent='${initials}'" />`
         : initials;
@@ -1154,12 +1111,6 @@
           <div class="fut-avatar">${avatar}</div>
           <div class="fut-name" title="${p.name}">${p.name}</div>
           <div class="fut-nation">${p.nation} • ${p.club}</div>
-          <div class="fut-stats">
-            <span>${s1} ${p.pac}</span>
-            <span>${s2} ${p.sho}</span>
-            <span>${s3} ${p.pas}</span>
-            <span>${s4} ${p.dri}</span>
-          </div>
           ${actionHTML}
         </div>
       `;
@@ -1387,7 +1338,10 @@
                 ${Object.keys(FORMATIONS).map((f) => `<option value="${f}" ${state.formation === f ? "selected" : ""}>${f}</option>`).join("")}
               </select>
             </div>
-            <button class="btn btn-blue" id="autoFillBtn">⚡ تعبئة أفضل تشكيلة</button>
+            <div class="formation-actions">
+              <button class="btn btn-gold" id="replayCenterAnimBtn">🔄 إعادة الحركة</button>
+              <button class="btn btn-blue" id="autoFillBtn">⚡ تعبئة أفضل تشكيلة</button>
+            </div>
           </div>
 
           <div class="pitch">
@@ -1403,32 +1357,26 @@
                     const isGK = targetPos === "GK";
                     const xOffset = (midColIdx - colIdx) * 95;
                     const delayMs = slotOrder++ * 45;
-                    const [s1, s2, s3, s4] = p ? getStatLabels(p.pos) : ["PAC", "SHO", "PAS", "DRI"];
                     const initials = p ? p.name.split(" ").slice(0, 2).map((w) => w[0]).join("") : "+";
                     const avatar = p && p.img
                       ? `<img src="${p.img}" alt="${p.name}" onerror="this.remove(); this.parentElement.textContent='${initials}'" />`
                       : initials;
-                    const fitLabel = p
-                      ? (p.pos === targetPos ? `<span class="slot-fit" style="color:${isGK ? "#7dd3fc" : "#0f766e"};">✓ ${p.ovr}</span>` : `<span class="slot-fit" style="color:#b45309;">! ${p.pos}</span>`)
-                      : `<span class="slot-fit" style="color:${isGK ? "#cbd5e1" : "#64748b"};">فارغ</span>`;
 
                     return `
                       <div class="slot-wrapper" style="--start-x:${xOffset}px;--start-y:${yOffset}px;--delay:${delayMs}ms;">
                         <div class="slot-box ${isGK ? "gk-slot" : ""}">
+                          <div class="slot-meta">${p ? `${p.ovr} ${targetPos}` : targetPos}</div>
                           <div class="slot-avatar" style="--delay:${delayMs}ms;">${avatar}</div>
                           <div class="slot-name" title="${p ? p.name : "اختر لاعبًا"}">${p ? p.name : "اختر لاعب"}</div>
-                          ${p ? `<div class="slot-stats"><span>${s1} ${p.pac}</span><span>${s2} ${p.sho}</span><span>${s3} ${p.pas}</span><span>${s4} ${p.dri}</span></div>` : ""}
-                          ${fitLabel}
-                          <select class="slot-select" onchange="updateSquadSlot('${slot}', this.value)">
-                            <option value="">-- فارغ --</option>
-                            ${uniqueOwned.map((id) => {
-                              const item = PLAYER_MAP.get(id);
-                              const isUsedElsewhere = selectedIds.has(id) && currentId !== id;
-                              return `<option value="${id}" ${currentId === id ? "selected" : ""} ${isUsedElsewhere ? "disabled" : ""}>${item.ovr} ${item.name} (${item.pos})${isUsedElsewhere ? " [مستخدم]" : ""}</option>`;
-                            }).join("")}
-                          </select>
                         </div>
-                        <span class="slot-pos-pill">${targetPos}</span>
+                        <select class="slot-select" onchange="updateSquadSlot('${slot}', this.value)">
+                          <option value="">-- فارغ --</option>
+                          ${uniqueOwned.map((id) => {
+                            const item = PLAYER_MAP.get(id);
+                            const isUsedElsewhere = selectedIds.has(id) && currentId !== id;
+                            return `<option value="${id}" ${currentId === id ? "selected" : ""} ${isUsedElsewhere ? "disabled" : ""}>${item.ovr} ${item.name} (${item.pos})${isUsedElsewhere ? " [مستخدم]" : ""}</option>`;
+                          }).join("")}
+                        </select>
                       </div>
                     `;
                   }).join("")}
@@ -1441,6 +1389,10 @@
         const autoFillBtn = document.getElementById("autoFillBtn");
         if (autoFillBtn) {
           autoFillBtn.addEventListener("click", autoFillBestSquad);
+        }
+        const replayBtn = document.getElementById("replayCenterAnimBtn");
+        if (replayBtn) {
+          replayBtn.addEventListener("click", replayCenterAnimation);
         }
         return;
       }
