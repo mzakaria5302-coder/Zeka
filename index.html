@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -43,7 +42,7 @@
     @keyframes cardPopOut {
       0% {
         opacity: 0;
-        transform: translateY(14px) scale(0.92);
+        transform: translateY(14px) scale(0.93);
       }
       70% {
         opacity: 1;
@@ -57,13 +56,13 @@
 
     @keyframes playerEmergence {
       0% {
-        transform: translateY(10px) scale(0.94);
+        transform: translateY(12px) scale(0.92);
       }
       65% {
-        transform: translateY(-6px) scale(1.06);
+        transform: translateY(-8px) scale(1.06);
       }
       100% {
-        transform: translateY(-4px) scale(1.03);
+        transform: translateY(-6px) scale(1.04);
       }
     }
 
@@ -108,11 +107,11 @@
     }
 
     .goats-box {
-      margin-top: 48px;
+      margin-top: 52px;
       background: var(--tile-grad);
       border: 2px solid rgba(255, 255, 255, 0.35);
       border-radius: 18px;
-      padding: 88px 12px 14px;
+      padding: 96px 12px 14px;
       position: relative;
       text-align: center;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
@@ -121,7 +120,7 @@
 
     .trio {
       position: absolute;
-      top: -54px;
+      top: -58px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -157,7 +156,7 @@
     }
 
     .g-ovr {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 900;
       color: #78350f;
       line-height: 1;
@@ -170,9 +169,9 @@
     }
 
     .g-avatar {
-      width: 64px;
-      height: 66px;
-      margin: -14px auto 2px;
+      width: 72px;
+      height: 78px;
+      margin: -22px auto 3px;
       position: relative;
       z-index: 3;
       display: grid;
@@ -185,20 +184,33 @@
     }
 
     .g-avatar img {
-      width: 64px;
-      height: 74px;
+      width: 72px;
+      height: 86px;
       object-fit: cover;
-      object-position: 50% 14%;
-      border-radius: 12px 12px 6px 6px;
-      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.45));
+      object-position: 50% 8%;
+      border-radius: 12px 12px 4px 4px;
+      filter: drop-shadow(0 6px 9px rgba(0, 0, 0, 0.5));
     }
 
     .g-name {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 900;
       color: #1e293b;
       border-top: 1px solid rgba(120, 53, 15, 0.25);
       padding-top: 2px;
+    }
+
+    .g-mini-stats {
+      margin-top: 3px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: rgba(15, 23, 42, 0.88);
+      border-radius: 6px;
+      padding: 3px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #fde68a;
     }
 
     .goats-label {
@@ -234,6 +246,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
+      user-select: none;
     }
 
     .tile:hover {
@@ -395,7 +408,7 @@
     .pitch {
       position: relative;
       border-radius: 16px;
-      padding: 18px 8px;
+      padding: 22px 8px 18px;
       border: 2px solid rgba(255, 255, 255, 0.45);
       background:
         repeating-linear-gradient(
@@ -407,7 +420,7 @@
         );
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 22px;
       box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35);
     }
 
@@ -459,9 +472,9 @@
     }
 
     .slot-avatar {
-      width: 48px;
-      height: 50px;
-      margin-top: -12px;
+      width: 54px;
+      height: 58px;
+      margin-top: -16px;
       position: relative;
       z-index: 3;
       display: grid;
@@ -478,11 +491,11 @@
     }
 
     .slot-avatar img {
-      width: 48px;
-      height: 56px;
+      width: 54px;
+      height: 64px;
       object-fit: cover;
-      object-position: 50% 14%;
-      border-radius: 10px 10px 5px 5px;
+      object-position: 50% 8%;
+      border-radius: 10px 10px 4px 4px;
       filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
     }
 
@@ -493,6 +506,19 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .slot-stats {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(15, 23, 42, 0.88);
+      border-radius: 6px;
+      padding: 2px 3px;
+      font-size: 0.58rem;
+      font-weight: 800;
+      color: #fde68a;
     }
 
     .slot-fit {
@@ -513,8 +539,8 @@
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
-      gap: 14px;
-      padding-top: 8px;
+      gap: 16px;
+      padding-top: 12px;
     }
 
     .fut-card {
@@ -553,9 +579,9 @@
     }
 
     .fut-avatar {
-      width: 68px;
-      height: 72px;
-      margin: -16px auto 2px;
+      width: 78px;
+      height: 84px;
+      margin: -22px auto 2px;
       position: relative;
       z-index: 3;
       display: grid;
@@ -572,12 +598,12 @@
     }
 
     .fut-avatar img {
-      width: 68px;
-      height: 80px;
+      width: 78px;
+      height: 92px;
       object-fit: cover;
-      object-position: 50% 14%;
-      border-radius: 14px 14px 6px 6px;
-      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.45));
+      object-position: 50% 8%;
+      border-radius: 14px 14px 5px 5px;
+      filter: drop-shadow(0 6px 9px rgba(0, 0, 0, 0.5));
     }
 
     .fut-name {
@@ -601,12 +627,12 @@
     .fut-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 2px;
-      background: rgba(15, 23, 42, 0.88);
+      gap: 3px;
+      background: rgba(15, 23, 42, 0.92);
       border-radius: 8px;
-      padding: 5px;
-      font-size: 0.72rem;
-      font-weight: 700;
+      padding: 6px 5px;
+      font-size: 0.73rem;
+      font-weight: 800;
       color: #fde68a;
     }
 
@@ -687,7 +713,7 @@
       <div class="level-circle" id="levelText">27</div>
     </header>
 
-    <section class="goats-box" onclick="openModal('goats')">
+    <section class="goats-box" id="goatsBox">
       <div class="trio">
         <div class="g-card">
           <div class="g-ovr">96</div>
@@ -696,6 +722,12 @@
             <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_WC2022.jpg" alt="Messi" onerror="this.remove(); this.parentElement.textContent='LM';" />
           </div>
           <div class="g-name">MESSI</div>
+          <div class="g-mini-stats">
+            <span>PAC 94</span>
+            <span>SHO 94</span>
+            <span>PAS 97</span>
+            <span>DRI 99</span>
+          </div>
         </div>
         <div class="g-card mid">
           <div class="g-ovr">96</div>
@@ -704,6 +736,12 @@
             <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_-_Celtic_2008.jpg" alt="Ronaldo 2008" onerror="this.remove(); this.parentElement.textContent='CR';" />
           </div>
           <div class="g-name">RONALDO</div>
+          <div class="g-mini-stats">
+            <span>PAC 95</span>
+            <span>SHO 98</span>
+            <span>PAS 88</span>
+            <span>DRI 97</span>
+          </div>
         </div>
         <div class="g-card">
           <div class="g-ovr">95</div>
@@ -712,34 +750,40 @@
             <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Neymar_Santos_2011.jpg" alt="Neymar Jr 2011" onerror="this.remove(); this.parentElement.textContent='NJ';" />
           </div>
           <div class="g-name">NEYMAR JR</div>
+          <div class="g-mini-stats">
+            <span>PAC 94</span>
+            <span>SHO 93</span>
+            <span>PAS 94</span>
+            <span>DRI 97</span>
+          </div>
         </div>
       </div>
       <div class="goats-label">FOOTBALL GOATS</div>
     </section>
 
     <section class="row-2">
-      <div class="tile" onclick="openModal('packs')">
+      <div class="tile" data-modal="packs">
         <div class="tile-icon">📦</div>
         <div class="tile-title">PACKS (باكدجات)</div>
       </div>
-      <div class="tile" onclick="openModal('market')">
+      <div class="tile" data-modal="market">
         <div class="tile-icon">🛒</div>
         <div class="tile-title">MARKET (بيع وشراء)</div>
       </div>
     </section>
 
     <section class="row-2">
-      <div class="tile" onclick="openModal('trade')">
+      <div class="tile" data-modal="trade">
         <div class="tile-icon">🤝</div>
         <div class="tile-title">TRADE (مقايضة)</div>
       </div>
-      <div class="tile" onclick="openModal('squad')">
+      <div class="tile" data-modal="squad">
         <div class="tile-icon">🛡️</div>
         <div class="tile-title">CONCEPT SQUAD</div>
       </div>
     </section>
 
-    <section class="collection-bar" onclick="openModal('collection')">
+    <section class="collection-bar" id="collectionBar">
       <div>
         <div style="font-size:1.15rem;font-weight:900;">COLLECTION</div>
         <div style="font-size:0.78rem;color:var(--muted);" id="collectionSub">4,500 لاعب متاح</div>
@@ -748,15 +792,15 @@
     </section>
 
     <section class="row-3">
-      <div class="tile" onclick="openModal('multiSell')">
+      <div class="tile" data-modal="multiSell">
         <div class="tile-icon">💰</div>
         <div class="tile-title">MULTI SELL</div>
       </div>
-      <div class="tile" onclick="claimFreeCoins()">
+      <div class="tile" id="adRewardBtn">
         <div class="tile-icon">▶️</div>
         <div class="tile-title">AD = 50K COINS</div>
       </div>
-      <div class="tile" onclick="openModal('achievements')">
+      <div class="tile" data-modal="achievements">
         <div class="tile-icon">🏆</div>
         <div class="tile-title">ACHIEVEMENTS</div>
       </div>
@@ -768,11 +812,11 @@
     </div>
   </main>
 
-  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
       <div class="modal-head">
         <h3 id="modalTitle">TITLE</h3>
-        <button class="close-btn" onclick="closeModal()">إغلاق ✕</button>
+        <button class="close-btn" id="closeModalBtn">إغلاق ✕</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
     </div>
@@ -787,4 +831,631 @@
       { id: "p-1", name: "Lionel Messi", ovr: 96, pos: "RW", nation: "🇦🇷 Argentina", club: "FC Barcelona", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_WC2022.jpg", price: 1500000, pac: 94, sho: 94, pas: 97, dri: 99 },
       { id: "p-2", name: "Cristiano Ronaldo (2008)", ovr: 96, pos: "ST", nation: "🇵🇹 Portugal", club: "Manchester Utd", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_-_Celtic_2008.jpg", price: 1550000, pac: 95, sho: 98, pas: 88, dri: 97 },
       { id: "p-3", name: "Neymar Jr (2011)", ovr: 95, pos: "LW", nation: "🇧🇷 Brazil", club: "Santos FC", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Neymar_Santos_2011.jpg", price: 1250000, pac: 94, sho: 93, pas: 94, dri: 97 },
-      { id: "p-4", name: "Kylian Mbappé", ovr: 91, pos: "ST", nation: "🇫🇷 France", club: "Real Madrid", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Kylian_Mbappe_-_France_v_Senegal_-_16_June_202
+      { id: "p-4", name: "Kylian Mbappé", ovr: 91, pos: "ST", nation: "🇫🇷 France", club: "Real Madrid", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Kylian_Mbappe_-_France_v_Senegal_-_16_June_2026.jpg", price: 820000, pac: 97, sho: 90, pas: 81, dri: 92 },
+      { id: "p-5", name: "Erling Haaland", ovr: 91, pos: "ST", nation: "🇳🇴 Norway", club: "Manchester City", img: "", price: 760000, pac: 89, sho: 93, pas: 66, dri: 80 },
+      { id: "p-6", name: "Mohamed Salah", ovr: 89, pos: "RW", nation: "🇪🇬 Egypt", club: "Liverpool", img: "", price: 520000, pac: 89, sho: 87, pas: 82, dri: 88 },
+      { id: "p-7", name: "Vinícius Jr", ovr: 90, pos: "LW", nation: "🇧🇷 Brazil", club: "Real Madrid", img: "", price: 640000, pac: 95, sho: 84, pas: 81, dri: 91 },
+      { id: "p-8", name: "Jude Bellingham", ovr: 90, pos: "CAM", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 England", club: "Real Madrid", img: "", price: 610000, pac: 81, sho: 87, pas: 83, dri: 88 }
+    ];
+
+    const FIRST_NAMES = ["Lucas", "Mateo", "Thiago", "Enzo", "Julián", "Pedri", "Gavi", "Lamine", "Bukayo", "Martin", "Declan", "Florian", "Jamal", "Rafael", "Bruno", "Federico", "Lautaro", "Viktor", "Cole", "Phil"];
+    const LAST_NAMES = ["Silva", "Santos", "Fernandes", "Alvarez", "Martinez", "Saka", "Odegaard", "Rice", "Wirtz", "Musiala", "Leao", "Dias", "Chiesa", "Isak", "Palmer", "Foden", "Saliba", "Hakimi", "Torres", "Gomez"];
+    const NATIONS = ["🇧🇷 Brazil", "🇦🇷 Argentina", "🇫🇷 France", "🇪🇸 Spain", "🏴󠁧󠁢󠁥󠁮󠁧󠁿 England", "🇵🇹 Portugal", "🇩🇪 Germany", "🇮🇹 Italy", "🇳🇱 Netherlands", "🇪🇬 Egypt", "🇲🇦 Morocco", "🇳🇴 Norway"];
+    const CLUBS = ["Real Madrid", "FC Barcelona", "Manchester City", "Liverpool", "Arsenal", "Bayern Munich", "Inter Milan", "PSG", "AC Milan", "Juventus"];
+    const POSITIONS = ["ST", "LW", "RW", "CAM", "CM", "CDM", "LB", "CB", "RB", "GK"];
+
+    const FORMATIONS = {
+      "4-4-2": [
+        ["ST1", "ST2"],
+        ["LM", "CM1", "CM2", "RM"],
+        ["LB", "CB1", "CB2", "RB"],
+        ["GK"]
+      ],
+      "4-3-3": [
+        ["LW", "ST", "RW"],
+        ["CM1", "CDM", "CM2"],
+        ["LB", "CB1", "CB2", "RB"],
+        ["GK"]
+      ],
+      "4-2-3-1": [
+        ["ST"],
+        ["LAM", "CAM", "RAM"],
+        ["CDM1", "CDM2"],
+        ["LB", "CB1", "CB2", "RB"],
+        ["GK"]
+      ],
+      "3-5-2": [
+        ["ST1", "ST2"],
+        ["LM", "CM1", "CAM", "CM2", "RM"],
+        ["CB1", "CB2", "CB3"],
+        ["GK"]
+      ],
+      "5-3-2": [
+        ["ST1", "ST2"],
+        ["CM1", "CM2", "CM3"],
+        ["LWB", "CB1", "CB2", "CB3", "RWB"],
+        ["GK"]
+      ]
+    };
+
+    function normalizeSlotPos(slot) {
+      const clean = slot.replace(/\d+$/, "");
+      if (clean === "LWB") return "LB";
+      if (clean === "RWB") return "RB";
+      if (clean === "LAM" || clean === "RAM") return "CAM";
+      if (clean === "LM") return "LW";
+      if (clean === "RM") return "RW";
+      return clean;
+    }
+
+    function getFormationSlots(formationName) {
+      const rows = FORMATIONS[formationName] || FORMATIONS["4-4-2"];
+      return rows.flat();
+    }
+
+    function generatePlayers() {
+      const arr = [...FEATURED];
+      let s = 20264500;
+      const rand = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296);
+
+      for (let i = arr.length + 1; i <= TOTAL_PLAYERS; i++) {
+        const fn = FIRST_NAMES[Math.floor(rand() * FIRST_NAMES.length)];
+        const ln = LAST_NAMES[Math.floor(rand() * LAST_NAMES.length)];
+        const nation = NATIONS[Math.floor(rand() * NATIONS.length)];
+        const club = CLUBS[Math.floor(rand() * CLUBS.length)];
+        const pos = POSITIONS[Math.floor(rand() * POSITIONS.length)];
+        const r = rand();
+        const ovr = r > 0.96 ? 88 + Math.floor(rand() * 7) : r > 0.72 ? 80 + Math.floor(rand() * 8) : r > 0.35 ? 73 + Math.floor(rand() * 7) : 65 + Math.floor(rand() * 8);
+        const base = Math.max(45, Math.min(95, ovr - 4 + Math.floor(rand() * 8)));
+
+        arr.push({
+          id: `p-${i}`,
+          name: `${fn} ${ln} #${i}`,
+          ovr,
+          pos,
+          nation,
+          club,
+          img: "",
+          price: Math.max(5000, Math.round((Math.pow(Math.max(1, ovr - 60), 2.45) * 1800) / 500) * 500),
+          pac: Math.min(99, base + Math.floor(rand() * 10)),
+          sho: Math.min(99, base - 3 + Math.floor(rand() * 12)),
+          pas: Math.min(99, base - 2 + Math.floor(rand() * 11)),
+          dri: Math.min(99, base + Math.floor(rand() * 10))
+        });
+      }
+      return arr;
+    }
+
+    const PLAYERS_DB = generatePlayers();
+    const PLAYER_MAP = new Map(PLAYERS_DB.map((p) => [p.id, p]));
+    const STORAGE_KEY = "goats_single_screen_v6";
+
+    const DEFAULT_SQUAD = {
+      ST1: "p-2",
+      ST2: "p-4",
+      LM: "p-3",
+      RM: "p-1",
+      GK: null
+    };
+
+    const DEFAULT_STATE = {
+      coins: 7855905,
+      level: 27,
+      packsOpened: 0,
+      tradesDone: 0,
+      formation: "4-4-2",
+      owned: ["p-1", "p-2", "p-3", "p-4", "p-6"],
+      squad: { ...DEFAULT_SQUAD }
+    };
+
+    let state = loadState();
+    let currentModal = null;
+    let searchQ = "";
+    let posFilter = "ALL";
+    let tradeOffers = generateTradeOffers();
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.owned)) {
+          const formation = FORMATIONS[saved.formation] ? saved.formation : "4-4-2";
+          return {
+            ...DEFAULT_STATE,
+            ...saved,
+            formation,
+            squad: { ...(saved.squad || {}) }
+          };
+        }
+      } catch {}
+      return {
+        ...DEFAULT_STATE,
+        owned: [...DEFAULT_STATE.owned],
+        squad: { ...DEFAULT_SQUAD }
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateHUD();
+    }
+
+    function updateHUD() {
+      document.getElementById("coinsText").textContent = state.coins.toLocaleString("en-US");
+      document.getElementById("levelText").textContent = state.level;
+      const unique = new Set(state.owned).size;
+      const pct = Math.max(1, Math.round((unique / PLAYERS_DB.length) * 100));
+      const ring = document.getElementById("collectionRing");
+      ring.dataset.text = `${pct}%`;
+      ring.style.setProperty("--pct", `${pct}%`);
+      document.getElementById("collectionSub").textContent = `${unique} / ${PLAYERS_DB.length.toLocaleString("en-US")} لاعب`;
+    }
+
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._id);
+      t._id = setTimeout(() => { t.style.display = "none"; }, 2300);
+    }
+
+    function claimFreeCoins() {
+      state.coins += 50000;
+      saveState();
+      toast("+50,000 عملة تمت إضافتها!");
+    }
+
+    function calculateSquadMetrics() {
+      const slots = getFormationSlots(state.formation);
+      const totalSlots = slots.length;
+      let filledCount = 0;
+      let ovrSum = 0;
+      let chemPoints = 0;
+      const clubs = [];
+      const nations = [];
+
+      slots.forEach((slot) => {
+        const playerId = state.squad[slot];
+        if (!playerId) return;
+        const p = PLAYER_MAP.get(playerId);
+        if (!p) return;
+        filledCount++;
+        ovrSum += p.ovr;
+        const targetPos = normalizeSlotPos(slot);
+        chemPoints += p.pos === targetPos ? 7 : 3;
+        clubs.push(p.club);
+        nations.push(p.nation);
+      });
+
+      const clubLinks = Math.max(0, clubs.length - new Set(clubs).size);
+      const nationLinks = Math.max(0, nations.length - new Set(nations).size);
+      const chemistry = Math.min(100, chemPoints + clubLinks * 4 + nationLinks * 3);
+      const squadRating = filledCount === 0 ? 0 : Math.round(ovrSum / totalSlots);
+      const activeAvg = filledCount === 0 ? 0 : (ovrSum / filledCount).toFixed(1);
+      return { filledCount, totalSlots, squadRating, activeAvg, chemistry, totalScore: squadRating + chemistry };
+    }
+
+    function changeFormation(newFormation) {
+      if (!FORMATIONS[newFormation]) return;
+      state.formation = newFormation;
+      saveState();
+      renderModal("squad");
+      toast(`تم تغيير التقسيمة إلى ${newFormation}`);
+    }
+
+    function updateSquadSlot(slot, playerId) {
+      state.squad[slot] = playerId || null;
+      saveState();
+      renderModal("squad");
+      toast(`تم تحديث مركز ${slot}`);
+    }
+
+    function autoFillBestSquad() {
+      const uniqueOwned = [...new Set(state.owned)]
+        .map((id) => PLAYER_MAP.get(id))
+        .filter(Boolean);
+
+      if (uniqueOwned.length === 0) {
+        toast("لا تملك أي لاعبين لتعبئة التشكيلة!");
+        return;
+      }
+
+      const slots = getFormationSlots(state.formation);
+      const usedIds = new Set();
+      const pickedPlayers = [];
+      const nextSquad = { ...state.squad };
+
+      slots.forEach((slot) => {
+        const targetPos = normalizeSlotPos(slot);
+        let bestCandidate = null;
+        let bestScore = -Infinity;
+
+        uniqueOwned.forEach((p) => {
+          if (usedIds.has(p.id)) return;
+          const posBonus = p.pos === targetPos ? 18 : 0;
+          const clubSynergy = pickedPlayers.filter((x) => x.club === p.club).length * 4;
+          const nationSynergy = pickedPlayers.filter((x) => x.nation === p.nation).length * 3;
+          const totalCandidateScore = p.ovr + posBonus + clubSynergy + nationSynergy;
+
+          if (totalCandidateScore > bestScore) {
+            bestScore = totalCandidateScore;
+            bestCandidate = p;
+          }
+        });
+
+        if (bestCandidate) {
+          nextSquad[slot] = bestCandidate.id;
+          usedIds.add(bestCandidate.id);
+          pickedPlayers.push(bestCandidate);
+        } else {
+          nextSquad[slot] = null;
+        }
+      });
+
+      state.squad = nextSquad;
+      saveState();
+      renderModal("squad");
+      toast(`تمت تعبئة أفضل تشكيلة (${state.formation}) حسب التقييم والتناغم!`);
+    }
+
+    function getStatLabels(pos) {
+      return pos === "GK"
+        ? ["DIV", "HAN", "KIC", "REF"]
+        : ["PAC", "SHO", "PAS", "DRI"];
+    }
+
+    function renderCardHTML(p, actionHTML = "") {
+      const initials = p.name.split(" ").slice(0, 2).map((w) => w[0]).join("");
+      const isGK = p.pos === "GK";
+      const [s1, s2, s3, s4] = getStatLabels(p.pos);
+      const avatar = p.img
+        ? `<img src="${p.img}" alt="${p.name}" onerror="this.remove(); this.parentElement.textContent='${initials}'" />`
+        : initials;
+      return `
+        <div class="fut-card ${isGK ? "gk-card" : ""}">
+          <div class="fut-top">
+            <span>${p.ovr} ${p.pos}</span>
+            <span>🪙 ${(p.price / 1000).toFixed(0)}K</span>
+          </div>
+          <div class="fut-avatar">${avatar}</div>
+          <div class="fut-name" title="${p.name}">${p.name}</div>
+          <div class="fut-nation">${p.nation} • ${p.club}</div>
+          <div class="fut-stats">
+            <span>${s1} ${p.pac}</span>
+            <span>${s2} ${p.sho}</span>
+            <span>${s3} ${p.pas}</span>
+            <span>${s4} ${p.dri}</span>
+          </div>
+          ${actionHTML}
+        </div>
+      `;
+    }
+
+    function openPack(cost, minOvr, count) {
+      if (state.coins < cost) return toast("العملات غير كافية!");
+      state.coins -= cost;
+      state.packsOpened++;
+      const pool = PLAYERS_DB.filter((p) => p.ovr >= minOvr);
+      const pulled = [];
+      for (let i = 0; i < count; i++) {
+        const card = pool[Math.floor(Math.random() * pool.length)];
+        state.owned.push(card.id);
+        pulled.push(card);
+      }
+      saveState();
+      renderModal("packs", pulled);
+      toast(`تم فتح الباكدج وحصلت على ${pulled.length} بطاقة!`);
+    }
+
+    function buyPlayer(id) {
+      const p = PLAYER_MAP.get(id);
+      if (!p) return;
+      if (state.coins < p.price) return toast("عملاتك لا تكفي للشراء!");
+      state.coins -= p.price;
+      state.owned.push(id);
+      saveState();
+      renderModal(currentModal);
+      toast(`تم شراء ${p.name}!`);
+    }
+
+    function sellOwnedAt(idx) {
+      const id = state.owned[idx];
+      const p = PLAYER_MAP.get(id);
+      if (!p) return;
+      const val = Math.round(p.price * 0.75);
+      state.owned.splice(idx, 1);
+      state.coins += val;
+      saveState();
+      renderModal(currentModal);
+      toast(`تم بيع ${p.name} مقابل ${val.toLocaleString("en-US")}`);
+    }
+
+    function sellDuplicates() {
+      const counts = {};
+      state.owned.forEach((id) => { counts[id] = (counts[id] || 0) + 1; });
+      let earned = 0, sold = 0;
+      const kept = [];
+      state.owned.forEach((id) => {
+        if (counts[id] > 1) {
+          counts[id]--;
+          sold++;
+          earned += Math.round(PLAYER_MAP.get(id).price * 0.75);
+        } else {
+          kept.push(id);
+        }
+      });
+      if (!sold) return toast("لا توجد بطاقات مكررة!");
+      state.owned = kept;
+      state.coins += earned;
+      saveState();
+      renderModal("multiSell");
+      toast(`تم بيع ${sold} مكرر مقابل ${earned.toLocaleString("en-US")}`);
+    }
+
+    function generateTradeOffers() {
+      const traders = ["أحمد (ProGamer)", "يوسف (FUT_King)", "كريم (Madridista)", "عمر (BarcaFan)"];
+      return traders.map((trader, i) => ({
+        id: i,
+        trader,
+        giveCard: PLAYERS_DB[Math.floor(Math.random() * 120)],
+        wantCard: PLAYERS_DB[Math.floor(Math.random() * 80)]
+      }));
+    }
+
+    function executeTrade(offerIdx) {
+      const offer = tradeOffers[offerIdx];
+      const ownedIdx = state.owned.indexOf(offer.wantCard.id);
+      if (ownedIdx === -1) return toast(`لا تملك بطاقة ${offer.wantCard.name} المطلوبة!`);
+      state.owned.splice(ownedIdx, 1);
+      state.owned.push(offer.giveCard.id);
+      state.tradesDone++;
+      tradeOffers = generateTradeOffers();
+      saveState();
+      renderModal("trade");
+      toast(`تمت المقايضة وحصلت على ${offer.giveCard.name}!`);
+    }
+
+    function openModal(type) {
+      currentModal = type;
+      document.getElementById("modalBackdrop").classList.add("open");
+      renderModal(type);
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+      currentModal = null;
+    }
+
+    function renderModal(type, extra = null) {
+      const titleEl = document.getElementById("modalTitle");
+      const bodyEl = document.getElementById("modalBody");
+
+      if (type === "goats") {
+        titleEl.textContent = "FOOTBALL GOATS";
+        bodyEl.innerHTML = `<div class="cards-grid">${["p-1", "p-2", "p-3"].map((id) => renderCardHTML(PLAYER_MAP.get(id))).join("")}</div>`;
+        return;
+      }
+
+      if (type === "packs") {
+        titleEl.textContent = "PACKS STORE";
+        bodyEl.innerHTML = `
+          <div class="row-item">
+            <div><strong>Bronze/Silver Pack (3 بطاقات • 65+)</strong><div style="font-size:0.78rem;color:var(--muted)">حظ عشوائي من كل لاعبي العالم</div></div>
+            <button class="btn" onclick="openPack(25000, 65, 3)">25K</button>
+          </div>
+          <div class="row-item">
+            <div><strong>Gold Mega Pack (3 بطاقات • 82+)</strong><div style="font-size:0.78rem;color:var(--muted)">فرصة عالية لنجوم الدوريات الكبرى</div></div>
+            <button class="btn" onclick="openPack(150000, 82, 3)">150K</button>
+          </div>
+          <div class="row-item">
+            <div><strong>GOAT Icon Pack (1 بطاقة • 90+)</strong><div style="font-size:0.78rem;color:var(--muted)">مضمون لاعب بتقييم 90 فأعلى</div></div>
+            <button class="btn" onclick="openPack(550000, 90, 1)">550K</button>
+          </div>
+          ${extra ? `<h4 style="color:var(--gold);margin-top:6px;">نتيجة الباكدج:</h4><div class="cards-grid">${extra.map((c) => renderCardHTML(c)).join("")}</div>` : ""}
+        `;
+        return;
+      }
+
+      if (type === "market") {
+        titleEl.textContent = "MARKET";
+        const q = searchQ.trim().toLowerCase();
+        const list = PLAYERS_DB.filter((p) => {
+          const okPos = posFilter === "ALL" || p.pos === posFilter;
+          const okQ = !q || p.name.toLowerCase().includes(q) || p.nation.toLowerCase().includes(q) || String(p.ovr).includes(q);
+          return okPos && okQ;
+        }).slice(0, 24);
+        bodyEl.innerHTML = `
+          <div class="filter-row">
+            <input class="input" placeholder="ابحث بالاسم أو الجنسية أو التقييم..." value="${searchQ}" oninput="searchQ=this.value;renderModal('market')" />
+            <select class="select" onchange="posFilter=this.value;renderModal('market')">
+              <option value="ALL">كل المراكز</option>
+              ${POSITIONS.map((pos) => `<option value="${pos}" ${posFilter === pos ? "selected" : ""}>${pos}</option>`).join("")}
+            </select>
+          </div>
+          <h4>السوق (شراء لاعبين):</h4>
+          <div class="cards-grid">
+            ${list.map((p) => renderCardHTML(p, `<button class="btn" onclick="buyPlayer('${p.id}')">شراء (${p.price.toLocaleString("en-US")})</button>`)).join("")}
+          </div>
+          <h4 style="margin-top:8px;">بطاقاتك المملوكة (بيع مقابل 75%):</h4>
+          <div class="cards-grid">
+            ${state.owned.slice(-18).reverse().map((id) => {
+              const idx = state.owned.lastIndexOf(id);
+              const p = PLAYER_MAP.get(id);
+              const sellVal = Math.round(p.price * 0.75);
+              return renderCardHTML(p, `<button class="btn btn-red" onclick="sellOwnedAt(${idx})">بيع (${sellVal.toLocaleString("en-US")})</button>`);
+            }).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      if (type === "trade") {
+        titleEl.textContent = "PLAYER TRADE";
+        const ownedSet = new Set(state.owned);
+        bodyEl.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:0.82rem;color:var(--muted)">عروض مقايضة حية من لاعبين آخرين</span>
+            <button class="btn btn-blue" onclick="tradeOffers=generateTradeOffers();renderModal('trade')">تحديث العروض 🔄</button>
+          </div>
+          ${tradeOffers.map((o, idx) => {
+            const canTrade = ownedSet.has(o.wantCard.id);
+            return `
+              <div class="row-item" style="flex-direction:column;align-items:stretch;">
+                <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+                  <strong>👤 ${o.trader}</strong>
+                  <span style="color:${canTrade ? "#4ade80" : "#f87171"}">${canTrade ? "متاح لديك المطلوب ✅" : "لا تملك البطاقة المطلوبة"}</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <div><div style="font-size:0.75rem;color:#4ade80;margin-bottom:4px;">ستحصل على:</div>${renderCardHTML(o.giveCard)}</div>
+                  <div><div style="font-size:0.75rem;color:#fbbf24;margin-bottom:4px;">المطلوب منك:</div>${renderCardHTML(o.wantCard)}</div>
+                </div>
+                <button class="btn" onclick="executeTrade(${idx})">إتمام المقايضة 🤝</button>
+              </div>
+            `;
+          }).join("")}
+        `;
+        return;
+      }
+
+      if (type === "squad") {
+        titleEl.textContent = "CONCEPT SQUAD - التشكيلة الكاملة";
+        const uniqueOwned = [...new Set(state.owned)];
+        const activeSlots = getFormationSlots(state.formation);
+        const selectedIds = new Set(activeSlots.map((s) => state.squad[s]).filter(Boolean));
+        const m = calculateSquadMetrics();
+        const rows = FORMATIONS[state.formation] || FORMATIONS["4-4-2"];
+
+        bodyEl.innerHTML = `
+          <div class="squad-summary">
+            <div>
+              <div class="squad-stat-val">${m.squadRating}</div>
+              <div class="squad-stat-lbl">تقييم التشكيلة (OVR)</div>
+              <div style="font-size:0.7rem;color:#93c5fd;">متوسط الأساسيين: ${m.activeAvg}</div>
+            </div>
+            <div>
+              <div class="squad-stat-val">${m.chemistry}</div>
+              <div class="squad-stat-lbl">التناغم (CHEM)</div>
+              <div style="font-size:0.7rem;color:#93c5fd;">اللاعبون: ${m.filledCount}/${m.totalSlots}</div>
+            </div>
+            <div>
+              <div class="squad-stat-val">${m.totalScore}</div>
+              <div class="squad-stat-lbl">التقييم الكلي</div>
+              <div style="font-size:0.7rem;color:#93c5fd;">OVR + CHEM</div>
+            </div>
+          </div>
+
+          <div class="formation-bar">
+            <div class="formation-controls">
+              <label for="formationSelect" style="font-size:0.85rem;font-weight:900;color:var(--gold);">التقسيمة:</label>
+              <select id="formationSelect" class="select" onchange="changeFormation(this.value)">
+                ${Object.keys(FORMATIONS).map((f) => `<option value="${f}" ${state.formation === f ? "selected" : ""}>${f}</option>`).join("")}
+              </select>
+            </div>
+            <button class="btn btn-blue" id="autoFillBtn">⚡ تعبئة أفضل تشكيلة</button>
+          </div>
+
+          <div class="pitch">
+            ${rows.map((line) => `
+              <div class="pitch-line">
+                ${line.map((slot) => {
+                  const currentId = state.squad[slot];
+                  const p = currentId ? PLAYER_MAP.get(currentId) : null;
+                  const targetPos = normalizeSlotPos(slot);
+                  const isGK = targetPos === "GK";
+                  const [s1, s2, s3, s4] = p ? getStatLabels(p.pos) : ["PAC", "SHO", "PAS", "DRI"];
+                  const initials = p ? p.name.split(" ").slice(0, 2).map((w) => w[0]).join("") : "+";
+                  const avatar = p && p.img
+                    ? `<img src="${p.img}" alt="${p.name}" onerror="this.remove(); this.parentElement.textContent='${initials}'" />`
+                    : initials;
+                  const fitLabel = p
+                    ? (p.pos === targetPos ? `<span class="slot-fit" style="color:${isGK ? "#7dd3fc" : "#15803d"};">✓ ${p.ovr}</span>` : `<span class="slot-fit" style="color:#b45309;">! ${p.pos}</span>`)
+                    : `<span class="slot-fit" style="color:${isGK ? "#cbd5e1" : "#64748b"};">فارغ</span>`;
+
+                  return `
+                    <div class="slot-box ${isGK ? "gk-slot" : ""}">
+                      <span class="slot-badge">${slot}</span>
+                      <div class="slot-avatar">${avatar}</div>
+                      <div class="slot-name" title="${p ? p.name : "اختر لاعبًا"}">${p ? p.name : "اختر لاعب"}</div>
+                      ${p ? `<div class="slot-stats"><span>${s1} ${p.pac}</span><span>${s2} ${p.sho}</span><span>${s3} ${p.pas}</span><span>${s4} ${p.dri}</span></div>` : ""}
+                      ${fitLabel}
+                      <select class="slot-select" onchange="updateSquadSlot('${slot}', this.value)">
+                        <option value="">-- فارغ --</option>
+                        ${uniqueOwned.map((id) => {
+                          const item = PLAYER_MAP.get(id);
+                          const isUsedElsewhere = selectedIds.has(id) && currentId !== id;
+                          return `<option value="${id}" ${currentId === id ? "selected" : ""} ${isUsedElsewhere ? "disabled" : ""}>${item.ovr} ${item.name} (${item.pos})${isUsedElsewhere ? " [مستخدم]" : ""}</option>`;
+                        }).join("")}
+                      </select>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        const autoFillBtn = document.getElementById("autoFillBtn");
+        if (autoFillBtn) {
+          autoFillBtn.addEventListener("click", autoFillBestSquad);
+        }
+        return;
+      }
+
+      if (type === "multiSell") {
+        titleEl.textContent = "MULTI SELL";
+        const counts = {};
+        state.owned.forEach((id) => { counts[id] = (counts[id] || 0) + 1; });
+        const dupes = Object.entries(counts).filter(([, c]) => c > 1);
+        bodyEl.innerHTML = `
+          <button class="btn btn-red" onclick="sellDuplicates()">بيع جميع البطاقات المكررة دفعة واحدة 💰</button>
+          ${dupes.length === 0 ? `<p style="color:var(--muted)">لا توجد بطاقات مكررة حاليًا.</p>` : dupes.map(([id, c]) => {
+            const p = PLAYER_MAP.get(id);
+            return `<div class="row-item"><span>${p.ovr} ${p.name}</span><span>مكرر x${c - 1}</span></div>`;
+          }).join("")}
+        `;
+        return;
+      }
+
+      if (type === "achievements") {
+        titleEl.textContent = "ACHIEVEMENTS";
+        const m = calculateSquadMetrics();
+        bodyEl.innerHTML = `
+          <div class="row-item"><span>تقييم التشكيلة الحالية</span><strong>${m.squadRating} OVR • ${m.chemistry} CHEM</strong></div>
+          <div class="row-item"><span>عدد البطاقات المملوكة</span><strong>${state.owned.length}</strong></div>
+          <div class="row-item"><span>اللاعبون الفريدون (Collection)</span><strong>${new Set(state.owned).size} / ${TOTAL_PLAYERS}</strong></div>
+          <div class="row-item"><span>الباكدجات المفتوحة</span><strong>${state.packsOpened}</strong></div>
+          <div class="row-item"><span>عمليات المقايضة الناجحة</span><strong>${state.tradesDone}</strong></div>
+        `;
+        return;
+      }
+
+      titleEl.textContent = "COLLECTION";
+      const ownedSet = new Set(state.owned);
+      const q = searchQ.trim().toLowerCase();
+      const sample = PLAYERS_DB.filter((p) => !q || p.name.toLowerCase().includes(q) || p.nation.toLowerCase().includes(q)).slice(0, 30);
+      bodyEl.innerHTML = `
+        <input class="input" placeholder="ابحث في المجموعة..." value="${searchQ}" oninput="searchQ=this.value;renderModal('collection')" />
+        <div class="cards-grid">
+          ${sample.map((p) => {
+            const has = ownedSet.has(p.id);
+            return `<div style="opacity:${has ? 1 : 0.42}">${renderCardHTML(p, `<span style="font-size:0.75rem;">${has ? "✅ مملوك" : "🔒 مقفول"}</span>`)}</div>`;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    document.querySelectorAll(".tile[data-modal]").forEach((tile) => {
+      tile.addEventListener("click", () => openModal(tile.dataset.modal));
+    });
+
+    document.getElementById("goatsBox").addEventListener("click", () => openModal("goats"));
+    document.getElementById("collectionBar").addEventListener("click", () => openModal("collection"));
+    document.getElementById("adRewardBtn").addEventListener("click", claimFreeCoins);
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+
+    updateHUD();
+  </script>
+</body>
+</html>
