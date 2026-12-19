@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FOOTBALL GOATS - Single Screen Edition</title>
+  <!-- ضع كود شبكة الإعلانات الحقيقي (مثل Google AdSense) هنا بعد الموافقة على موقعك -->
   <style>
     :root {
       --bg-overlay: rgba(8, 12, 22, 0.74);
@@ -240,6 +241,16 @@
       font-weight: 900;
     }
 
+    .ad-slot {
+      background: rgba(10, 15, 26, 0.78);
+      border: 1px dashed rgba(245, 197, 66, 0.45);
+      border-radius: 12px;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -464,6 +475,239 @@
       <div class="coins">
         <span>🪙</span>
         <span id="coinsText">7,855,905</span>
+      </div>
+      <div class="level-circle" id="levelText">27</div>
+    </header>
+
+    <section class="goats-box" onclick="openModal('goats')">
+      <div class="trio">
+        <div class="g-card">
+          <div class="g-ovr">96</div>
+          <div class="g-pos">RW • ARG</div>
+          <div class="g-avatar">
+            <img src="81092.jpg" alt="Messi" onerror="this.remove(); this.parentElement.textContent='LM';" />
+          </div>
+          <div class="g-name">MESSI</div>
+        </div>
+        <div class="g-card mid">
+          <div class="g-ovr">96</div>
+          <div class="g-pos">ST • PRT</div>
+          <div class="g-avatar">
+            <img src="81095.jpg" alt="Ronaldo" onerror="this.remove(); this.parentElement.textContent='CR';" />
+          </div>
+          <div class="g-name">RONALDO</div>
+        </div>
+        <div class="g-card">
+          <div class="g-ovr">95</div>
+          <div class="g-pos">LW • BRA</div>
+          <div class="g-avatar">
+            <img src="81096.jpg" alt="Neymar Jr" onerror="this.remove(); this.parentElement.textContent='NJ';" />
+          </div>
+          <div class="g-name">NEYMAR JR</div>
+        </div>
+      </div>
+      <div class="goats-label">FOOTBALL GOATS</div>
+    </section>
+
+    <section class="row-2">
+      <div class="tile" onclick="openModal('packs')">
+        <div class="tile-icon">📦</div>
+        <div class="tile-title">PACKS (باكدجات)</div>
+      </div>
+      <div class="tile" onclick="openModal('market')">
+        <div class="tile-icon">🛒</div>
+        <div class="tile-title">MARKET (بيع وشراء)</div>
+      </div>
+    </section>
+
+    <section class="row-2">
+      <div class="tile" onclick="openModal('trade')">
+        <div class="tile-icon">🤝</div>
+        <div class="tile-title">TRADE (مقايضة)</div>
+      </div>
+      <div class="tile" onclick="openModal('squad')">
+        <div class="tile-icon">🛡️</div>
+        <div class="tile-title">CONCEPT SQUAD</div>
+      </div>
+    </section>
+
+    <section class="collection-bar" onclick="openModal('collection')">
+      <div>
+        <div style="font-size:1.15rem;font-weight:900;">COLLECTION</div>
+        <div style="font-size:0.78rem;color:var(--muted);" id="collectionSub">4,500 لاعب متاح</div>
+      </div>
+      <div class="ring" id="collectionRing" data-text="1%" style="--pct:1%;"></div>
+    </section>
+
+    <section class="row-3">
+      <div class="tile" onclick="openModal('multiSell')">
+        <div class="tile-icon">💰</div>
+        <div class="tile-title">MULTI SELL</div>
+      </div>
+      <div class="tile" onclick="claimFreeCoins()">
+        <div class="tile-icon">▶️</div>
+        <div class="tile-title">AD = 50K COINS</div>
+      </div>
+      <div class="tile" onclick="openModal('achievements')">
+        <div class="tile-icon">🏆</div>
+        <div class="tile-title">ACHIEVEMENTS</div>
+      </div>
+    </section>
+
+    <!-- مساحة مخصصة لتركيب كود الإعلان الحقيقي من شبكة الإعلانات -->
+    <div class="ad-slot" id="adContainer">
+      مساحة إعلانية جاهزة لتركيب كود شبكة الإعلانات (AdSense / Web Ads)
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">TITLE</h3>
+        <button class="close-btn" onclick="closeModal()">إغلاق ✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const TOTAL_PLAYERS = 4500;
+
+    const FEATURED = [
+      { id: "p-1", name: "Lionel Messi", ovr: 96, pos: "RW", nation: "🇦🇷 Argentina", club: "FC Barcelona", img: "81092.jpg", price: 1500000, pac: 94, sho: 94, pas: 97, dri: 99 },
+      { id: "p-2", name: "Cristiano Ronaldo", ovr: 96, pos: "ST", nation: "🇵🇹 Portugal", club: "Manchester Utd", img: "81095.jpg", price: 1550000, pac: 95, sho: 98, pas: 88, dri: 97 },
+      { id: "p-3", name: "Neymar Jr", ovr: 95, pos: "LW", nation: "🇧🇷 Brazil", club: "FC Barcelona", img: "81096.jpg", price: 1250000, pac: 94, sho: 93, pas: 94, dri: 97 },
+      { id: "p-4", name: "Kylian Mbappé", ovr: 91, pos: "ST", nation: "🇫🇷 France", club: "Real Madrid", img: "", price: 820000, pac: 97, sho: 90, pas: 81, dri: 92 },
+      { id: "p-5", name: "Erling Haaland", ovr: 91, pos: "ST", nation: "🇳🇴 Norway", club: "Manchester City", img: "", price: 760000, pac: 89, sho: 93, pas: 66, dri: 80 },
+      { id: "p-6", name: "Mohamed Salah", ovr: 89, pos: "RW", nation: "🇪🇬 Egypt", club: "Liverpool", img: "", price: 520000, pac: 89, sho: 87, pas: 82, dri: 88 },
+      { id: "p-7", name: "Vinícius Jr", ovr: 90, pos: "LW", nation: "🇧🇷 Brazil", club: "Real Madrid", img: "", price: 640000, pac: 95, sho: 84, pas: 81, dri: 91 },
+      { id: "p-8", name: "Jude Bellingham", ovr: 90, pos: "CAM", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 England", club: "Real Madrid", img: "", price: 610000, pac: 81, sho: 87, pas: 83, dri: 88 }
+    ];
+
+    const FIRST_NAMES = ["Lucas", "Mateo", "Thiago", "Enzo", "Julián", "Pedri", "Gavi", "Lamine", "Bukayo", "Martin", "Declan", "Florian", "Jamal", "Rafael", "Bruno", "Federico", "Lautaro", "Viktor", "Cole", "Phil"];
+    const LAST_NAMES = ["Silva", "Santos", "Fernandes", "Alvarez", "Martinez", "Saka", "Odegaard", "Rice", "Wirtz", "Musiala", "Leao", "Dias", "Chiesa", "Isak", "Palmer", "Foden", "Saliba", "Hakimi", "Torres", "Gomez"];
+    const NATIONS = ["🇧🇷 Brazil", "🇦🇷 Argentina", "🇫🇷 France", "🇪🇸 Spain", "🏴󠁧󠁢󠁥󠁮󠁧󠁿 England", "🇵🇹 Portugal", "🇩🇪 Germany", "🇮🇹 Italy", "🇳🇱 Netherlands", "🇪🇬 Egypt", "🇲🇦 Morocco", "🇳🇴 Norway"];
+    const CLUBS = ["Real Madrid", "FC Barcelona", "Manchester City", "Liverpool", "Arsenal", "Bayern Munich", "Inter Milan", "PSG", "AC Milan", "Juventus"];
+    const POSITIONS = ["ST", "LW", "RW", "CAM", "CM", "CDM", "LB", "CB", "RB", "GK"];
+
+    function generatePlayers() {
+      const arr = [...FEATURED];
+      let s = 20264500;
+      const rand = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296);
+
+      for (let i = arr.length + 1; i <= TOTAL_PLAYERS; i++) {
+        const fn = FIRST_NAMES[Math.floor(rand() * FIRST_NAMES.length)];
+        const ln = LAST_NAMES[Math.floor(rand() * LAST_NAMES.length)];
+        const nation = NATIONS[Math.floor(rand() * NATIONS.length)];
+        const club = CLUBS[Math.floor(rand() * CLUBS.length)];
+        const pos = POSITIONS[Math.floor(rand() * POSITIONS.length)];
+        const r = rand();
+        const ovr = r > 0.96 ? 88 + Math.floor(rand() * 7) : r > 0.72 ? 80 + Math.floor(rand() * 8) : r > 0.35 ? 73 + Math.floor(rand() * 7) : 65 + Math.floor(rand() * 8);
+        const base = Math.max(45, Math.min(95, ovr - 4 + Math.floor(rand() * 8)));
+
+        arr.push({
+          id: `p-${i}`,
+          name: `${fn} ${ln} #${i}`,
+          ovr,
+          pos,
+          nation,
+          club,
+          img: "",
+          price: Math.max(5000, Math.round((Math.pow(Math.max(1, ovr - 60), 2.45) * 1800) / 500) * 500),
+          pac: Math.min(99, base + Math.floor(rand() * 10)),
+          sho: Math.min(99, base - 3 + Math.floor(rand() * 12)),
+          pas: Math.min(99, base - 2 + Math.floor(rand() * 11)),
+          dri: Math.min(99, base + Math.floor(rand() * 10))
+        });
+      }
+      return arr;
+    }
+
+    const PLAYERS_DB = generatePlayers();
+    const PLAYER_MAP = new Map(PLAYERS_DB.map((p) => [p.id, p]));
+    const STORAGE_KEY = "goats_single_screen_v3";
+
+    const DEFAULT_SQUAD = {
+      LW: "p-3",
+      ST: "p-2",
+      RW: "p-1",
+      CAM: null,
+      CM: null,
+      CDM: null,
+      LB: null,
+      CB1: null,
+      CB2: null,
+      RB: null,
+      GK: null
+    };
+
+    const DEFAULT_STATE = {
+      coins: 7855905,
+      level: 27,
+      packsOpened: 0,
+      tradesDone: 0,
+      owned: ["p-1", "p-2", "p-3", "p-6"],
+      squad: { ...DEFAULT_SQUAD }
+    };
+
+    let state = loadState();
+    let currentModal = null;
+    let searchQ = "";
+    let posFilter = "ALL";
+    let tradeOffers = generateTradeOffers();
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.owned)) {
+          return {
+            ...DEFAULT_STATE,
+            ...saved,
+            squad: { ...DEFAULT_SQUAD, ...(saved.squad || {}) }
+          };
+        }
+      } catch {}
+      return {
+        ...DEFAULT_STATE,
+        owned: [...DEFAULT_STATE.owned],
+        squad: { ...DEFAULT_SQUAD }
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateHUD();
+    }
+
+    function updateHUD() {
+      document.getElementById("coinsText").textContent = state.coins.toLocaleString("en-US");
+      document.getElementById("levelText").textContent = state.level;
+      const unique = new Set(state.owned).size;
+      const pct = Math.max(1, Math.round((unique / PLAYERS_DB.length) * 100));
+      const ring = document.getElementById("collectionRing");
+      ring.dataset.text = `${pct}%`;
+      ring.style.setProperty("--pct", `${pct}%`);
+      document.getElementById("collectionSub").textContent = `${unique} / ${PLAYERS_DB.length.toLocaleString("en-US")} لاعب`;
+    }
+
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._id);
+      t._id = setTimeout(() => { t.style.display = "none"; }, 2300);
+    }
+
+    function claimFreeCoins() {
+      state.coins += 50000;
+      saveState();
+      toast("+50,000 عملة تمت إضافتها!");
+    }
+
+    function calculateSquadMetrics() {
+      const entries = Obj <span id="coinsText">7,855,905</span>
       </div>
       <div class="level-circle" id="levelText">27</div>
     </header>
