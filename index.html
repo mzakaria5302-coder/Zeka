@@ -378,7 +378,7 @@
 
     .modal {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       max-height: 88vh;
       background: #0f172a;
       border: 2px solid var(--gold);
@@ -779,6 +779,67 @@
       color: #cbd5e1;
     }
 
+    .designer-wrap {
+      display: grid;
+      grid-template-columns: minmax(195px, 235px) 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .designer-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 22px;
+    }
+
+    .designer-card {
+      width: 196px;
+      clip-path: polygon(10% 0%, 90% 0%, 100% 8%, 100% 84%, 50% 100%, 0% 84%, 0% 8%);
+      background: var(--gold-card-bg);
+      color: #18181b;
+      border-top: 2.5px solid var(--gold-card-edge);
+      padding: 10px 10px 20px;
+      position: relative;
+      overflow: visible;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6);
+      animation: cardPopOut 0.42s ease both;
+    }
+
+    .designer-card.gk-mode {
+      background: var(--gk-card-bg);
+      color: #f8fafc;
+      border-top-color: var(--gk-card-edge);
+    }
+
+    .designer-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .designer-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .designer-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .designer-field label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    @media (max-width: 560px) {
+      .designer-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .btn {
       background: linear-gradient(135deg, #eab308, #ca8a04);
       color: #111827;
@@ -940,9 +1001,9 @@
     </section>
 
     <section class="row-3">
-      <div class="tile" data-modal="multiSell">
-        <div class="tile-icon">💰</div>
-        <div class="tile-title">MULTI SELL</div>
+      <div class="tile" data-modal="cardDesigner">
+        <div class="tile-icon">🃏</div>
+        <div class="tile-title">CARD DESIGNER</div>
       </div>
       <div class="tile" id="adRewardBtn">
         <div class="tile-icon">▶️</div>
@@ -953,6 +1014,17 @@
         <div class="tile-title">ACHIEVEMENTS</div>
       </div>
     </section>
+
+    <div class="row-2">
+      <div class="tile" data-modal="multiSell">
+        <div class="tile-icon">💰</div>
+        <div class="tile-title">MULTI SELL</div>
+      </div>
+      <div class="tile" data-modal="collection">
+        <div class="tile-icon">📚</div>
+        <div class="tile-title">MY CARDS</div>
+      </div>
+    </div>
 
     <!-- مساحة مخصصة لتركيب كود الإعلان الحقيقي من شبكة الإعلانات -->
     <div class="ad-slot" id="adContainer">
@@ -1033,6 +1105,9 @@
       ]
     };
 
+    const STORAGE_KEY = "goats_single_screen_v12";
+    const CUSTOM_KEY = "goats_custom_cards_v12";
+
     function normalizeSlotPos(slot) {
       const clean = slot.replace(/\d+$/, "");
       if (clean === "LWB") return "LB";
@@ -1085,9 +1160,18 @@
       return arr;
     }
 
-    const PLAYERS_DB = generatePlayers();
+    function loadCustomCards() {
+      try {
+        const list = JSON.parse(localStorage.getItem(CUSTOM_KEY));
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    const customCards = loadCustomCards();
+    const PLAYERS_DB = [...customCards, ...generatePlayers()];
     const PLAYER_MAP = new Map(PLAYERS_DB.map((p) => [p.id, p]));
-    const STORAGE_KEY = "goats_single_screen_v11";
 
     const DEFAULT_SQUAD = {
       ST1: "p-4",
@@ -1114,6 +1198,22 @@
     let posFilter = "ALL";
     let tradeOffers = generateTradeOffers();
 
+    let draftCard = {
+      name: "Mbappé",
+      ovr: 91,
+      pos: "ST",
+      altPos: "LW",
+      pac: 96,
+      sho: 91,
+      pas: 80,
+      dri: 92,
+      def: 29,
+      phy: 76,
+      flag: "🇫🇷",
+      club: "RMA",
+      img: "https://commons.wikimedia.org/wiki/Special:FilePath/Kylian_Mbappe_-_France_v_Senegal_-_16_June_2026.jpg"
+    };
+
     function loadState() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -1137,6 +1237,10 @@
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       updateHUD();
+    }
+
+    function saveCustomCards() {
+      localStorage.setItem(CUSTOM_KEY, JSON.stringify(customCards));
     }
 
     function updateHUD() {
@@ -1300,6 +1404,36 @@
       `;
     }
 
+    function addCustomCardToCollection() {
+      const id = `custom-${Date.now()}`;
+      const ovrNum = Math.max(40, Math.min(99, Number(draftCard.ovr) || 91));
+      const newCard = {
+        id,
+        name: (draftCard.name || "Custom Player").trim(),
+        ovr: ovrNum,
+        pos: (draftCard.pos || "ST").trim().toUpperCase(),
+        altPos: (draftCard.altPos || "LW").trim().toUpperCase(),
+        nation: `${draftCard.flag || "🌍"} Custom`,
+        club: (draftCard.club || "GOATS").trim().toUpperCase(),
+        img: (draftCard.img || "").trim(),
+        price: Math.max(10000, ovrNum * 10000),
+        pac: Math.max(1, Math.min(99, Number(draftCard.pac) || 85)),
+        sho: Math.max(1, Math.min(99, Number(draftCard.sho) || 85)),
+        pas: Math.max(1, Math.min(99, Number(draftCard.pas) || 80)),
+        dri: Math.max(1, Math.min(99, Number(draftCard.dri) || 85)),
+        def: Math.max(1, Math.min(99, Number(draftCard.def) || 50)),
+        phy: Math.max(1, Math.min(99, Number(draftCard.phy) || 78))
+      };
+
+      customCards.unshift(newCard);
+      PLAYERS_DB.unshift(newCard);
+      PLAYER_MAP.set(newCard.id, newCard);
+      state.owned.push(newCard.id);
+      saveCustomCards();
+      saveState();
+      toast(`تمت إضافة كرت ${newCard.name} إلى مجموعتك!`);
+    }
+
     function openPack(cost, minOvr, count) {
       if (state.coins < cost) return toast("العملات غير كافية!");
       state.coins -= cost;
@@ -1401,6 +1535,100 @@
     function renderModal(type, extra = null) {
       const titleEl = document.getElementById("modalTitle");
       const bodyEl = document.getElementById("modalBody");
+
+      if (type === "cardDesigner") {
+        titleEl.textContent = "CARD DESIGNER - تصميم كرت لاعب";
+        const isGK = (draftCard.pos || "").trim().toUpperCase() === "GK";
+        const labels = isGK
+          ? ["DIV", "HAN", "KIC", "REF", "SPD", "POS"]
+          : ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"];
+        const vals = [draftCard.pac, draftCard.sho, draftCard.pas, draftCard.dri, draftCard.def, draftCard.phy];
+        const initials = (draftCard.name || "PL").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+        const avatarHTML = draftCard.img
+          ? `<img src="${draftCard.img}" alt="${draftCard.name}" onerror="this.remove(); this.parentElement.textContent='${initials}';" />`
+          : initials;
+
+        bodyEl.innerHTML = `
+          <div class="designer-wrap">
+            <div class="designer-stage">
+              <div class="designer-card ${isGK ? "gk-mode" : ""}">
+                <div class="fut-top">
+                  <div class="fut-ovr-box">
+                    <span>${draftCard.ovr || 91}</span>
+                    <span style="font-size:0.74rem;">${(draftCard.pos || "ST").toUpperCase()}</span>
+                  </div>
+                  <span class="fut-pos-chip">${(draftCard.altPos || "LW").toUpperCase()}</span>
+                </div>
+                <div class="fut-avatar">${avatarHTML}</div>
+                <div class="fut-name">${draftCard.name || "Mbappé"}</div>
+                <div class="fut-stats">
+                  ${labels.map((lbl, idx) => `<div class="fut-stat-cell"><span>${lbl}</span><span>${vals[idx] ?? 80}</span></div>`).join("")}
+                </div>
+                <div class="fut-nation">${draftCard.flag || "🇫🇷"} • ${(draftCard.club || "RMA").toUpperCase()}</div>
+              </div>
+            </div>
+
+            <div class="designer-form">
+              <div class="designer-field">
+                <label>اسم اللاعب</label>
+                <input class="input" type="text" value="${draftCard.name}" oninput="draftCard.name=this.value;renderModal('cardDesigner')" />
+              </div>
+              <div class="designer-field">
+                <label>التقييم (OVR)</label>
+                <input class="input" type="number" min="40" max="99" value="${draftCard.ovr}" oninput="draftCard.ovr=this.value;renderModal('cardDesigner')" />
+              </div>
+              <div class="designer-field">
+                <label>المركز الأساسي</label>
+                <input class="input" type="text" maxlength="4" value="${draftCard.pos}" oninput="draftCard.pos=this.value;renderModal('cardDesigner')" />
+              </div>
+              <div class="designer-field">
+                <label>المركز البديل</label>
+                <input class="input" type="text" maxlength="4" value="${draftCard.altPos}" oninput="draftCard.altPos=this.value;renderModal('cardDesigner')" />
+              </div>
+              <div class="designer-field">
+                <label>PAC / DIV</label>
+                <input class="input" type="number" min="1" max="99" value="${draftCard.pac}" oninput="draftCard.pac=this.value;renderModal('cardDesigner')" />
+              </div>
+              <div class="designer-field">
+                <label>SHO / HAN</label>
+                <input class="input" type="number" min="1" max="99" value="${draftCard.sho}" oninput="draftCard.sho=this.value;renderModal('cardDesigner')" />
+              </div>
+              <div class="designer-field">
+                <label>PAS / KIC</label>
+                <input class="input" type="number" min="1" max="99" value="${draftCard.pas}" oninput="draftCard.pas=this.value;renderModal('cardDesigner')" />
+              </div>
+              <div class="designer-field">
+                <label>DRI / REF</label>
+                <input class="input" type="number" min="1" max="99" value="${draftCard.dri}" oninput="draftCard.dri=this.value;renderModal('cardDesigner')" />
+              </div>
+              <div class="designer-field">
+                <label>DEF / SPD</label>
+                <input class="input" type="number" min="1" max="99" value="${draftCard.def}" oninput="draftCard.def=this.value;renderModal('cardDesigner')" />
+              </div>
+              <div class="designer-field">
+                <label>PHY / POS</label>
+                <input class="input" type="number" min="1" max="99" value="${draftCard.phy}" oninput="draftCard.phy=this.value;renderModal('cardDesigner')" />
+              </div>
+              <div class="designer-field">
+                <label>العلم</label>
+                <input class="input" type="text" value="${draftCard.flag}" oninput="draftCard.flag=this.value;renderModal('cardDesigner')" />
+              </div>
+              <div class="designer-field">
+                <label>اختصار النادي</label>
+                <input class="input" type="text" maxlength="5" value="${draftCard.club}" oninput="draftCard.club=this.value;renderModal('cardDesigner')" />
+              </div>
+              <div class="designer-field full">
+                <label>رابط صورة اللاعب</label>
+                <input class="input" type="text" value="${draftCard.img}" oninput="draftCard.img=this.value;renderModal('cardDesigner')" />
+              </div>
+              <div class="designer-field full">
+                <button class="btn" onclick="addCustomCardToCollection()">حفظ وإضافة الكرت إلى مجموعتي ✅</button>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
 
       if (type === "goats") {
         titleEl.textContent = "FOOTBALL GOATS";
