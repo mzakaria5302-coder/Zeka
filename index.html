@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FOOTBALL GOATS 27 - The Goat</title>
+  <title>FOOTBALL GOATS 27</title>
   <style>
     :root {
       --gold: #f7c948;
@@ -72,7 +72,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 7px;
       overflow: hidden;
     }
 
@@ -80,7 +80,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 14px;
       background: linear-gradient(180deg, rgba(20, 29, 51, 0.94), rgba(10, 15, 28, 0.96));
       border: 1px solid rgba(247, 201, 72, 0.35);
@@ -100,22 +100,22 @@
       gap: 5px;
       background: rgba(247, 201, 72, 0.12);
       border: 1px solid rgba(247, 201, 72, 0.45);
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-weight: 900;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--gold-soft);
     }
 
     .quick-plus {
-      width: 24px;
-      height: 24px;
+      width: 25px;
+      height: 25px;
       border-radius: 50%;
       border: none;
       background: linear-gradient(135deg, #fbbf24, #d97706);
       color: #111827;
       font-weight: 900;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -127,17 +127,17 @@
       gap: 5px;
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
     }
 
     .lvl-num {
       background: linear-gradient(135deg, #fde047, #eab308);
       color: #111827;
-      width: 21px;
-      height: 21px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       display: grid;
       place-items: center;
@@ -150,11 +150,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 11px;
       background: rgba(15, 23, 42, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: var(--muted);
       font-weight: 800;
       flex-shrink: 0;
@@ -165,43 +165,47 @@
       border: 1px solid rgba(247, 201, 72, 0.45);
       color: var(--gold-soft);
       border-radius: 8px;
-      padding: 2px 8px;
-      font-size: 0.68rem;
+      padding: 3px 9px;
+      font-size: 0.7rem;
       font-weight: 900;
       cursor: pointer;
     }
 
-    /* خانة The Goat: رونالدو وميسي في الأعلى ونيمار في المنتصف بالأسفل */
-    .goat-stage {
+    /* خانة THE GOAT في الرئيسية */
+    .goat-trigger-box {
       width: 100%;
-      flex: 1;
-      min-height: 0;
       border-radius: 17px;
-      padding: 7px 8px;
+      padding: 16px 14px;
       background:
-        radial-gradient(circle at 50% 25%, rgba(244, 63, 94, 0.25), transparent 68%),
-        linear-gradient(165deg, rgba(122, 12, 36, 0.88), rgba(13, 19, 34, 0.95));
-      border: 1.5px solid rgba(247, 201, 72, 0.55);
+        radial-gradient(circle at 50% 30%, rgba(244, 63, 94, 0.28), transparent 68%),
+        linear-gradient(165deg, rgba(122, 12, 36, 0.9), rgba(13, 19, 34, 0.96));
+      border: 1.5px solid rgba(247, 201, 72, 0.58);
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       align-items: center;
-      gap: 5px;
-      overflow: hidden;
+      justify-content: center;
+      gap: 4px;
       cursor: pointer;
       user-select: none;
-    }
-
-    .goat-header-title {
-      font-size: 0.92rem;
-      font-weight: 900;
-      letter-spacing: 1.2px;
-      color: var(--gold-soft);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
       flex-shrink: 0;
     }
 
+    .goat-trigger-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      color: var(--gold-soft);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .goat-trigger-sub {
+      font-size: 0.74rem;
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+
+    /* عرض الثلاثي عند الضغط على THE GOAT */
     .goat-pyramid {
       width: 100%;
       flex: 1;
@@ -210,16 +214,16 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
       overflow: hidden;
     }
 
     .goat-top-pair {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(2, 134px);
+      grid-template-columns: repeat(2, 146px);
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .goat-bottom-center {
@@ -230,10 +234,10 @@
 
     .mini-goat-card {
       position: relative;
-      width: 134px;
-      height: 156px;
-      border-radius: 15px 15px 38px 38px;
-      padding: 6px 7px 5px;
+      width: 146px;
+      height: 174px;
+      border-radius: 16px 16px 42px 42px;
+      padding: 7px 8px 6px;
       color: #fff;
       overflow: hidden;
       background:
@@ -250,7 +254,7 @@
       content: "";
       position: absolute;
       inset: 3px;
-      border-radius: 12px 12px 35px 35px;
+      border-radius: 13px 13px 39px 39px;
       border: 1px solid rgba(255, 220, 130, 0.5);
       pointer-events: none;
       z-index: 4;
@@ -274,27 +278,27 @@
     }
 
     .mini-ovr {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 900;
       color: var(--gold-soft);
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
     }
 
     .mini-pos {
-      font-size: 8.5px;
+      font-size: 9px;
       font-weight: 800;
       color: #fff3cc;
     }
 
     .mini-badge {
-      font-size: 7.5px;
+      font-size: 8px;
       font-weight: 900;
-      padding: 2px 4px;
+      padding: 2px 5px;
       border-radius: 5px;
       background: rgba(0, 0, 0, 0.45);
       border: 1px solid rgba(255, 220, 130, 0.35);
       color: var(--gold-soft);
-      max-width: 48px;
+      max-width: 52px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -303,9 +307,9 @@
     .mini-crop-box {
       position: relative;
       z-index: 2;
-      width: 98px;
-      height: 94px;
-      margin: -12px auto 0;
+      width: 108px;
+      height: 106px;
+      margin: -14px auto 0;
       border-radius: 14px 14px 8px 8px;
       overflow: hidden;
       background: rgba(15, 23, 42, 0.35);
@@ -328,7 +332,7 @@
       position: relative;
       z-index: 3;
       text-align: center;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 900;
       letter-spacing: 0.4px;
       color: #fff;
@@ -340,167 +344,23 @@
       text-overflow: ellipsis;
     }
 
-    /* بطاقة TOTS Crimson كاملة داخل النوافذ */
-    .tots-card {
-      position: relative;
-      width: 224px;
-      height: 312px;
-      border-radius: 20px 20px 62px 62px;
-      padding: 10px;
-      color: #fff;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 34%, rgba(255, 72, 118, 0.52), transparent 62%),
-        linear-gradient(165deg, var(--crimson-1) 0%, var(--crimson-2) 56%, var(--crimson-3) 100%);
-      border: 2.5px solid var(--gold);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.75);
-      user-select: none;
-    }
-
-    .tots-card::before {
-      content: "";
-      position: absolute;
-      inset: 4px;
-      border-radius: 16px 16px 58px 58px;
-      border: 1px solid rgba(255, 220, 130, 0.55);
-      pointer-events: none;
-      z-index: 4;
-    }
-
-    .tots-top-tag {
-      position: relative;
-      z-index: 3;
-      text-align: center;
-      font-size: 7.5px;
-      letter-spacing: 1.4px;
-      font-weight: 800;
-      color: var(--gold-soft);
-      text-transform: uppercase;
-      margin-bottom: 2px;
-    }
-
-    .tots-top-row {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-    }
-
-    .tots-stats-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      direction: ltr;
-    }
-
-    .tots-ovr {
-      font-size: 28px;
-      font-weight: 900;
-      line-height: 1;
-      color: var(--gold-soft);
-    }
-
-    .tots-pos {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #fff3cc;
-      line-height: 1.1;
-    }
-
-    .tots-nat {
-      font-size: 8.5px;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-    }
-
-    .tots-club-wrap {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(255, 220, 130, 0.35);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      font-size: 8px;
-      font-weight: 900;
-      color: var(--gold-soft);
-    }
-
-    .tots-club-wrap img {
-      width: 22px;
-      height: 22px;
-      object-fit: contain;
-    }
-
-    .tots-portrait-box {
-      position: relative;
-      z-index: 2;
-      width: 150px;
-      height: 154px;
-      margin: -16px auto 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      border-radius: 18px 18px 10px 10px;
-      -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
-    }
-
-    .tots-portrait-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 8%;
-    }
-
-    .tots-initials {
-      font-size: 32px;
-      font-weight: 900;
-      color: rgba(255, 230, 153, 0.85);
-    }
-
-    .tots-name-bar {
-      position: relative;
-      z-index: 3;
-      text-align: center;
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      color: #fff;
-      background: linear-gradient(90deg, transparent, rgba(190, 18, 60, 0.92), transparent);
-      padding: 3px 0;
-      margin-top: 3px;
-      border-top: 1px solid rgba(255, 220, 130, 0.4);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: 7px;
       flex-shrink: 0;
     }
 
     .mode-card {
-      border-radius: 14px;
-      padding: 8px 6px;
+      border-radius: 15px;
+      padding: 11px 8px;
       background: linear-gradient(155deg, rgba(24, 35, 61, 0.92), rgba(11, 17, 32, 0.96));
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
@@ -509,7 +369,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       text-align: center;
       user-select: none;
     }
@@ -520,24 +380,24 @@
     }
 
     .mode-icon {
-      font-size: 1.2rem;
+      font-size: 1.35rem;
       line-height: 1.05;
     }
 
     .mode-title {
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       font-weight: 900;
     }
 
     .mode-sub {
-      font-size: 0.62rem;
+      font-size: 0.66rem;
       color: var(--muted);
       font-weight: 700;
     }
 
     .dex-card {
-      border-radius: 15px;
-      padding: 8px 13px;
+      border-radius: 16px;
+      padding: 10px 14px;
       background: linear-gradient(135deg, rgba(14, 116, 144, 0.35), rgba(15, 23, 42, 0.95));
       border: 1px solid rgba(56, 189, 248, 0.4);
       display: flex;
@@ -548,8 +408,8 @@
     }
 
     .dex-pct-ring {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: conic-gradient(var(--cyan) var(--pct, 1%), rgba(30, 41, 59, 0.85) 0);
       display: grid;
@@ -559,17 +419,18 @@
 
     .dex-pct-ring::after {
       content: attr(data-pct);
-      width: 34px;
-      height: 34px;
+      width: 37px;
+      height: 37px;
       border-radius: 50%;
       background: #090e1a;
       display: grid;
       place-items: center;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 900;
       color: #e0f2fe;
     }
 
+    /* صفحة الشمال المخصصة لـ PACKS و TRADE */
     .left-side-box {
       flex: 1;
       display: flex;
@@ -598,6 +459,15 @@
     .side-big-card.trade-card {
       background: linear-gradient(155deg, rgba(14, 116, 144, 0.45), rgba(11, 17, 32, 0.95));
       border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .packs-art-img {
+      width: 100%;
+      max-height: 190px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 6px;
     }
 
     .backdrop {
@@ -643,7 +513,7 @@
     }
 
     .sheet-title {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 900;
       color: var(--gold-soft);
     }
@@ -673,7 +543,6 @@
       overflow-y: auto;
     }
 
-    /* تشكيلة My squad ثابتة بالكامل بدون سكرول */
     .squad-fixed-wrap {
       flex: 1;
       min-height: 0;
@@ -885,20 +754,6 @@
       min-width: 140px;
     }
 
-    .cards-strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .mini-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-
     .toast-msg {
       position: fixed;
       bottom: 12px;
@@ -944,10 +799,10 @@
             <button class="page-switch-btn" id="goLeftBtn">صفحة PACKS & TRADE ←</button>
           </div>
 
-          <!-- خانة The Goat: كريستيانو (97) وميسي (97) بالأعلى ونيمار (96) في المنتصف بالأسفل -->
-          <section class="goat-stage" id="goatStageBox" title="اضغط لعرض بطاقات The Goat">
-            <div class="goat-header-title">THE GOAT</div>
-            <div class="goat-pyramid" id="goatPyramid"></div>
+          <!-- خانة THE GOAT -->
+          <section class="goat-trigger-box" id="goatBoxBtn">
+            <div class="goat-trigger-title">THE GOAT</div>
+            <div class="goat-trigger-sub">اضغط لعرض بطاقات رونالدو وميسي ونيمار</div>
           </section>
 
           <section class="grid-2">
@@ -965,8 +820,8 @@
 
           <section class="dex-card" id="openDexCard">
             <div>
-              <div style="font-size:0.95rem;font-weight:900;color:#e0f2fe;">COLLECTION</div>
-              <div style="font-size:0.7rem;color:var(--muted);" id="dexProgressText">4 / 4,500 لاعب</div>
+              <div style="font-size:0.98rem;font-weight:900;color:#e0f2fe;">COLLECTION</div>
+              <div style="font-size:0.72rem;color:var(--muted);" id="dexProgressText">4 / 4,500 لاعب</div>
             </div>
             <div class="dex-pct-ring" id="dexRing" data-pct="1%" style="--pct:1%;"></div>
           </section>
@@ -1048,7 +903,8 @@
 
   <script>
     const TOTAL_PLAYERS = 4500;
-    const STORAGE_KEY = "goats_27_game_v4";
+    const STORAGE_KEY = "goats_27_game_v5";
+    const PACKS_BANNER_IMG = "81097.png";
     const NEYMAR_BARCA_IMG = "image_generation_content/14076943491341292644";
 
     const FEATURED = [
@@ -1168,58 +1024,6 @@
       `;
     }
 
-    function renderGoatPyramid() {
-      const ronaldo = FEATURED.find((p) => p.id === "p-2");
-      const messi = FEATURED.find((p) => p.id === "p-1");
-      const neymar = FEATURED.find((p) => p.id === "p-3");
-      const box = document.getElementById("goatPyramid");
-      if (!box) return;
-
-      box.innerHTML = `
-        <div class="goat-top-pair">
-          ${renderMiniGoatCard(ronaldo)}
-          ${renderMiniGoatCard(messi)}
-        </div>
-        <div class="goat-bottom-center">
-          ${renderMiniGoatCard(neymar)}
-        </div>
-      `;
-    }
-
-    function createCardHTML(player) {
-      const ovr = player.rating ?? player.ovr ?? 85;
-      const pos = player.position ?? player.pos ?? "ST";
-      const nat = player.nation ?? "INT";
-      const club = player.club ?? "GOATS";
-      const name = player.name ?? "PLAYER";
-      const initials = getInitials(name);
-      const clubAbbr = club.replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase() || "FC";
-
-      return `
-        <div class="tots-card">
-          <div class="tots-top-tag">TEAM OF THE SEASON</div>
-          <div class="tots-top-row">
-            <div class="tots-stats-col">
-              <span class="tots-ovr">${ovr}</span>
-              <span class="tots-pos">${pos}</span>
-              <span class="tots-nat">${nat}</span>
-            </div>
-            <div class="tots-club-wrap" title="${club}">
-              ${player.clubLogo
-                ? `<img src="${player.clubLogo}" alt="${club}" onerror="this.remove(); this.parentElement.textContent='${clubAbbr}';" />`
-                : clubAbbr}
-            </div>
-          </div>
-          <div class="tots-portrait-box">
-            ${player.image
-              ? `<img src="${player.image}" alt="${name}" onerror="this.remove(); const s=document.createElement('div'); s.className='tots-initials'; s.textContent='${initials}'; this.parentElement.appendChild(s);" />`
-              : `<div class="tots-initials">${initials}</div>`}
-          </div>
-          <div class="tots-name-bar">${name}</div>
-        </div>
-      `;
-    }
-
     function generatePlayers() {
       const arr = [...FEATURED];
       let s = 20264500;
@@ -1321,7 +1125,6 @@
       ring.dataset.pct = `${pct}%`;
       ring.style.setProperty("--pct", `${pct}%`);
       document.getElementById("dexProgressText").textContent = `${unique} / ${PLAYERS_DB.length.toLocaleString("en-US")} لاعب`;
-      renderGoatPyramid();
     }
 
     function showToast(msg) {
@@ -1483,7 +1286,7 @@
       activeView = viewName;
       editingSlot = null;
       const body = document.getElementById("sheetBody");
-      body.classList.toggle("scrollable", viewName !== "squad");
+      body.classList.toggle("scrollable", viewName !== "squad" && viewName !== "goats");
       document.getElementById("modalBackdrop").classList.add("open");
       renderView(viewName);
     }
@@ -1500,9 +1303,18 @@
 
       if (viewName === "goats") {
         title.textContent = "THE GOAT";
+        const ronaldo = PLAYER_MAP.get("p-2");
+        const messi = PLAYER_MAP.get("p-1");
+        const neymar = PLAYER_MAP.get("p-3");
         body.innerHTML = `
-          <div class="cards-strip">
-            ${["p-2", "p-1", "p-3"].map((id) => `<div class="mini-wrap">${createCardHTML(PLAYER_MAP.get(id))}</div>`).join("")}
+          <div class="goat-pyramid">
+            <div class="goat-top-pair">
+              ${renderMiniGoatCard(ronaldo)}
+              ${renderMiniGoatCard(messi)}
+            </div>
+            <div class="goat-bottom-center">
+              ${renderMiniGoatCard(neymar)}
+            </div>
           </div>
         `;
         return;
@@ -1511,6 +1323,7 @@
       if (viewName === "packs") {
         title.textContent = "PACKS STORE";
         body.innerHTML = `
+          <img class="packs-art-img" src="${PACKS_BANNER_IMG}" alt="PACKS" onerror="this.style.display='none'" />
           <div class="list-row">
             <div><strong>Standard Pack (3 بطاقات • 65+)</strong><div style="font-size:0.72rem;color:var(--muted)">تشكيلة عشوائية من قاعدة اللاعبين</div></div>
             <button class="btn" onclick="openPack(25000, 65, 3)">25K</button>
@@ -1523,7 +1336,7 @@
             <div><strong>GOAT Crimson Pack (1 بطاقة • 90+)</strong><div style="font-size:0.72rem;color:var(--muted)">بطاقة نجم بتقييم 90 فأعلى</div></div>
             <button class="btn btn-crimson" onclick="openPack(550000, 90, 1)">550K</button>
           </div>
-          ${extra ? `<div class="cards-strip">${extra.map((c) => `<div class="mini-wrap">${createCardHTML(c)}</div>`).join("")}</div>` : ""}
+          ${extra ? `<div class="goat-top-pair">${extra.slice(0, 2).map((c) => renderMiniGoatCard(c)).join("")}</div>` : ""}
         `;
         return;
       }
@@ -1535,7 +1348,7 @@
           const matchPos = posChoice === "ALL" || p.pos === posChoice;
           const matchQ = !q || p.name.toLowerCase().includes(q) || p.nation.toLowerCase().includes(q) || String(p.ovr).includes(q);
           return matchPos && matchQ;
-        }).slice(0, 10);
+        }).slice(0, 12);
 
         body.innerHTML = `
           <div class="controls-bar">
@@ -1545,14 +1358,12 @@
               ${POSITIONS.map((pos) => `<option value="${pos}" ${posChoice === pos ? "selected" : ""}>${pos}</option>`).join("")}
             </select>
           </div>
-          <div class="cards-strip">
-            ${filtered.map((p) => `
-              <div class="mini-wrap">
-                ${createCardHTML(p)}
-                <button class="btn" onclick="buyCard('${p.id}')">شراء • 🪙 ${p.price.toLocaleString("en-US")}</button>
-              </div>
-            `).join("")}
-          </div>
+          ${filtered.map((p) => `
+            <div class="list-row">
+              <div><strong>${p.ovr} • ${p.name}</strong><div style="font-size:0.72rem;color:var(--muted)">${p.pos} • ${p.nation} • ${p.club}</div></div>
+              <button class="btn" onclick="buyCard('${p.id}')">شراء • 🪙 ${p.price.toLocaleString("en-US")}</button>
+            </div>
+          `).join("")}
         `;
         return;
       }
@@ -1685,20 +1496,18 @@
       title.textContent = "COLLECTION";
       const ownedSet = new Set(state.owned);
       const q = searchText.trim().toLowerCase();
-      const list = PLAYERS_DB.filter((p) => !q || p.name.toLowerCase().includes(q) || p.nation.toLowerCase().includes(q)).slice(0, 12);
+      const list = PLAYERS_DB.filter((p) => !q || p.name.toLowerCase().includes(q) || p.nation.toLowerCase().includes(q)).slice(0, 16);
       body.innerHTML = `
         <input class="field" placeholder="ابحث في المجموعة..." value="${searchText}" oninput="searchText=this.value;renderView('collection')" />
-        <div class="cards-strip">
-          ${list.map((p) => {
-            const own = ownedSet.has(p.id);
-            return `
-              <div class="mini-wrap" style="opacity:${own ? 1 : 0.45}">
-                ${createCardHTML(p)}
-                <span style="font-size:0.74rem;font-weight:800;">${own ? "✅ مملوك" : "🔒 غير مملوك"}</span>
-              </div>
-            `;
-          }).join("")}
-        </div>
+        ${list.map((p) => {
+          const own = ownedSet.has(p.id);
+          return `
+            <div class="list-row" style="opacity:${own ? 1 : 0.55}">
+              <div><strong>${p.ovr} • ${p.name}</strong><div style="font-size:0.72rem;color:var(--muted)">${p.pos} • ${p.nation}</div></div>
+              <span style="font-size:0.76rem;font-weight:800;">${own ? "✅ مملوك" : "🔒 غير مملوك"}</span>
+            </div>
+          `;
+        }).join("")}
       `;
     }
 
@@ -1726,7 +1535,7 @@
       el.addEventListener("click", () => openSheet(el.dataset.open));
     });
 
-    document.getElementById("goatStageBox").addEventListener("click", () => openSheet("goats"));
+    document.getElementById("goatBoxBtn").addEventListener("click", () => openSheet("goats"));
     document.getElementById("openDexCard").addEventListener("click", () => openSheet("collection"));
 
     const addFiftyK = () => {
