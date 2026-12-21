@@ -3,11 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FOOTBALL GOATS 27 - Card & Squad Game</title>
+  <title>FOOTBALL GOATS 27 - The Goat</title>
   <style>
     :root {
-      --bg-dark: #060913;
-      --panel-bg: rgba(13, 19, 34, 0.86);
       --panel-border: rgba(255, 255, 255, 0.16);
       --gold: #f7c948;
       --gold-soft: #ffe699;
@@ -15,7 +13,6 @@
       --crimson-2: #460414;
       --crimson-3: #1b0108;
       --cyan: #38bdf8;
-      --emerald: #10b981;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -49,7 +46,6 @@
       gap: 10px;
     }
 
-    /* الشريط العلوي */
     .hud {
       display: flex;
       justify-content: space-between;
@@ -118,54 +114,97 @@
       font-size: 0.78rem;
     }
 
-    /* منصة عرض البطاقة الرئيسية بأسلوب ألعاب الكروت */
-    .showcase-stage {
-      position: relative;
-      border-radius: 22px;
-      padding: 12px 12px 14px;
+    /* الأيقونة المستطيلة المدمجة للثلاثة لاعبين + The Goat */
+    .goat-rect-banner {
+      width: 100%;
+      border-radius: 18px;
+      padding: 10px 12px;
       background:
-        radial-gradient(circle at 50% 25%, rgba(244, 63, 94, 0.24), transparent 65%),
-        linear-gradient(180deg, rgba(16, 23, 41, 0.88), rgba(8, 12, 22, 0.94));
-      border: 1px solid rgba(247, 201, 72, 0.35);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+        radial-gradient(circle at 50% 25%, rgba(244, 63, 94, 0.25), transparent 68%),
+        linear-gradient(165deg, rgba(122, 12, 36, 0.88), rgba(14, 20, 36, 0.95));
+      border: 1.5px solid rgba(247, 201, 72, 0.55);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      user-select: none;
     }
 
-    .stage-header {
+    .goat-rect-banner:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .trio-row {
       width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .trio-slot {
+      border-radius: 12px;
+      padding: 6px 5px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(10, 14, 26, 0.82));
+      border: 1px solid rgba(255, 220, 130, 0.35);
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      font-size: 0.76rem;
-      color: var(--gold-soft);
-      font-weight: 800;
-      letter-spacing: 0.6px;
+      gap: 4px;
+      overflow: hidden;
     }
 
-    .cycle-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(247, 201, 72, 0.4);
-      color: #fff;
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .card-viewport {
+    .trio-photo-box {
       width: 100%;
+      height: 76px;
+      border-radius: 9px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.65);
       display: flex;
+      align-items: center;
       justify-content: center;
-      align-items: center;
-      padding: 4px 0;
-      cursor: pointer;
     }
 
-    /* بطاقة TOTS Crimson بتناسق متوازن مع الشاشة */
+    .trio-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 10%;
+    }
+
+    .trio-fallback {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--gold-soft);
+    }
+
+    .trio-name {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .goat-caption {
+      width: 100%;
+      text-align: center;
+      padding-top: 3px;
+      border-top: 1px solid rgba(255, 220, 130, 0.25);
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      color: var(--gold-soft);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    /* بطاقة TOTS Crimson داخل النوافذ */
     .tots-card {
       position: relative;
       width: 246px;
@@ -183,11 +222,6 @@
         0 16px 32px rgba(0, 0, 0, 0.75),
         inset 0 0 18px rgba(255, 130, 160, 0.22);
       user-select: none;
-      transition: transform 0.22s ease;
-    }
-
-    .tots-card:hover {
-      transform: translateY(-3px) scale(1.015);
     }
 
     .tots-card::before {
@@ -323,7 +357,6 @@
       text-overflow: ellipsis;
     }
 
-    /* شبكة أوضاع اللعب بأسلوب ألعاب الكروت */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -386,7 +419,6 @@
       font-weight: 700;
     }
 
-    /* شريط المجموعة */
     .dex-card {
       border-radius: 18px;
       padding: 11px 16px;
@@ -422,7 +454,6 @@
       color: #e0f2fe;
     }
 
-    /* النوافذ المنبثقة */
     .backdrop {
       position: fixed;
       inset: 0;
@@ -487,7 +518,6 @@
       gap: 10px;
     }
 
-    /* تشكيلة الملعب بأسلوب نظيف */
     .squad-top-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -710,12 +740,9 @@
       </div>
     </header>
 
-    <section class="showcase-stage">
-      <div class="stage-header">
-        <span id="featuredTag">★ TOTS CRIMSON SHOWCASE</span>
-        <button class="cycle-btn" id="nextFeaturedBtn">تبديل اللاعب ↻</button>
-      </div>
-      <div class="card-viewport" id="homeCardSlot" title="اضغط لعرض أساطير اللعبة"></div>
+    <section class="goat-rect-banner" id="goatTrioBanner" title="اضغط لعرض بطاقات الثلاثي">
+      <div class="trio-row" id="trioRow"></div>
+      <div class="goat-caption">The Goat</div>
     </section>
 
     <section class="grid-2">
@@ -785,34 +812,21 @@
 
   <script>
     const TOTAL_PLAYERS = 4500;
-    const STORAGE_KEY = "goats_27_game_v1";
+    const STORAGE_KEY = "goats_27_game_v2";
 
     const FEATURED = [
       {
-        id: "p-4",
-        name: "MBAPPÉ",
-        rating: 91,
-        ovr: 91,
-        position: "ST",
-        pos: "ST",
-        nation: "FRA",
-        club: "Real Madrid",
-        clubLogo: "https://commons.wikimedia.org/wiki/Special:FilePath/Real_Madrid_CF.svg",
-        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kylian_Mbappe_-_France_v_Senegal_-_16_June_2026.jpg",
-        price: 820000
-      },
-      {
-        id: "p-1",
-        name: "MESSI",
-        rating: 96,
-        ovr: 96,
-        position: "RW",
-        pos: "RW",
-        nation: "ARG",
+        id: "p-3",
+        name: "NEYMAR JR",
+        rating: 95,
+        ovr: 95,
+        position: "LW",
+        pos: "LW",
+        nation: "BRA",
         club: "Barcelona",
         clubLogo: "https://commons.wikimedia.org/wiki/Special:FilePath/FC_Barcelona_%28crest%29.svg",
-        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_WC2022.jpg",
-        price: 1500000
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Neymar_FC_Barcelona_2015.jpg",
+        price: 1250000
       },
       {
         id: "p-2",
@@ -828,17 +842,30 @@
         price: 1550000
       },
       {
-        id: "p-3",
-        name: "NEYMAR JR",
-        rating: 95,
-        ovr: 95,
-        position: "LW",
-        pos: "LW",
-        nation: "BRA",
-        club: "Santos",
-        clubLogo: "https://commons.wikimedia.org/wiki/Special:FilePath/Santos_logo.svg",
-        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Neymar_Santos_2011.jpg",
-        price: 1250000
+        id: "p-1",
+        name: "MESSI",
+        rating: 96,
+        ovr: 96,
+        position: "RW",
+        pos: "RW",
+        nation: "ARG",
+        club: "Barcelona",
+        clubLogo: "https://commons.wikimedia.org/wiki/Special:FilePath/FC_Barcelona_%28crest%29.svg",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_WC2022.jpg",
+        price: 1500000
+      },
+      {
+        id: "p-4",
+        name: "MBAPPÉ",
+        rating: 91,
+        ovr: 91,
+        position: "ST",
+        pos: "ST",
+        nation: "FRA",
+        club: "Real Madrid",
+        clubLogo: "https://commons.wikimedia.org/wiki/Special:FilePath/Real_Madrid_CF.svg",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kylian_Mbappe_-_France_v_Senegal_-_16_June_2026.jpg",
+        price: 820000
       }
     ];
 
@@ -879,6 +906,25 @@
         .map((w) => w[0] || "")
         .join("")
         .toUpperCase() || "PL";
+    }
+
+    function renderTrioBanner() {
+      const trioIds = ["p-3", "p-2", "p-1"];
+      const rowEl = document.getElementById("trioRow");
+      if (!rowEl) return;
+
+      rowEl.innerHTML = trioIds.map((id) => {
+        const p = FEATURED.find((item) => item.id === id);
+        const initials = getInitials(p.name);
+        return `
+          <div class="trio-slot">
+            <div class="trio-photo-box">
+              <img src="${p.image}" alt="${p.name}" onerror="this.remove(); const s=document.createElement('div'); s.className='trio-fallback'; s.textContent='${initials}'; this.parentElement.appendChild(s);" />
+            </div>
+            <div class="trio-name">${p.name}</div>
+          </div>
+        `;
+      }).join("");
     }
 
     function createCardHTML(player) {
@@ -952,7 +998,6 @@
     const DEFAULT_STATE = {
       coins: 7855905,
       level: 27,
-      featuredIdx: 0,
       packsOpened: 0,
       tradesDone: 0,
       formation: "3-4-1-2",
@@ -1008,9 +1053,7 @@
       ring.dataset.pct = `${pct}%`;
       ring.style.setProperty("--pct", `${pct}%`);
       document.getElementById("dexProgressText").textContent = `${unique} / ${PLAYERS_DB.length.toLocaleString("en-US")} لاعب`;
-
-      const currentFeat = FEATURED[state.featuredIdx % FEATURED.length];
-      document.getElementById("homeCardSlot").innerHTML = createCardHTML(currentFeat);
+      renderTrioBanner();
     }
 
     function showToast(msg) {
@@ -1198,8 +1241,8 @@
       const body = document.getElementById("sheetBody");
 
       if (viewName === "goats") {
-        title.textContent = "FOOTBALL GOATS";
-        body.innerHTML = `<div class="cards-strip">${["p-1", "p-2", "p-3"].map((id) => `<div class="mini-wrap">${createCardHTML(PLAYER_MAP.get(id))}</div>`).join("")}</div>`;
+        title.textContent = "The Goat";
+        body.innerHTML = `<div class="cards-strip">${["p-3", "p-2", "p-1"].map((id) => `<div class="mini-wrap">${createCardHTML(PLAYER_MAP.get(id))}</div>`).join("")}</div>`;
         return;
       }
 
@@ -1409,12 +1452,8 @@
       el.addEventListener("click", () => openSheet(el.dataset.open));
     });
 
-    document.getElementById("homeCardSlot").addEventListener("click", () => openSheet("goats"));
+    document.getElementById("goatTrioBanner").addEventListener("click", () => openSheet("goats"));
     document.getElementById("openDexCard").addEventListener("click", () => openSheet("collection"));
-    document.getElementById("nextFeaturedBtn").addEventListener("click", () => {
-      state.featuredIdx = (state.featuredIdx + 1) % FEATURED.length;
-      saveState();
-    });
     document.getElementById("quickAddCoins").addEventListener("click", () => {
       state.coins += 50000;
       saveState();
