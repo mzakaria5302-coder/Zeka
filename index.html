@@ -2,11 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>FOOTBALL GOATS 27 - The Goat</title>
   <style>
     :root {
-      --panel-border: rgba(255, 255, 255, 0.16);
       --gold: #f7c948;
       --gold-soft: #ffe699;
       --crimson-1: #9b0e2c;
@@ -24,67 +23,98 @@
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     }
 
-    body {
-      min-height: 100vh;
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
       color: var(--text);
       background:
         radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.22), transparent 55%),
         radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.14), transparent 45%),
-        linear-gradient(rgba(6, 9, 19, 0.72), rgba(6, 9, 19, 0.88)),
+        linear-gradient(rgba(6, 9, 19, 0.74), rgba(6, 9, 19, 0.9)),
         url("81062.jpg") center top / cover no-repeat fixed;
+    }
+
+    .pager-viewport {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pager-track {
+      display: flex;
+      width: 200%;
+      height: 100%;
+      transform: translateX(0%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pager-track.show-left {
+      transform: translateX(50%);
+    }
+
+    .page-panel {
+      width: 50%;
+      height: 100dvh;
+      overflow: hidden;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      padding: 12px 10px 24px;
+      align-items: center;
+      padding: 8px 10px;
     }
 
     .app {
       width: 100%;
-      max-width: 480px;
+      max-width: 470px;
+      height: 100%;
+      max-height: 760px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 7px;
     }
 
     .hud {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 12px;
-      border-radius: 16px;
+      padding: 6px 11px;
+      border-radius: 15px;
       background: linear-gradient(180deg, rgba(20, 29, 51, 0.92), rgba(10, 15, 28, 0.95));
       border: 1px solid rgba(247, 201, 72, 0.35);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
     }
 
     .hud-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .coin-pill {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: rgba(247, 201, 72, 0.12);
       border: 1px solid rgba(247, 201, 72, 0.45);
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-weight: 900;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       color: var(--gold-soft);
     }
 
     .quick-plus {
-      width: 28px;
-      height: 28px;
+      width: 25px;
+      height: 25px;
       border-radius: 50%;
       border: none;
       background: linear-gradient(135deg, #fbbf24, #d97706);
       color: #111827;
       font-weight: 900;
-      font-size: 1rem;
+      font-size: 0.95rem;
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -93,48 +123,75 @@
     .lvl-badge {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 800;
     }
 
     .lvl-num {
       background: linear-gradient(135deg, #fde047, #eab308);
       color: #111827;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
+    }
+
+    .swipe-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .page-switch-btn {
+      background: rgba(247, 201, 72, 0.14);
+      border: 1px solid rgba(247, 201, 72, 0.45);
+      color: var(--gold-soft);
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
     }
 
     /* الأيقونة المستطيلة المدمجة للثلاثة لاعبين + The Goat */
     .goat-rect-banner {
       width: 100%;
-      border-radius: 18px;
-      padding: 10px 12px;
+      border-radius: 16px;
+      padding: 8px 10px;
       background:
         radial-gradient(circle at 50% 25%, rgba(244, 63, 94, 0.25), transparent 68%),
-        linear-gradient(165deg, rgba(122, 12, 36, 0.88), rgba(14, 20, 36, 0.95));
+        linear-gradient(165deg, rgba(122, 12, 36, 0.9), rgba(14, 20, 36, 0.95));
       border: 1.5px solid rgba(247, 201, 72, 0.55);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      gap: 6px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
       user-select: none;
+      flex-shrink: 0;
     }
 
     .goat-rect-banner:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       border-color: var(--gold);
     }
 
@@ -142,25 +199,25 @@
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 7px;
     }
 
     .trio-slot {
-      border-radius: 12px;
-      padding: 6px 5px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(10, 14, 26, 0.82));
+      border-radius: 11px;
+      padding: 5px 4px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(10, 14, 26, 0.85));
       border: 1px solid rgba(255, 220, 130, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       overflow: hidden;
     }
 
     .trio-photo-box {
       width: 100%;
-      height: 76px;
-      border-radius: 9px;
+      height: 68px;
+      border-radius: 8px;
       overflow: hidden;
       background: rgba(15, 23, 42, 0.65);
       display: flex;
@@ -176,16 +233,16 @@
     }
 
     .trio-fallback {
-      font-size: 1.1rem;
+      font-size: 1rem;
       font-weight: 900;
       color: var(--gold-soft);
     }
 
     .trio-name {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 900;
       color: #fff;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -195,11 +252,11 @@
     .goat-caption {
       width: 100%;
       text-align: center;
-      padding-top: 3px;
+      padding-top: 2px;
       border-top: 1px solid rgba(255, 220, 130, 0.25);
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 900;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.2px;
       color: var(--gold-soft);
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
     }
@@ -207,10 +264,10 @@
     /* بطاقة TOTS Crimson داخل النوافذ */
     .tots-card {
       position: relative;
-      width: 246px;
-      height: 344px;
-      border-radius: 22px 22px 68px 68px;
-      padding: 12px;
+      width: 236px;
+      height: 330px;
+      border-radius: 22px 22px 66px 66px;
+      padding: 11px;
       color: #fff;
       overflow: hidden;
       background:
@@ -228,7 +285,7 @@
       content: "";
       position: absolute;
       inset: 5px;
-      border-radius: 17px 17px 62px 62px;
+      border-radius: 17px 17px 60px 60px;
       border: 1px solid rgba(255, 220, 130, 0.55);
       pointer-events: none;
       z-index: 4;
@@ -238,8 +295,8 @@
       position: relative;
       z-index: 3;
       text-align: center;
-      font-size: 8.5px;
-      letter-spacing: 1.6px;
+      font-size: 8px;
+      letter-spacing: 1.5px;
       font-weight: 800;
       color: var(--gold-soft);
       text-transform: uppercase;
@@ -263,7 +320,7 @@
     }
 
     .tots-ovr {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 900;
       line-height: 1;
       color: var(--gold-soft);
@@ -271,14 +328,14 @@
     }
 
     .tots-pos {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #fff3cc;
       line-height: 1.1;
     }
 
     .tots-nat {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
       padding: 1.5px 6px;
       border-radius: 5px;
@@ -288,36 +345,36 @@
     }
 
     .tots-club-wrap {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       background: rgba(15, 23, 42, 0.45);
       border: 1px solid rgba(255, 220, 130, 0.35);
       display: grid;
       place-items: center;
       overflow: hidden;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 900;
       color: var(--gold-soft);
     }
 
     .tots-club-wrap img {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       object-fit: contain;
     }
 
     .tots-portrait-box {
       position: relative;
       z-index: 2;
-      width: 166px;
-      height: 174px;
+      width: 158px;
+      height: 164px;
       margin: -18px auto 0;
       display: flex;
       justify-content: center;
       align-items: flex-end;
       overflow: hidden;
-      border-radius: 22px 22px 10px 10px;
+      border-radius: 20px 20px 10px 10px;
       -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
       mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
     }
@@ -331,10 +388,10 @@
     }
 
     .tots-initials {
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 900;
       color: rgba(255, 230, 153, 0.85);
-      padding-bottom: 24px;
+      padding-bottom: 22px;
       text-shadow: 0 6px 14px rgba(0, 0, 0, 0.7);
     }
 
@@ -342,7 +399,7 @@
       position: relative;
       z-index: 3;
       text-align: center;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 900;
       letter-spacing: 0.8px;
       text-transform: uppercase;
@@ -360,28 +417,30 @@
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 7px;
+      flex-shrink: 0;
     }
 
     .mode-card {
       position: relative;
-      border-radius: 16px;
-      padding: 12px 10px;
+      border-radius: 15px;
+      padding: 10px 8px;
       background: linear-gradient(155deg, rgba(24, 35, 61, 0.92), rgba(11, 17, 32, 0.95));
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       text-align: center;
       transition: transform 0.14s ease, border-color 0.14s ease;
       user-select: none;
@@ -403,37 +462,38 @@
     }
 
     .mode-icon {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       line-height: 1.1;
     }
 
     .mode-title {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 900;
       letter-spacing: 0.3px;
     }
 
     .mode-sub {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       color: var(--muted);
       font-weight: 700;
     }
 
     .dex-card {
-      border-radius: 18px;
-      padding: 11px 16px;
+      border-radius: 16px;
+      padding: 9px 14px;
       background: linear-gradient(135deg, rgba(14, 116, 144, 0.35), rgba(15, 23, 42, 0.94));
       border: 1px solid rgba(56, 189, 248, 0.4);
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
     }
 
     .dex-pct-ring {
-      width: 56px;
-      height: 56px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background: conic-gradient(var(--cyan) var(--pct, 1%), rgba(30, 41, 59, 0.85) 0);
       display: grid;
@@ -443,15 +503,51 @@
 
     .dex-pct-ring::after {
       content: attr(data-pct);
-      width: 44px;
-      height: 44px;
+      width: 39px;
+      height: 39px;
       border-radius: 50%;
       background: #090e1a;
       display: grid;
       place-items: center;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 900;
       color: #e0f2fe;
+    }
+
+    /* صفحة الشمال المخصصة لـ PACKS و TRADE */
+    .left-side-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      background: linear-gradient(165deg, rgba(15, 23, 42, 0.88), rgba(8, 12, 22, 0.95));
+      border: 1px solid rgba(247, 201, 72, 0.35);
+    }
+
+    .side-big-card {
+      border-radius: 18px;
+      padding: 18px 14px;
+      background: linear-gradient(155deg, rgba(127, 13, 41, 0.88), rgba(20, 10, 18, 0.95));
+      border: 1.5px solid rgba(247, 201, 72, 0.45);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      transition: transform 0.14s ease;
+    }
+
+    .side-big-card.trade-card {
+      background: linear-gradient(155deg, rgba(14, 116, 144, 0.45), rgba(11, 17, 32, 0.95));
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .side-big-card:hover {
+      transform: translateY(-2px);
     }
 
     .backdrop {
@@ -473,7 +569,7 @@
     .sheet {
       width: 100%;
       max-width: 540px;
-      max-height: 90vh;
+      max-height: 88dvh;
       background: #0b1120;
       border: 1.5px solid rgba(247, 201, 72, 0.55);
       border-radius: 20px;
@@ -551,7 +647,7 @@
 
     .pitch-board {
       border-radius: 18px;
-      padding: 14px 8px;
+      padding: 12px 8px;
       border: 1.5px solid rgba(255, 255, 255, 0.35);
       background:
         radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0 46px, transparent 47px),
@@ -565,7 +661,7 @@
         );
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .pitch-row {
@@ -576,8 +672,8 @@
     }
 
     .pos-node {
-      width: 82px;
-      min-height: 98px;
+      width: 78px;
+      min-height: 92px;
       border-radius: 12px;
       padding: 5px 4px;
       background: linear-gradient(165deg, rgba(122, 12, 36, 0.86), rgba(15, 23, 42, 0.94));
@@ -586,7 +682,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
       transition: transform 0.14s ease;
@@ -603,7 +699,7 @@
     }
 
     .pos-tag {
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       font-weight: 900;
       color: var(--gold-soft);
       background: rgba(0, 0, 0, 0.4);
@@ -612,16 +708,16 @@
     }
 
     .pos-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 9px;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
       object-fit: cover;
       object-position: 50% 8%;
       border: 1px solid rgba(247, 201, 72, 0.4);
     }
 
     .pos-ovr {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 900;
       color: #fff;
       line-height: 1;
@@ -629,7 +725,7 @@
 
     .pos-name {
       width: 100%;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 800;
       color: #e2e8f0;
       text-align: center;
@@ -725,78 +821,119 @@
 </head>
 <body>
 
-  <main class="app">
-    <header class="hud">
-      <div class="hud-group">
-        <div class="coin-pill">
-          <span>🪙</span>
-          <span id="coinsVal">7,855,905</span>
-        </div>
-        <button class="quick-plus" id="quickAddCoins" title="+50,000">+</button>
-      </div>
-      <div class="lvl-badge">
-        <span>LVL</span>
-        <span class="lvl-num" id="lvlVal">27</span>
-      </div>
-    </header>
+  <div class="pager-viewport" id="pagerViewport">
+    <div class="pager-track" id="pagerTrack">
 
-    <section class="goat-rect-banner" id="goatTrioBanner" title="اضغط لعرض بطاقات الثلاثي">
-      <div class="trio-row" id="trioRow"></div>
-      <div class="goat-caption">The Goat</div>
-    </section>
+      <!-- الصفحة الرئيسية -->
+      <section class="page-panel">
+        <main class="app">
+          <header class="hud">
+            <div class="hud-group">
+              <div class="coin-pill">
+                <span>🪙</span>
+                <span id="coinsVal">7,855,905</span>
+              </div>
+              <button class="quick-plus" id="quickAddCoins" title="+50,000">+</button>
+            </div>
+            <div class="lvl-badge">
+              <span>LVL</span>
+              <span class="lvl-num" id="lvlVal">27</span>
+            </div>
+          </header>
 
-    <section class="grid-2">
-      <div class="mode-card accent-crimson" data-open="packs">
-        <div class="mode-icon">📦</div>
-        <div class="mode-title">PACKS</div>
-        <div class="mode-sub">فتح باكدجات اللاعبين</div>
-      </div>
-      <div class="mode-card" data-open="market">
-        <div class="mode-icon">🛒</div>
-        <div class="mode-title">MARKET</div>
-        <div class="mode-sub">سوق البيع والشراء</div>
-      </div>
-    </section>
+          <div class="swipe-nav">
+            <span>الصفحة الرئيسية</span>
+            <button class="page-switch-btn" id="goLeftBtn">صفحة PACKS & TRADE ←</button>
+          </div>
 
-    <section class="grid-2">
-      <div class="mode-card" data-open="trade">
-        <div class="mode-icon">🤝</div>
-        <div class="mode-title">TRADE</div>
-        <div class="mode-sub">مقايضة البطاقات</div>
-      </div>
-      <div class="mode-card accent-gold" data-open="squad">
-        <div class="mode-icon">🛡️</div>
-        <div class="mode-title">CONCEPT SQUAD</div>
-        <div class="mode-sub">بناء التشكيلة والتناغم</div>
-      </div>
-    </section>
+          <section class="goat-rect-banner" id="goatTrioBanner" title="اضغط لعرض بطاقات الثلاثي">
+            <div class="trio-row" id="trioRow"></div>
+            <div class="goat-caption">The Goat</div>
+          </section>
 
-    <section class="dex-card" id="openDexCard">
-      <div>
-        <div style="font-size:1.05rem;font-weight:900;color:#e0f2fe;">COLLECTION</div>
-        <div style="font-size:0.75rem;color:var(--muted);" id="dexProgressText">4 / 4,500 لاعب</div>
-      </div>
-      <div class="dex-pct-ring" id="dexRing" data-pct="1%" style="--pct:1%;"></div>
-    </section>
+          <section class="grid-2">
+            <div class="mode-card" data-open="market">
+              <div class="mode-icon">🛒</div>
+              <div class="mode-title">MARKET</div>
+              <div class="mode-sub">سوق البيع والشراء</div>
+            </div>
+            <div class="mode-card accent-gold" data-open="squad">
+              <div class="mode-icon">🛡️</div>
+              <div class="mode-title">My squad</div>
+              <div class="mode-sub">بناء التشكيلة والتناغم</div>
+            </div>
+          </section>
 
-    <section class="grid-3">
-      <div class="mode-card" data-open="multiSell">
-        <div class="mode-icon">💰</div>
-        <div class="mode-title">MULTI SELL</div>
-        <div class="mode-sub">بيع المكرر</div>
-      </div>
-      <div class="mode-card accent-gold" id="rewardBtn">
-        <div class="mode-icon">▶️</div>
-        <div class="mode-title">+50K COINS</div>
-        <div class="mode-sub">مكافأة سريعة</div>
-      </div>
-      <div class="mode-card" data-open="achievements">
-        <div class="mode-icon">🏆</div>
-        <div class="mode-title">STATS</div>
-        <div class="mode-sub">إنجازاتك</div>
-      </div>
-    </section>
-  </main>
+          <section class="dex-card" id="openDexCard">
+            <div>
+              <div style="font-size:1rem;font-weight:900;color:#e0f2fe;">COLLECTION</div>
+              <div style="font-size:0.72rem;color:var(--muted);" id="dexProgressText">4 / 4,500 لاعب</div>
+            </div>
+            <div class="dex-pct-ring" id="dexRing" data-pct="1%" style="--pct:1%;"></div>
+          </section>
+
+          <section class="grid-3">
+            <div class="mode-card" data-open="multiSell">
+              <div class="mode-icon">💰</div>
+              <div class="mode-title">MULTI SELL</div>
+              <div class="mode-sub">بيع المكرر</div>
+            </div>
+            <div class="mode-card accent-gold" id="rewardBtn">
+              <div class="mode-icon">▶️</div>
+              <div class="mode-title">+50K COINS</div>
+              <div class="mode-sub">مكافأة سريعة</div>
+            </div>
+            <div class="mode-card" data-open="achievements">
+              <div class="mode-icon">🏆</div>
+              <div class="mode-title">STATS</div>
+              <div class="mode-sub">إنجازاتك</div>
+            </div>
+          </section>
+        </main>
+      </section>
+
+      <!-- الصفحة التي على الشمال (PACKS & TRADE) -->
+      <section class="page-panel">
+        <main class="app">
+          <header class="hud">
+            <div class="hud-group">
+              <div class="coin-pill">
+                <span>🪙</span>
+                <span id="coinsValLeft">7,855,905</span>
+              </div>
+              <button class="quick-plus" id="quickAddCoinsLeft" title="+50,000">+</button>
+            </div>
+            <div class="lvl-badge">
+              <span>LVL</span>
+              <span class="lvl-num" id="lvlValLeft">27</span>
+            </div>
+          </header>
+
+          <div class="swipe-nav">
+            <button class="page-switch-btn" id="goHomeBtn">→ العودة للرئيسية</button>
+            <span>صفحة اليسار • PACKS & TRADE</span>
+          </div>
+
+          <div class="left-side-box">
+            <div class="side-big-card" data-open="packs">
+              <div style="font-size:2rem;">📦</div>
+              <div style="font-size:1.1rem;font-weight:900;color:var(--gold-soft);">PACKS</div>
+              <div style="font-size:0.78rem;color:var(--muted);">افتح باكدجات اللاعبين والنجوم</div>
+            </div>
+
+            <div class="side-big-card trade-card" data-open="trade">
+              <div style="font-size:2rem;">🤝</div>
+              <div style="font-size:1.1rem;font-weight:900;color:#e0f2fe;">TRADE</div>
+              <div style="font-size:0.78rem;color:var(--muted);">قايض بطاقاتك مع لاعبين آخرين</div>
+            </div>
+          </div>
+
+          <div style="height:6px;"></div>
+        </main>
+      </section>
+
+    </div>
+  </div>
 
   <div class="backdrop" id="modalBackdrop">
     <div class="sheet">
@@ -812,7 +949,8 @@
 
   <script>
     const TOTAL_PLAYERS = 4500;
-    const STORAGE_KEY = "goats_27_game_v2";
+    const STORAGE_KEY = "goats_27_game_v3";
+    const NEYMAR_BARCA_2015_IMG = "image_generation_content/17836542988192261320";
 
     const FEATURED = [
       {
@@ -825,7 +963,7 @@
         nation: "BRA",
         club: "Barcelona",
         clubLogo: "https://commons.wikimedia.org/wiki/Special:FilePath/FC_Barcelona_%28crest%29.svg",
-        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Neymar_FC_Barcelona_2015.jpg",
+        image: NEYMAR_BARCA_2015_IMG,
         price: 1250000
       },
       {
@@ -1023,6 +1161,12 @@
     let posChoice = "ALL";
     let editingSlot = null;
     let offers = makeOffers();
+    let isLeftPage = false;
+
+    function setPageSide(left) {
+      isLeftPage = Boolean(left);
+      document.getElementById("pagerTrack").classList.toggle("show-left", isLeftPage);
+    }
 
     function loadState() {
       try {
@@ -1045,8 +1189,11 @@
     }
 
     function refreshHUD() {
-      document.getElementById("coinsVal").textContent = state.coins.toLocaleString("en-US");
+      const coinFormatted = state.coins.toLocaleString("en-US");
+      document.getElementById("coinsVal").textContent = coinFormatted;
+      document.getElementById("coinsValLeft").textContent = coinFormatted;
       document.getElementById("lvlVal").textContent = state.level;
+      document.getElementById("lvlValLeft").textContent = state.level;
       const unique = new Set(state.owned).size;
       const pct = Math.max(1, Math.round((unique / PLAYERS_DB.length) * 100));
       const ring = document.getElementById("dexRing");
@@ -1163,18 +1310,6 @@
       saveState();
       renderView(activeView);
       showToast(`تم شراء ${p.name}`);
-    }
-
-    function sellCardAt(index) {
-      const id = state.owned[index];
-      const p = PLAYER_MAP.get(id);
-      if (!p) return;
-      const gain = Math.round(p.price * 0.75);
-      state.owned.splice(index, 1);
-      state.coins += gain;
-      saveState();
-      renderView(activeView);
-      showToast(`تم بيع ${p.name} (+${gain.toLocaleString("en-US")})`);
     }
 
     function sellAllDupes() {
@@ -1324,7 +1459,7 @@
       }
 
       if (viewName === "squad") {
-        title.textContent = "CONCEPT SQUAD";
+        title.textContent = "My squad";
         const st = getSquadStats();
         const rows = FORMATIONS[state.formation] || FORMATIONS["3-4-1-2"];
         const uniqueOwned = [...new Set(state.owned)];
@@ -1448,22 +1583,43 @@
       `;
     }
 
-    document.querySelectorAll(".mode-card[data-open]").forEach((el) => {
+    // سحب باللمس للتنقل بين الصفحة الرئيسية واليسار
+    let touchStartX = 0;
+    const viewport = document.getElementById("pagerViewport");
+    viewport.addEventListener("touchstart", (e) => {
+      if (e.touches && e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+      }
+    }, { passive: true });
+
+    viewport.addEventListener("touchend", (e) => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const diffX = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diffX) > 65) {
+        if (diffX > 0 && !isLeftPage) setPageSide(true);
+        else if (diffX < 0 && isLeftPage) setPageSide(false);
+      }
+    }, { passive: true });
+
+    document.getElementById("goLeftBtn").addEventListener("click", () => setPageSide(true));
+    document.getElementById("goHomeBtn").addEventListener("click", () => setPageSide(false));
+
+    document.querySelectorAll("[data-open]").forEach((el) => {
       el.addEventListener("click", () => openSheet(el.dataset.open));
     });
 
     document.getElementById("goatTrioBanner").addEventListener("click", () => openSheet("goats"));
     document.getElementById("openDexCard").addEventListener("click", () => openSheet("collection"));
-    document.getElementById("quickAddCoins").addEventListener("click", () => {
-      state.coins += 50000;
-      saveState();
-      showToast("+50,000 عملة");
-    });
-    document.getElementById("rewardBtn").addEventListener("click", () => {
+
+    const addFiftyK = () => {
       state.coins += 50000;
       saveState();
       showToast("+50,000 عملة تمت إضافتها!");
-    });
+    };
+    document.getElementById("quickAddCoins").addEventListener("click", addFiftyK);
+    document.getElementById("quickAddCoinsLeft").addEventListener("click", addFiftyK);
+    document.getElementById("rewardBtn").addEventListener("click", addFiftyK);
+
     document.getElementById("closeSheetBtn").addEventListener("click", closeSheet);
     document.getElementById("modalBackdrop").addEventListener("click", (e) => {
       if (e.target === e.currentTarget) closeSheet();
