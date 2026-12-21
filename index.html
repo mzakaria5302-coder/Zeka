@@ -162,7 +162,7 @@
       cursor: pointer;
     }
 
-    /* خانة THE GOAT في الرئيسية: الثلاثة جنب بعض زي الأول */
+    /* خانة THE GOAT في الرئيسية: الثلاثة جنب بعض بنفس الشكل */
     .goat-banner-row {
       width: 100%;
       border-radius: 17px;
@@ -189,7 +189,7 @@
 
     .trio-slot {
       border-radius: 11px;
-      padding: 5px 4px;
+      padding: 4px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(10, 14, 26, 0.85));
       border: 1px solid rgba(255, 220, 130, 0.35);
       display: flex;
@@ -199,9 +199,9 @@
       overflow: hidden;
     }
 
-    .trio-photo-box {
+    .trio-card-box {
       width: 100%;
-      height: 74px;
+      aspect-ratio: 3 / 4.2;
       border-radius: 8px;
       overflow: hidden;
       background: rgba(15, 23, 42, 0.65);
@@ -210,17 +210,10 @@
       justify-content: center;
     }
 
-    .trio-photo-box img {
+    .trio-card-box img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: 50% 10%;
-    }
-
-    .trio-fallback {
-      font-size: 1rem;
-      font-weight: 900;
-      color: var(--gold-soft);
+      object-fit: contain;
     }
 
     .trio-name {
@@ -244,74 +237,30 @@
       color: var(--gold-soft);
     }
 
-    /* عرض الثلاثة فوق بعض عند الضغط على THE GOAT */
+    /* عرض الثلاثة فوق بعض عند الضغط على THE GOAT بنفس شكل الكروت بالظبط */
     .goat-stack-list {
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .stacked-goat-row {
+    .stacked-card-item {
       width: 100%;
-      border-radius: 15px;
-      padding: 9px 12px;
-      background:
-        radial-gradient(circle at 20% 50%, rgba(255, 72, 118, 0.35), transparent 65%),
-        linear-gradient(155deg, var(--crimson-1) 0%, var(--crimson-2) 60%, var(--crimson-3) 100%);
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .stacked-avatar {
-      width: 72px;
-      height: 82px;
-      border-radius: 11px;
-      object-fit: cover;
-      object-position: 50% 10%;
-      border: 1px solid rgba(255, 220, 130, 0.45);
-      flex-shrink: 0;
-      background: rgba(15, 23, 42, 0.45);
-    }
-
-    .stacked-info {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .stacked-name {
-      font-size: 1.02rem;
-      font-weight: 900;
-      color: #fff;
-      white-space: nowrap;
+      max-width: 310px;
+      border-radius: 14px;
       overflow: hidden;
-      text-overflow: ellipsis;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.65);
+      background: rgba(15, 23, 42, 0.6);
     }
 
-    .stacked-meta {
-      font-size: 0.76rem;
-      color: var(--gold-soft);
-      font-weight: 800;
-    }
-
-    .stacked-ovr {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: var(--gold-soft);
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 220, 130, 0.35);
-      border-radius: 11px;
-      padding: 6px 10px;
-      line-height: 1;
-      flex-shrink: 0;
+    .stacked-card-item img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
     }
 
     .grid-2 {
@@ -810,7 +759,7 @@
             <button class="page-switch-btn" id="goLeftBtn">صفحة PACKS & TRADE ←</button>
           </div>
 
-          <!-- الثلاثة جنب بعض زي الأول في الواجهة -->
+          <!-- الثلاثة جنب بعض بنفس الشكل في الواجهة -->
           <section class="goat-banner-row" id="goatBoxBtn" title="اضغط لعرض الثلاثة فوق بعض">
             <div class="trio-row" id="trioRow"></div>
             <div class="goat-caption-line">THE GOAT</div>
@@ -923,45 +872,47 @@
 
   <script>
     const TOTAL_PLAYERS = 4500;
-    const STORAGE_KEY = "goats_27_game_v8";
+    const STORAGE_KEY = "goats_27_game_v9";
     const PACKS_BANNER_IMG = "81097.png";
-    const NEYMAR_2011_IMG = "https://commons.wikimedia.org/wiki/Special:FilePath/Neymar_Santos_2011.jpg";
+    const NEYMAR_CARD_IMG = "81096.jpg";
+    const MESSI_CARD_IMG = "81092.jpg";
+    const RONALDO_CARD_IMG = "81095.jpg";
 
     const FEATURED = [
       {
         id: "p-3",
         name: "NEYMAR JR",
-        rating: 96,
-        ovr: 96,
+        rating: 95,
+        ovr: 95,
         position: "LW",
         pos: "LW",
         nation: "BRA",
-        club: "Santos 2011",
-        image: NEYMAR_2011_IMG,
+        club: "FC Barcelona",
+        image: NEYMAR_CARD_IMG,
         price: 1400000
       },
       {
         id: "p-2",
         name: "RONALDO",
-        rating: 97,
-        ovr: 97,
+        rating: 96,
+        ovr: 96,
         position: "ST",
         pos: "ST",
         nation: "PRT",
         club: "Manchester Utd",
-        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_-_Celtic_2008.jpg",
+        image: RONALDO_CARD_IMG,
         price: 1650000
       },
       {
         id: "p-1",
         name: "MESSI",
-        rating: 97,
-        ovr: 97,
+        rating: 96,
+        ovr: 96,
         position: "RW",
         pos: "RW",
         nation: "ARG",
-        club: "Barcelona",
-        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_WC2022.jpg",
+        club: "FC Barcelona",
+        image: MESSI_CARD_IMG,
         price: 1650000
       },
       {
@@ -1006,17 +957,6 @@
       ]
     };
 
-    function getInitials(name = "") {
-      return name
-        .replace(/#\d+/g, "")
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map((w) => w[0] || "")
-        .join("")
-        .toUpperCase() || "PL";
-    }
-
     function renderTrioRow() {
       const trioIds = ["p-3", "p-2", "p-1"];
       const el = document.getElementById("trioRow");
@@ -1024,11 +964,10 @@
 
       el.innerHTML = trioIds.map((id) => {
         const p = FEATURED.find((item) => item.id === id);
-        const initials = getInitials(p.name);
         return `
           <div class="trio-slot">
-            <div class="trio-photo-box">
-              <img src="${p.image}" alt="${p.name}" onerror="this.remove(); const s=document.createElement('div'); s.className='trio-fallback'; s.textContent='${initials}'; this.parentElement.appendChild(s);" />
+            <div class="trio-card-box">
+              <img src="${p.image}" alt="${p.name}" />
             </div>
             <div class="trio-name">${p.name}</div>
           </div>
@@ -1320,13 +1259,8 @@
             ${stackedIds.map((id) => {
               const p = PLAYER_MAP.get(id);
               return `
-                <div class="stacked-goat-row">
-                  <img class="stacked-avatar" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'" />
-                  <div class="stacked-info">
-                    <div class="stacked-name">${p.name}</div>
-                    <div class="stacked-meta">${p.pos} • ${p.nation} • ${p.club}</div>
-                  </div>
-                  <div class="stacked-ovr">${p.ovr}</div>
+                <div class="stacked-card-item">
+                  <img src="${p.image}" alt="${p.name}" />
                 </div>
               `;
             }).join("")}
