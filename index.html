@@ -3,16 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FOOTBALL GOATS - TOTS Crimson</title>
-  <!-- ضع كود شبكة الإعلانات الحقيقي (مثل Google AdSense) هنا بعد الموافقة على موقعك -->
+  <title>FOOTBALL GOATS 27 - Card & Squad Game</title>
   <style>
     :root {
-      --bg-overlay: rgba(8, 12, 22, 0.52);
-      --tile-grad: linear-gradient(135deg, rgba(14, 116, 144, 0.88), rgba(29, 78, 216, 0.88));
-      --border: rgba(255, 255, 255, 0.28);
-      --gold: #f5c542;
-      --text: #ffffff;
-      --muted: #cbd5e1;
+      --bg-dark: #060913;
+      --panel-bg: rgba(13, 19, 34, 0.86);
+      --panel-border: rgba(255, 255, 255, 0.16);
+      --gold: #f7c948;
+      --gold-soft: #ffe699;
+      --crimson-1: #9b0e2c;
+      --crimson-2: #460414;
+      --crimson-3: #1b0108;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
 
     * {
@@ -26,600 +31,815 @@
       min-height: 100vh;
       color: var(--text);
       background:
-        linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+        radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.22), transparent 55%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.14), transparent 45%),
+        linear-gradient(rgba(6, 9, 19, 0.72), rgba(6, 9, 19, 0.88)),
         url("81062.jpg") center top / cover no-repeat fixed;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 12px;
+      align-items: flex-start;
+      padding: 12px 10px 24px;
     }
 
-    /* كود التصميم كما أرسلته */
-    .card-tots-crimson {
+    .app {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* الشريط العلوي */
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(20, 29, 51, 0.92), rgba(10, 15, 28, 0.95));
+      border: 1px solid rgba(247, 201, 72, 0.35);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .coin-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(247, 201, 72, 0.12);
+      border: 1px solid rgba(247, 201, 72, 0.45);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: var(--gold-soft);
+    }
+
+    .quick-plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #111827;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .lvl-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .lvl-num {
+      background: linear-gradient(135deg, #fde047, #eab308);
+      color: #111827;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.78rem;
+    }
+
+    /* منصة عرض البطاقة الرئيسية بأسلوب ألعاب الكروت */
+    .showcase-stage {
       position: relative;
-      width: 340px;
-      height: 480px;
-      border-radius: 28px 28px 90px 90px;
-      padding: 16px;
+      border-radius: 22px;
+      padding: 12px 12px 14px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(244, 63, 94, 0.24), transparent 65%),
+        linear-gradient(180deg, rgba(16, 23, 41, 0.88), rgba(8, 12, 22, 0.94));
+      border: 1px solid rgba(247, 201, 72, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--gold-soft);
+      font-weight: 800;
+      letter-spacing: 0.6px;
+    }
+
+    .cycle-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(247, 201, 72, 0.4);
+      color: #fff;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .card-viewport {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    /* بطاقة TOTS Crimson بتناسق متوازن مع الشاشة */
+    .tots-card {
+      position: relative;
+      width: 246px;
+      height: 344px;
+      border-radius: 22px 22px 68px 68px;
+      padding: 12px;
       color: #fff;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 35%, rgba(255, 65, 110, 0.55), transparent 60%),
-        linear-gradient(165deg, #7a0c24 0%, #3b0512 55%, #1d0209 100%);
-      border: 3px solid #f5c451;
+        radial-gradient(circle at 50% 34%, rgba(255, 72, 118, 0.52), transparent 62%),
+        linear-gradient(165deg, var(--crimson-1) 0%, var(--crimson-2) 56%, var(--crimson-3) 100%);
+      border: 2.5px solid var(--gold);
       box-shadow:
-        0 0 25px rgba(245, 196, 81, 0.35),
-        0 20px 45px rgba(0, 0, 0, 0.75),
-        inset 0 0 22px rgba(255, 120, 150, 0.25);
+        0 0 22px rgba(247, 201, 72, 0.28),
+        0 16px 32px rgba(0, 0, 0, 0.75),
+        inset 0 0 18px rgba(255, 130, 160, 0.22);
       user-select: none;
+      transition: transform 0.22s ease;
     }
 
-    .card-tots-crimson::before {
+    .tots-card:hover {
+      transform: translateY(-3px) scale(1.015);
+    }
+
+    .tots-card::before {
       content: "";
       position: absolute;
-      inset: 6px;
-      border-radius: 22px 22px 82px 82px;
-      border: 1.5px solid rgba(255, 215, 120, 0.65);
+      inset: 5px;
+      border-radius: 17px 17px 62px 62px;
+      border: 1px solid rgba(255, 220, 130, 0.55);
       pointer-events: none;
+      z-index: 4;
     }
 
-    .tots-banner-top {
-      text-align: center;
-      font-size: 11px;
-      letter-spacing: 2px;
-      font-weight: 700;
-      color: #ffd97d;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .card-header {
+    .tots-top-tag {
       position: relative;
-      z-index: 2;
+      z-index: 3;
+      text-align: center;
+      font-size: 8.5px;
+      letter-spacing: 1.6px;
+      font-weight: 800;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .tots-top-row {
+      position: relative;
+      z-index: 3;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
     }
 
-    .player-meta {
+    .tots-stats-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       direction: ltr;
     }
 
-    .rating {
-      font-size: 46px;
+    .tots-ovr {
+      font-size: 32px;
       font-weight: 900;
       line-height: 1;
-      color: #ffdf8e;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      color: var(--gold-soft);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
     }
 
-    .position {
-      font-size: 18px;
-      font-weight: 800;
-      color: #ffeab3;
-    }
-
-    .nation-code {
+    .tots-pos {
       font-size: 13px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
+      font-weight: 800;
+      color: #fff3cc;
+      line-height: 1.1;
+    }
+
+    .tots-nat {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 5px;
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
+      margin-top: 1px;
     }
 
-    .club-badge {
-      width: 46px;
-      height: 46px;
+    .tots-club-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 220, 130, 0.35);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 9px;
+      font-weight: 900;
+      color: var(--gold-soft);
+    }
+
+    .tots-club-wrap img {
+      width: 26px;
+      height: 26px;
       object-fit: contain;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
     }
 
-    .player-img-wrap {
+    .tots-portrait-box {
       position: relative;
       z-index: 2;
-      height: 235px;
+      width: 166px;
+      height: 174px;
+      margin: -18px auto 0;
       display: flex;
       justify-content: center;
       align-items: flex-end;
-      margin-top: -16px;
+      overflow: hidden;
+      border-radius: 22px 22px 10px 10px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
     }
 
-    .player-img {
-      max-height: 245px;
-      max-width: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.65));
+    .tots-portrait-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 8%;
+      filter: contrast(1.06) saturate(1.08) drop-shadow(0 8px 12px rgba(0, 0, 0, 0.7));
     }
 
-    .player-name {
+    .tots-initials {
+      font-size: 36px;
+      font-weight: 900;
+      color: rgba(255, 230, 153, 0.85);
+      padding-bottom: 24px;
+      text-shadow: 0 6px 14px rgba(0, 0, 0, 0.7);
+    }
+
+    .tots-name-bar {
       position: relative;
       z-index: 3;
       text-align: center;
-      font-size: 28px;
+      font-size: 19px;
       font-weight: 900;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: #ffffff;
-      background: linear-gradient(90deg, transparent, rgba(160, 15, 45, 0.9), transparent);
-      padding: 6px 0;
-      margin-top: 8px;
-      border-top: 1px solid rgba(255, 215, 120, 0.35);
-      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
+      color: #fff;
+      background: linear-gradient(90deg, transparent, rgba(190, 18, 60, 0.92), transparent);
+      padding: 4px 0;
+      margin-top: 4px;
+      border-top: 1px solid rgba(255, 220, 130, 0.4);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* واجهة اللعبة */
-    .screen {
-      width: 100%;
-      max-width: 520px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(10, 15, 26, 0.85);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 14px;
-      backdrop-filter: blur(6px);
-    }
-
-    .coins {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .level-circle {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #fde047, #ca8a04);
-      color: #1e1b08;
-      font-weight: 900;
+    /* شبكة أوضاع اللعب بأسلوب ألعاب الكروت */
+    .grid-2 {
       display: grid;
-      place-items: center;
-      border: 2px solid #fff3b0;
-    }
-
-    .featured-showcase {
-      background: rgba(17, 7, 11, 0.85);
-      border: 2px solid rgba(245, 196, 81, 0.55);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .showcase-scale {
-      transform: scale(0.76);
-      transform-origin: top center;
-      height: calc(480px * 0.76);
-      display: flex;
-      justify-content: center;
-    }
-
-    .goats-label {
-      font-size: 1.3rem;
-      font-weight: 900;
-      letter-spacing: 1px;
-      color: #ffdf8e;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .row-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 9px;
     }
 
-    .tile {
-      background: var(--tile-grad);
-      border: 1.5px solid var(--border);
-      border-radius: 15px;
-      padding: 13px 10px;
-      text-align: center;
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mode-card {
+      position: relative;
+      border-radius: 16px;
+      padding: 12px 10px;
+      background: linear-gradient(155deg, rgba(24, 35, 61, 0.92), rgba(11, 17, 32, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
       cursor: pointer;
-      transition: transform 0.15s ease, filter 0.15s ease;
-      backdrop-filter: blur(5px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
+      text-align: center;
+      transition: transform 0.14s ease, border-color 0.14s ease;
       user-select: none;
     }
 
-    .tile:hover {
+    .mode-card:hover {
       transform: translateY(-2px);
-      filter: brightness(1.08);
+      border-color: rgba(247, 201, 72, 0.65);
     }
 
-    .tile-icon {
-      font-size: 1.55rem;
-      line-height: 1;
+    .mode-card.accent-crimson {
+      background: linear-gradient(155deg, rgba(127, 13, 41, 0.88), rgba(28, 5, 13, 0.95));
+      border-color: rgba(247, 201, 72, 0.4);
     }
 
-    .tile-title {
-      font-size: 0.86rem;
+    .mode-card.accent-gold {
+      background: linear-gradient(155deg, rgba(120, 79, 10, 0.88), rgba(32, 20, 4, 0.95));
+      border-color: rgba(253, 224, 71, 0.5);
+    }
+
+    .mode-icon {
+      font-size: 1.45rem;
+      line-height: 1.1;
+    }
+
+    .mode-title {
+      font-size: 0.82rem;
       font-weight: 900;
+      letter-spacing: 0.3px;
     }
 
-    .collection-bar {
-      background: var(--tile-grad);
-      border: 1.5px solid var(--border);
-      border-radius: 15px;
-      padding: 11px 18px;
+    .mode-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* شريط المجموعة */
+    .dex-card {
+      border-radius: 18px;
+      padding: 11px 16px;
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.35), rgba(15, 23, 42, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.4);
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     }
 
-    .ring {
-      width: 64px;
-      height: 64px;
+    .dex-pct-ring {
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      background: conic-gradient(#38bdf8 var(--pct, 1%), rgba(15, 23, 42, 0.75) 0);
+      background: conic-gradient(var(--cyan) var(--pct, 1%), rgba(30, 41, 59, 0.85) 0);
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
-    .ring::after {
-      content: attr(data-text);
-      width: 48px;
-      height: 48px;
+    .dex-pct-ring::after {
+      content: attr(data-pct);
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: #0f172a;
+      background: #090e1a;
       display: grid;
       place-items: center;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 900;
+      color: #e0f2fe;
     }
 
-    .ad-slot {
-      background: rgba(10, 15, 26, 0.82);
-      border: 1px dashed rgba(245, 197, 66, 0.45);
-      border-radius: 12px;
-      padding: 8px 12px;
-      text-align: center;
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .modal-backdrop {
+    /* النوافذ المنبثقة */
+    .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 7, 18, 0.86);
+      background: rgba(2, 6, 17, 0.86);
       backdrop-filter: blur(6px);
       display: none;
       justify-content: center;
       align-items: center;
-      padding: 14px;
-      z-index: 50;
+      padding: 12px;
+      z-index: 60;
     }
 
-    .modal-backdrop.open {
+    .backdrop.open {
       display: flex;
     }
 
-    .modal {
+    .sheet {
       width: 100%;
-      max-width: 560px;
-      max-height: 88vh;
-      background: #0f172a;
-      border: 2px solid #f5c451;
-      border-radius: 18px;
+      max-width: 540px;
+      max-height: 90vh;
+      background: #0b1120;
+      border: 1.5px solid rgba(247, 201, 72, 0.55);
+      border-radius: 20px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
     }
 
-    .modal.squad-mode .modal-head {
-      display: none;
-    }
-
-    .modal-head {
-      padding: 12px 16px;
-      background: rgba(30, 41, 59, 0.92);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    .sheet-head {
+      padding: 11px 14px;
+      background: rgba(18, 27, 48, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
-    .close-btn {
-      background: #dc2626;
+    .sheet-title {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--gold-soft);
+    }
+
+    .btn-close {
+      background: rgba(220, 38, 38, 0.9);
       color: #fff;
       border: none;
-      border-radius: 8px;
-      padding: 6px 12px;
+      border-radius: 9px;
+      padding: 5px 11px;
       font-weight: 900;
+      font-size: 0.78rem;
       cursor: pointer;
     }
 
-    .modal-body {
-      padding: 14px;
+    .sheet-body {
+      padding: 12px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      align-items: center;
+      gap: 10px;
     }
 
-    .modal-body > * {
-      width: 100%;
+    /* تشكيلة الملعب بأسلوب نظيف */
+    .squad-top-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(122, 12, 36, 0.55), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(247, 201, 72, 0.35);
+      border-radius: 14px;
+      padding: 8px;
+      text-align: center;
     }
 
-    .card-center-wrap {
+    .stat-box-val {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--gold-soft);
+    }
+
+    .stat-box-lbl {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .squad-toolbar {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .pitch {
+    .pitch-board {
       border-radius: 18px;
-      padding: 16px 8px;
-      border: 2px solid rgba(255, 255, 255, 0.55);
+      padding: 14px 8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
       background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0 46px, transparent 47px),
+        linear-gradient(to bottom, transparent 49.5%, rgba(255, 255, 255, 0.2) 49.5%, rgba(255, 255, 255, 0.2) 50.5%, transparent 50.5%),
         repeating-linear-gradient(
           to bottom,
-          rgba(21, 128, 61, 0.78) 0px,
-          rgba(21, 128, 61, 0.78) 44px,
-          rgba(22, 101, 52, 0.86) 44px,
-          rgba(22, 101, 52, 0.86) 88px
+          rgba(16, 110, 56, 0.72) 0px,
+          rgba(16, 110, 56, 0.72) 42px,
+          rgba(13, 88, 45, 0.82) 42px,
+          rgba(13, 88, 45, 0.82) 84px
         );
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .pitch-line {
+    .pitch-row {
       display: flex;
       justify-content: space-around;
-      flex-wrap: wrap;
-      gap: 8px;
+      align-items: center;
+      gap: 6px;
     }
 
-    .slot-box {
-      width: 112px;
-      background: rgba(17, 7, 11, 0.88);
-      border: 1.5px solid #f5c451;
+    .pos-node {
+      width: 82px;
+      min-height: 98px;
       border-radius: 12px;
-      padding: 6px;
-      text-align: center;
+      padding: 5px 4px;
+      background: linear-gradient(165deg, rgba(122, 12, 36, 0.86), rgba(15, 23, 42, 0.94));
+      border: 1.5px solid rgba(247, 201, 72, 0.55);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+      transition: transform 0.14s ease;
     }
 
-    .slot-box img {
-      width: 58px;
-      height: 58px;
+    .pos-node:hover {
+      transform: translateY(-2px);
+    }
+
+    .pos-node.empty {
+      background: rgba(9, 13, 24, 0.72);
+      border-style: dashed;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .pos-tag {
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: var(--gold-soft);
+      background: rgba(0, 0, 0, 0.4);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .pos-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
       object-fit: cover;
-      object-position: 50% 6%;
-      border-radius: 8px;
-      margin: 0 auto;
+      object-position: 50% 8%;
+      border: 1px solid rgba(247, 201, 72, 0.4);
     }
 
-    .slot-select {
-      width: 100%;
-      padding: 4px;
-      font-size: 0.72rem;
-      border-radius: 6px;
-      background: #0f172a;
+    .pos-ovr {
+      font-size: 0.78rem;
+      font-weight: 900;
       color: #fff;
-      border: 1px solid #475569;
+      line-height: 1;
+    }
+
+    .pos-name {
+      width: 100%;
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: #e2e8f0;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .btn {
-      background: linear-gradient(135deg, #eab308, #ca8a04);
-      color: #111827;
       border: none;
-      border-radius: 8px;
-      padding: 7px 10px;
+      border-radius: 9px;
+      padding: 7px 11px;
       font-weight: 900;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       cursor: pointer;
+      background: linear-gradient(135deg, #facc15, #ca8a04);
+      color: #111827;
     }
 
-    .btn-red {
-      background: linear-gradient(135deg, #dc2626, #991b1b);
-      color: #fff;
-    }
-
-    .btn-blue {
+    .btn-crimson {
       background: linear-gradient(135deg, #e11d48, #9f1239);
       color: #fff;
     }
 
-    .filter-row {
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.09);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .controls-bar {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .input, .select {
+    .field, .picker {
       padding: 8px 10px;
-      border-radius: 8px;
-      background: #1e293b;
-      color: #fff;
-      border: 1px solid #475569;
-      font-size: 0.85rem;
-    }
-
-    .input { flex: 1; }
-
-    .row-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 10px;
-      padding: 10px;
-      gap: 8px;
+      background: #131c31;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.82rem;
     }
 
-    .toast {
+    .field {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .cards-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .mini-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toast-msg {
       position: fixed;
-      bottom: 16px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       background: #0f172a;
       border: 1.5px solid var(--gold);
       color: #fff;
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.88rem;
-      z-index: 100;
+      font-size: 0.84rem;
+      z-index: 120;
       display: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
     }
   </style>
 </head>
 <body>
 
-  <main class="screen">
-    <header class="top-bar">
-      <div class="coins">
-        <span>🪙</span>
-        <span id="coinsText">7,855,905</span>
+  <main class="app">
+    <header class="hud">
+      <div class="hud-group">
+        <div class="coin-pill">
+          <span>🪙</span>
+          <span id="coinsVal">7,855,905</span>
+        </div>
+        <button class="quick-plus" id="quickAddCoins" title="+50,000">+</button>
       </div>
-      <div class="level-circle" id="levelText">27</div>
+      <div class="lvl-badge">
+        <span>LVL</span>
+        <span class="lvl-num" id="lvlVal">27</span>
+      </div>
     </header>
 
-    <section class="featured-showcase" id="goatsBox">
-      <div class="goats-label">FOOTBALL GOATS</div>
-      <div class="showcase-scale" id="homeCardContainer"></div>
+    <section class="showcase-stage">
+      <div class="stage-header">
+        <span id="featuredTag">★ TOTS CRIMSON SHOWCASE</span>
+        <button class="cycle-btn" id="nextFeaturedBtn">تبديل اللاعب ↻</button>
+      </div>
+      <div class="card-viewport" id="homeCardSlot" title="اضغط لعرض أساطير اللعبة"></div>
     </section>
 
-    <section class="row-2">
-      <div class="tile" data-modal="packs">
-        <div class="tile-icon">📦</div>
-        <div class="tile-title">PACKS (باكدجات)</div>
+    <section class="grid-2">
+      <div class="mode-card accent-crimson" data-open="packs">
+        <div class="mode-icon">📦</div>
+        <div class="mode-title">PACKS</div>
+        <div class="mode-sub">فتح باكدجات اللاعبين</div>
       </div>
-      <div class="tile" data-modal="market">
-        <div class="tile-icon">🛒</div>
-        <div class="tile-title">MARKET (بيع وشراء)</div>
-      </div>
-    </section>
-
-    <section class="row-2">
-      <div class="tile" data-modal="trade">
-        <div class="tile-icon">🤝</div>
-        <div class="tile-title">TRADE (مقايضة)</div>
-      </div>
-      <div class="tile" data-modal="squad">
-        <div class="tile-icon">🛡️</div>
-        <div class="tile-title">CONCEPT SQUAD</div>
+      <div class="mode-card" data-open="market">
+        <div class="mode-icon">🛒</div>
+        <div class="mode-title">MARKET</div>
+        <div class="mode-sub">سوق البيع والشراء</div>
       </div>
     </section>
 
-    <section class="collection-bar" id="collectionBar">
+    <section class="grid-2">
+      <div class="mode-card" data-open="trade">
+        <div class="mode-icon">🤝</div>
+        <div class="mode-title">TRADE</div>
+        <div class="mode-sub">مقايضة البطاقات</div>
+      </div>
+      <div class="mode-card accent-gold" data-open="squad">
+        <div class="mode-icon">🛡️</div>
+        <div class="mode-title">CONCEPT SQUAD</div>
+        <div class="mode-sub">بناء التشكيلة والتناغم</div>
+      </div>
+    </section>
+
+    <section class="dex-card" id="openDexCard">
       <div>
-        <div style="font-size:1.15rem;font-weight:900;">COLLECTION</div>
-        <div style="font-size:0.78rem;color:var(--muted);" id="collectionSub">4,500 لاعب متاح</div>
+        <div style="font-size:1.05rem;font-weight:900;color:#e0f2fe;">COLLECTION</div>
+        <div style="font-size:0.75rem;color:var(--muted);" id="dexProgressText">4 / 4,500 لاعب</div>
       </div>
-      <div class="ring" id="collectionRing" data-text="1%" style="--pct:1%;"></div>
+      <div class="dex-pct-ring" id="dexRing" data-pct="1%" style="--pct:1%;"></div>
     </section>
 
-    <section class="row-3">
-      <div class="tile" data-modal="multiSell">
-        <div class="tile-icon">💰</div>
-        <div class="tile-title">MULTI SELL</div>
+    <section class="grid-3">
+      <div class="mode-card" data-open="multiSell">
+        <div class="mode-icon">💰</div>
+        <div class="mode-title">MULTI SELL</div>
+        <div class="mode-sub">بيع المكرر</div>
       </div>
-      <div class="tile" id="adRewardBtn">
-        <div class="tile-icon">▶️</div>
-        <div class="tile-title">AD = 50K COINS</div>
+      <div class="mode-card accent-gold" id="rewardBtn">
+        <div class="mode-icon">▶️</div>
+        <div class="mode-title">+50K COINS</div>
+        <div class="mode-sub">مكافأة سريعة</div>
       </div>
-      <div class="tile" data-modal="achievements">
-        <div class="tile-icon">🏆</div>
-        <div class="tile-title">ACHIEVEMENTS</div>
+      <div class="mode-card" data-open="achievements">
+        <div class="mode-icon">🏆</div>
+        <div class="mode-title">STATS</div>
+        <div class="mode-sub">إنجازاتك</div>
       </div>
     </section>
-
-    <!-- مساحة مخصصة لتركيب كود الإعلان الحقيقي من شبكة الإعلانات -->
-    <div class="ad-slot" id="adContainer">
-      مساحة إعلانية جاهزة لتركيب كود شبكة الإعلانات (AdSense / Web Ads)
-    </div>
   </main>
 
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal" id="modalBox">
-      <div class="modal-head">
-        <h3 id="modalTitle">TITLE</h3>
-        <button class="close-btn" id="closeModalBtn">إغلاق ✕</button>
+  <div class="backdrop" id="modalBackdrop">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title" id="sheetTitle">TITLE</div>
+        <button class="btn-close" id="closeSheetBtn">إغلاق ✕</button>
       </div>
-      <div class="modal-body" id="modalBody"></div>
+      <div class="sheet-body" id="sheetBody"></div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast-msg" id="toastBox"></div>
 
   <script>
-    function createCardByDesign(player, designCode = "tots-crimson") {
-      const designs = {
-        "tots-crimson": "card-tots-crimson"
-      };
-
-      const designClass = designs[designCode] || "card-tots-crimson";
-
-      return `
-        <div class="${designClass}" data-design="${designCode}">
-          <div class="tots-banner-top">TEAM OF THE SEASON</div>
-
-          <div class="card-header">
-            <div class="player-meta">
-              <span class="rating">${player.rating}</span>
-              <span class="position">${player.position}</span>
-              <span class="nation-code">${player.nation}</span>
-            </div>
-            <img class="club-badge" src="${player.clubLogo}" alt="${player.club}" onerror="this.style.visibility='hidden'" />
-          </div>
-
-          <div class="player-img-wrap">
-            <img class="player-img" src="${player.image}" alt="${player.name}" onerror="this.style.visibility='hidden'" />
-          </div>
-
-          <div class="player-name">${player.name}</div>
-        </div>
-      `;
-    }
-
-    function renderPlayerWithDesign(player, designCode = "tots-crimson", targetId = "card-container") {
-      const el = document.getElementById(targetId);
-      if (el) {
-        el.innerHTML = createCardByDesign(player, designCode);
-      }
-    }
-
     const TOTAL_PLAYERS = 4500;
+    const STORAGE_KEY = "goats_27_game_v1";
+
     const FEATURED = [
-      { id: "p-1", name: "MESSI", rating: 96, ovr: 96, position: "RW", pos: "RW", nation: "ARG", club: "Barcelona", clubLogo: "https://commons.wikimedia.org/wiki/Special:FilePath/FC_Barcelona_%28crest%29.svg", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_WC2022.jpg", price: 1500000 },
-      { id: "p-2", name: "RONALDO", rating: 96, ovr: 96, position: "ST", pos: "ST", nation: "PRT", club: "Manchester Utd", clubLogo: "https://commons.wikimedia.org/wiki/Special:FilePath/Manchester_United_FC_crest.svg", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_-_Celtic_2008.jpg", price: 1550000 },
-      { id: "p-3", name: "NEYMAR JR", rating: 95, ovr: 95, position: "LW", pos: "LW", nation: "BRA", club: "Santos", clubLogo: "https://commons.wikimedia.org/wiki/Special:FilePath/Santos_logo.svg", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Neymar_Santos_2011.jpg", price: 1250000 },
-      { id: "p-4", name: "MBAPPÉ", rating: 91, ovr: 91, position: "ST", pos: "ST", nation: "FRA", club: "Real Madrid", clubLogo: "https://commons.wikimedia.org/wiki/Special:FilePath/Real_Madrid_CF.svg", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kylian_Mbappe_-_France_v_Senegal_-_16_June_2026.jpg", price: 820000 }
+      {
+        id: "p-4",
+        name: "MBAPPÉ",
+        rating: 91,
+        ovr: 91,
+        position: "ST",
+        pos: "ST",
+        nation: "FRA",
+        club: "Real Madrid",
+        clubLogo: "https://commons.wikimedia.org/wiki/Special:FilePath/Real_Madrid_CF.svg",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kylian_Mbappe_-_France_v_Senegal_-_16_June_2026.jpg",
+        price: 820000
+      },
+      {
+        id: "p-1",
+        name: "MESSI",
+        rating: 96,
+        ovr: 96,
+        position: "RW",
+        pos: "RW",
+        nation: "ARG",
+        club: "Barcelona",
+        clubLogo: "https://commons.wikimedia.org/wiki/Special:FilePath/FC_Barcelona_%28crest%29.svg",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_WC2022.jpg",
+        price: 1500000
+      },
+      {
+        id: "p-2",
+        name: "RONALDO",
+        rating: 96,
+        ovr: 96,
+        position: "ST",
+        pos: "ST",
+        nation: "PRT",
+        club: "Manchester Utd",
+        clubLogo: "https://commons.wikimedia.org/wiki/Special:FilePath/Manchester_United_FC_crest.svg",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_-_Celtic_2008.jpg",
+        price: 1550000
+      },
+      {
+        id: "p-3",
+        name: "NEYMAR JR",
+        rating: 95,
+        ovr: 95,
+        position: "LW",
+        pos: "LW",
+        nation: "BRA",
+        club: "Santos",
+        clubLogo: "https://commons.wikimedia.org/wiki/Special:FilePath/Santos_logo.svg",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Neymar_Santos_2011.jpg",
+        price: 1250000
+      }
     ];
 
     const FIRST_NAMES = ["Lucas", "Mateo", "Thiago", "Enzo", "Julián", "Pedri", "Gavi", "Lamine", "Bukayo", "Martin", "Declan", "Florian", "Jamal", "Rafael", "Bruno", "Federico", "Lautaro", "Viktor", "Cole", "Phil"];
@@ -627,7 +847,73 @@
     const NATIONS = ["BRA", "ARG", "FRA", "ESP", "ENG", "PRT", "DEU", "ITA", "NLD", "EGY", "MAR", "NOR"];
     const CLUBS = ["Real Madrid", "FC Barcelona", "Manchester City", "Liverpool", "Arsenal", "Bayern Munich", "Inter Milan", "PSG", "AC Milan", "Juventus"];
     const POSITIONS = ["ST", "LW", "RW", "CAM", "CM", "CDM", "LB", "CB", "RB", "GK"];
-    const STORAGE_KEY = "goats_single_screen_v15";
+
+    const FORMATIONS = {
+      "3-4-1-2": [
+        ["ST1", "ST2"],
+        ["CAM"],
+        ["LM", "CM1", "CM2", "RM"],
+        ["CB1", "CB2", "CB3"],
+        ["GK"]
+      ],
+      "4-3-3": [
+        ["LW", "ST", "RW"],
+        ["CM1", "CDM", "CM2"],
+        ["LB", "CB1", "CB2", "RB"],
+        ["GK"]
+      ],
+      "4-4-2": [
+        ["ST1", "ST2"],
+        ["LM", "CM1", "CM2", "RM"],
+        ["LB", "CB1", "CB2", "RB"],
+        ["GK"]
+      ]
+    };
+
+    function getInitials(name = "") {
+      return name
+        .replace(/#\d+/g, "")
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((w) => w[0] || "")
+        .join("")
+        .toUpperCase() || "PL";
+    }
+
+    function createCardHTML(player) {
+      const ovr = player.rating ?? player.ovr ?? 85;
+      const pos = player.position ?? player.pos ?? "ST";
+      const nat = player.nation ?? "INT";
+      const club = player.club ?? "GOATS";
+      const name = player.name ?? "PLAYER";
+      const initials = getInitials(name);
+      const clubAbbr = club.replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase() || "FC";
+
+      return `
+        <div class="tots-card">
+          <div class="tots-top-tag">TEAM OF THE SEASON</div>
+          <div class="tots-top-row">
+            <div class="tots-stats-col">
+              <span class="tots-ovr">${ovr}</span>
+              <span class="tots-pos">${pos}</span>
+              <span class="tots-nat">${nat}</span>
+            </div>
+            <div class="tots-club-wrap" title="${club}">
+              ${player.clubLogo
+                ? `<img src="${player.clubLogo}" alt="${club}" onerror="this.remove(); this.parentElement.textContent='${clubAbbr}';" />`
+                : clubAbbr}
+            </div>
+          </div>
+          <div class="tots-portrait-box">
+            ${player.image
+              ? `<img src="${player.image}" alt="${name}" onerror="this.remove(); const s=document.createElement('div'); s.className='tots-initials'; s.textContent='${initials}'; this.parentElement.appendChild(s);" />`
+              : `<div class="tots-initials">${initials}</div>`}
+          </div>
+          <div class="tots-name-bar">${name}</div>
+        </div>
+      `;
+    }
 
     function generatePlayers() {
       const arr = [...FEATURED];
@@ -666,23 +952,43 @@
     const DEFAULT_STATE = {
       coins: 7855905,
       level: 27,
+      featuredIdx: 0,
       packsOpened: 0,
       tradesDone: 0,
+      formation: "3-4-1-2",
       owned: ["p-1", "p-2", "p-3", "p-4"],
-      squad: { ST1: "p-4", ST2: "p-2", CAM: null, LM: "p-3", CM1: null, CM2: null, RM: "p-1", CB1: null, CB2: null, CB3: null, GK: null }
+      squad: {
+        ST1: "p-4",
+        ST2: "p-2",
+        CAM: null,
+        LM: "p-3",
+        CM1: null,
+        CM2: null,
+        RM: "p-1",
+        CB1: null,
+        CB2: null,
+        CB3: null,
+        GK: null
+      }
     };
 
     let state = loadState();
-    let currentModal = null;
-    let searchQ = "";
-    let posFilter = "ALL";
-    let tradeOffers = generateTradeOffers();
+    let activeView = null;
+    let searchText = "";
+    let posChoice = "ALL";
+    let editingSlot = null;
+    let offers = makeOffers();
 
     function loadState() {
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved && Array.isArray(saved.owned)) {
-          return { ...DEFAULT_STATE, ...saved, squad: { ...DEFAULT_STATE.squad, ...(saved.squad || {}) } };
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (raw && Array.isArray(raw.owned)) {
+          return {
+            ...DEFAULT_STATE,
+            ...raw,
+            formation: FORMATIONS[raw.formation] ? raw.formation : "3-4-1-2",
+            squad: { ...DEFAULT_STATE.squad, ...(raw.squad || {}) }
+          };
         }
       } catch {}
       return { ...DEFAULT_STATE, owned: [...DEFAULT_STATE.owned], squad: { ...DEFAULT_STATE.squad } };
@@ -690,36 +996,107 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      updateHUD();
+      refreshHUD();
     }
 
-    function updateHUD() {
-      document.getElementById("coinsText").textContent = state.coins.toLocaleString("en-US");
-      document.getElementById("levelText").textContent = state.level;
+    function refreshHUD() {
+      document.getElementById("coinsVal").textContent = state.coins.toLocaleString("en-US");
+      document.getElementById("lvlVal").textContent = state.level;
       const unique = new Set(state.owned).size;
       const pct = Math.max(1, Math.round((unique / PLAYERS_DB.length) * 100));
-      const ring = document.getElementById("collectionRing");
-      ring.dataset.text = `${pct}%`;
+      const ring = document.getElementById("dexRing");
+      ring.dataset.pct = `${pct}%`;
       ring.style.setProperty("--pct", `${pct}%`);
-      document.getElementById("collectionSub").textContent = `${unique} / ${PLAYERS_DB.length.toLocaleString("en-US")} لاعب`;
+      document.getElementById("dexProgressText").textContent = `${unique} / ${PLAYERS_DB.length.toLocaleString("en-US")} لاعب`;
+
+      const currentFeat = FEATURED[state.featuredIdx % FEATURED.length];
+      document.getElementById("homeCardSlot").innerHTML = createCardHTML(currentFeat);
     }
 
-    function toast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      clearTimeout(t._id);
-      t._id = setTimeout(() => { t.style.display = "none"; }, 2300);
+    function showToast(msg) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 2200);
     }
 
-    function claimFreeCoins() {
-      state.coins += 50000;
+    function normalizePos(slot) {
+      const base = slot.replace(/\d+$/, "");
+      if (base === "LM") return "LW";
+      if (base === "RM") return "RW";
+      return base;
+    }
+
+    function getSquadStats() {
+      const rows = FORMATIONS[state.formation] || FORMATIONS["3-4-1-2"];
+      const slots = rows.flat();
+      let filled = 0;
+      let sum = 0;
+      let chemRaw = 0;
+      const clubs = [];
+      const nations = [];
+
+      slots.forEach((slot) => {
+        const p = state.squad[slot] ? PLAYER_MAP.get(state.squad[slot]) : null;
+        if (!p) return;
+        filled++;
+        sum += p.ovr;
+        chemRaw += p.pos === normalizePos(slot) ? 8 : 4;
+        clubs.push(p.club);
+        nations.push(p.nation);
+      });
+
+      const chem = Math.min(100, chemRaw + Math.max(0, clubs.length - new Set(clubs).size) * 4 + Math.max(0, nations.length - new Set(nations).size) * 3);
+      const ovr = filled === 0 ? 0 : Math.round(sum / slots.length);
+      return { ovr, chem, filled, total: slots.length };
+    }
+
+    function autoBuildSquad() {
+      const unique = [...new Set(state.owned)].map((id) => PLAYER_MAP.get(id)).filter(Boolean);
+      if (!unique.length) return showToast("لا يوجد لاعبون في مجموعتك!");
+      const slots = (FORMATIONS[state.formation] || FORMATIONS["3-4-1-2"]).flat();
+      const used = new Set();
+      const picked = [];
+      const next = { ...state.squad };
+
+      slots.forEach((slot) => {
+        const target = normalizePos(slot);
+        let best = null;
+        let bestScore = -Infinity;
+        unique.forEach((p) => {
+          if (used.has(p.id)) return;
+          const score = p.ovr + (p.pos === target ? 24 : 0) + picked.filter((x) => x.club === p.club).length * 4;
+          if (score > bestScore) {
+            bestScore = score;
+            best = p;
+          }
+        });
+        if (best) {
+          next[slot] = best.id;
+          used.add(best.id);
+          picked.push(best);
+        } else {
+          next[slot] = null;
+        }
+      });
+
+      state.squad = next;
       saveState();
-      toast("+50,000 عملة تمت إضافتها!");
+      renderView("squad");
+      showToast("تمت تعبئة أفضل تشكيلة متاحة!");
+    }
+
+    function assignPlayerToSlot(slot, playerId) {
+      state.squad[slot] = playerId || null;
+      editingSlot = null;
+      saveState();
+      renderView("squad");
+      showToast(`تم تحديث مركز ${slot}`);
     }
 
     function openPack(cost, minOvr, count) {
-      if (state.coins < cost) return toast("العملات غير كافية!");
+      if (state.coins < cost) return showToast("العملات غير كافية!");
       state.coins -= cost;
       state.packsOpened++;
       const pool = PLAYERS_DB.filter((p) => p.ovr >= minOvr);
@@ -730,216 +1107,144 @@
         pulled.push(card);
       }
       saveState();
-      renderModal("packs", pulled);
-      toast(`تم فتح الباكدج وحصلت على ${pulled.length} بطاقة!`);
+      renderView("packs", pulled);
+      showToast(`تم فتح الباكدج (+${pulled.length} بطاقة)`);
     }
 
-    function buyPlayer(id) {
+    function buyCard(id) {
       const p = PLAYER_MAP.get(id);
       if (!p) return;
-      if (state.coins < p.price) return toast("عملاتك لا تكفي للشراء!");
+      if (state.coins < p.price) return showToast("العملات غير كافية!");
       state.coins -= p.price;
       state.owned.push(id);
       saveState();
-      renderModal(currentModal);
-      toast(`تم شراء ${p.name}!`);
+      renderView(activeView);
+      showToast(`تم شراء ${p.name}`);
     }
 
-    function sellOwnedAt(idx) {
-      const id = state.owned[idx];
+    function sellCardAt(index) {
+      const id = state.owned[index];
       const p = PLAYER_MAP.get(id);
       if (!p) return;
-      const val = Math.round(p.price * 0.75);
-      state.owned.splice(idx, 1);
-      state.coins += val;
+      const gain = Math.round(p.price * 0.75);
+      state.owned.splice(index, 1);
+      state.coins += gain;
       saveState();
-      renderModal(currentModal);
-      toast(`تم بيع ${p.name} مقابل ${val.toLocaleString("en-US")}`);
+      renderView(activeView);
+      showToast(`تم بيع ${p.name} (+${gain.toLocaleString("en-US")})`);
     }
 
-    function sellDuplicates() {
+    function sellAllDupes() {
       const counts = {};
       state.owned.forEach((id) => { counts[id] = (counts[id] || 0) + 1; });
-      let earned = 0, sold = 0;
-      const kept = [];
+      let total = 0;
+      let sold = 0;
+      const keep = [];
       state.owned.forEach((id) => {
         if (counts[id] > 1) {
           counts[id]--;
           sold++;
-          earned += Math.round(PLAYER_MAP.get(id).price * 0.75);
+          total += Math.round(PLAYER_MAP.get(id).price * 0.75);
         } else {
-          kept.push(id);
+          keep.push(id);
         }
       });
-      if (!sold) return toast("لا توجد بطاقات مكررة!");
-      state.owned = kept;
-      state.coins += earned;
+      if (!sold) return showToast("لا توجد بطاقات مكررة!");
+      state.owned = keep;
+      state.coins += total;
       saveState();
-      renderModal("multiSell");
-      toast(`تم بيع ${sold} مكرر مقابل ${earned.toLocaleString("en-US")}`);
+      renderView("multiSell");
+      showToast(`تم بيع ${sold} مكرر (+${total.toLocaleString("en-US")})`);
     }
 
-    function generateTradeOffers() {
-      const traders = ["أحمد (ProGamer)", "يوسف (FUT_King)", "كريم (Madridista)", "عمر (BarcaFan)"];
-      return traders.map((trader, i) => ({
-        id: i,
+    function makeOffers() {
+      const names = ["أحمد (Pro)", "يوسف (FUT)", "كريم (GOAT)", "عمر (XI)"];
+      return names.map((trader, id) => ({
+        id,
         trader,
         giveCard: PLAYERS_DB[Math.floor(Math.random() * 120)],
         wantCard: PLAYERS_DB[Math.floor(Math.random() * 80)]
       }));
     }
 
-    function executeTrade(offerIdx) {
-      const offer = tradeOffers[offerIdx];
-      const ownedIdx = state.owned.indexOf(offer.wantCard.id);
-      if (ownedIdx === -1) return toast(`لا تملك بطاقة ${offer.wantCard.name} المطلوبة!`);
-      state.owned.splice(ownedIdx, 1);
+    function doTrade(idx) {
+      const offer = offers[idx];
+      const ownIdx = state.owned.indexOf(offer.wantCard.id);
+      if (ownIdx === -1) return showToast(`تحتاج بطاقة ${offer.wantCard.name} لإتمام المقايضة`);
+      state.owned.splice(ownIdx, 1);
       state.owned.push(offer.giveCard.id);
       state.tradesDone++;
-      tradeOffers = generateTradeOffers();
+      offers = makeOffers();
       saveState();
-      renderModal("trade");
-      toast(`تمت المقايضة وحصلت على ${offer.giveCard.name}!`);
+      renderView("trade");
+      showToast(`حصلت على ${offer.giveCard.name}!`);
     }
 
-    function updateSquadSlot(slot, playerId) {
-      state.squad[slot] = playerId || null;
-      saveState();
-      toast(`تم تحديث مركز ${slot}`);
-    }
-
-    function openModal(type) {
-      currentModal = type;
-      document.getElementById("modalBox").classList.toggle("squad-mode", type === "squad");
+    function openSheet(viewName) {
+      activeView = viewName;
+      editingSlot = null;
       document.getElementById("modalBackdrop").classList.add("open");
-      renderModal(type);
+      renderView(viewName);
     }
 
-    function closeModal() {
+    function closeSheet() {
+      activeView = null;
+      editingSlot = null;
       document.getElementById("modalBackdrop").classList.remove("open");
-      document.getElementById("modalBox").classList.remove("squad-mode");
-      currentModal = null;
     }
 
-    function renderModal(type, extra = null) {
-      const titleEl = document.getElementById("modalTitle");
-      const bodyEl = document.getElementById("modalBody");
+    function renderView(viewName, extra = null) {
+      const title = document.getElementById("sheetTitle");
+      const body = document.getElementById("sheetBody");
 
-      if (type === "goats") {
-        titleEl.textContent = "FOOTBALL GOATS";
-        bodyEl.innerHTML = `<div class="card-center-wrap">${["p-1", "p-2", "p-3"].map((id) => createCardByDesign(PLAYER_MAP.get(id), "tots-crimson")).join("")}</div>`;
+      if (viewName === "goats") {
+        title.textContent = "FOOTBALL GOATS";
+        body.innerHTML = `<div class="cards-strip">${["p-1", "p-2", "p-3"].map((id) => `<div class="mini-wrap">${createCardHTML(PLAYER_MAP.get(id))}</div>`).join("")}</div>`;
         return;
       }
 
-      if (type === "packs") {
-        titleEl.textContent = "PACKS STORE";
-        bodyEl.innerHTML = `
-          <div class="row-item">
-            <div><strong>Bronze/Silver Pack (3 بطاقات • 65+)</strong><div style="font-size:0.78rem;color:var(--muted)">حظ عشوائي من كل لاعبي العالم</div></div>
+      if (viewName === "packs") {
+        title.textContent = "PACKS STORE";
+        body.innerHTML = `
+          <div class="list-row">
+            <div><strong>Standard Pack (3 بطاقات • 65+)</strong><div style="font-size:0.74rem;color:var(--muted)">تشكيلة عشوائية من قاعدة اللاعبين</div></div>
             <button class="btn" onclick="openPack(25000, 65, 3)">25K</button>
           </div>
-          <div class="row-item">
-            <div><strong>Gold Mega Pack (3 بطاقات • 82+)</strong><div style="font-size:0.78rem;color:var(--muted)">فرصة عالية لنجوم الدوريات الكبرى</div></div>
+          <div class="list-row">
+            <div><strong>Prime Gold Pack (3 بطاقات • 82+)</strong><div style="font-size:0.74rem;color:var(--muted)">فرصة قوية لبطاقات التقييم المرتفع</div></div>
             <button class="btn" onclick="openPack(150000, 82, 3)">150K</button>
           </div>
-          <div class="row-item">
-            <div><strong>GOAT Icon Pack (1 بطاقة • 90+)</strong><div style="font-size:0.78rem;color:var(--muted)">مضمون لاعب بتقييم 90 فأعلى</div></div>
-            <button class="btn" onclick="openPack(550000, 90, 1)">550K</button>
+          <div class="list-row">
+            <div><strong>GOAT Crimson Pack (1 بطاقة • 90+)</strong><div style="font-size:0.74rem;color:var(--muted)">بطاقة نجم بتقييم 90 فأعلى</div></div>
+            <button class="btn btn-crimson" onclick="openPack(550000, 90, 1)">550K</button>
           </div>
-          ${extra ? `<h4 style="color:var(--gold);margin-top:6px;">نتيجة الباكدج:</h4><div class="card-center-wrap">${extra.map((c) => createCardByDesign(c, "tots-crimson")).join("")}</div>` : ""}
+          ${extra ? `<div class="cards-strip">${extra.map((c) => `<div class="mini-wrap">${createCardHTML(c)}</div>`).join("")}</div>` : ""}
         `;
         return;
       }
 
-      if (type === "market") {
-        titleEl.textContent = "MARKET";
-        const q = searchQ.trim().toLowerCase();
-        const list = PLAYERS_DB.filter((p) => {
-          const okPos = posFilter === "ALL" || p.pos === posFilter;
-          const okQ = !q || p.name.toLowerCase().includes(q) || p.nation.toLowerCase().includes(q) || String(p.ovr).includes(q);
-          return okPos && okQ;
-        }).slice(0, 12);
-        bodyEl.innerHTML = `
-          <div class="filter-row">
-            <input class="input" placeholder="ابحث بالاسم أو الجنسية أو التقييم..." value="${searchQ}" oninput="searchQ=this.value;renderModal('market')" />
-            <select class="select" onchange="posFilter=this.value;renderModal('market')">
-              <option value="ALL">كل المراكز</option>
-              ${POSITIONS.map((pos) => `<option value="${pos}" ${posFilter === pos ? "selected" : ""}>${pos}</option>`).join("")}
+      if (viewName === "market") {
+        title.textContent = "TRANSFER MARKET";
+        const q = searchText.trim().toLowerCase();
+        const filtered = PLAYERS_DB.filter((p) => {
+          const matchPos = posChoice === "ALL" || p.pos === posChoice;
+          const matchQ = !q || p.name.toLowerCase().includes(q) || p.nation.toLowerCase().includes(q) || String(p.ovr).includes(q);
+          return matchPos && matchQ;
+        }).slice(0, 10);
+
+        body.innerHTML = `
+          <div class="controls-bar">
+            <input class="field" placeholder="ابحث بالاسم أو الجنسية أو OVR..." value="${searchText}" oninput="searchText=this.value;renderView('market')" />
+            <select class="picker" onchange="posChoice=this.value;renderView('market')">
+              <option value="ALL">الكل</option>
+              ${POSITIONS.map((pos) => `<option value="${pos}" ${posChoice === pos ? "selected" : ""}>${pos}</option>`).join("")}
             </select>
           </div>
-          <h4>السوق (شراء لاعبين):</h4>
-          <div class="card-center-wrap">
-            ${list.map((p) => `${createCardByDesign(p, "tots-crimson")}<button class="btn" onclick="buyPlayer('${p.id}')">شراء ${p.name} (${p.price.toLocaleString("en-US")})</button>`).join("")}
-          </div>
-          <h4 style="margin-top:8px;">بطاقاتك المملوكة (بيع مقابل 75%):</h4>
-          <div class="card-center-wrap">
-            ${state.owned.slice(-8).reverse().map((id) => {
-              const idx = state.owned.lastIndexOf(id);
-              const p = PLAYER_MAP.get(id);
-              const sellVal = Math.round(p.price * 0.75);
-              return `${createCardByDesign(p, "tots-crimson")}<button class="btn btn-red" onclick="sellOwnedAt(${idx})">بيع ${p.name} (${sellVal.toLocaleString("en-US")})</button>`;
-            }).join("")}
-          </div>
-        `;
-        return;
-      }
-
-      if (type === "trade") {
-        titleEl.textContent = "PLAYER TRADE";
-        const ownedSet = new Set(state.owned);
-        bodyEl.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:0.82rem;color:var(--muted)">عروض مقايضة حية من لاعبين آخرين</span>
-            <button class="btn btn-blue" onclick="tradeOffers=generateTradeOffers();renderModal('trade')">تحديث العروض 🔄</button>
-          </div>
-          ${tradeOffers.map((o, idx) => {
-            const canTrade = ownedSet.has(o.wantCard.id);
-            return `
-              <div class="row-item" style="flex-direction:column;align-items:stretch;">
-                <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
-                  <strong>👤 ${o.trader}</strong>
-                  <span style="color:${canTrade ? "#4ade80" : "#f87171"}">${canTrade ? "متاح لديك المطلوب ✅" : "لا تملك البطاقة المطلوبة"}</span>
-                </div>
-                <div class="card-center-wrap">
-                  <div style="font-size:0.78rem;color:#4ade80;">ستحصل على:</div>
-                  ${createCardByDesign(o.giveCard, "tots-crimson")}
-                  <div style="font-size:0.78rem;color:#fbbf24;">المطلوب منك:</div>
-                  ${createCardByDesign(o.wantCard, "tots-crimson")}
-                </div>
-                <button class="btn" onclick="executeTrade(${idx})">إتمام المقايضة 🤝</button>
-              </div>
-            `;
-          }).join("")}
-        `;
-        return;
-      }
-
-      if (type === "squad") {
-        titleEl.textContent = "CONCEPT SQUAD (3-4-1-2)";
-        const uniqueOwned = [...new Set(state.owned)];
-        const lines = [["ST1", "ST2"], ["CAM"], ["LM", "CM1", "CM2", "RM"], ["CB1", "CB2", "CB3"], ["GK"]];
-        bodyEl.innerHTML = `
-          <div class="pitch">
-            ${lines.map((line) => `
-              <div class="pitch-line">
-                ${line.map((slot) => {
-                  const currentId = state.squad[slot];
-                  const p = currentId ? PLAYER_MAP.get(currentId) : null;
-                  return `
-                    <div class="slot-box">
-                      <div style="font-weight:900;color:#ffdf8e;font-size:0.78rem;">${p ? `${p.ovr} ${slot}` : slot}</div>
-                      ${p && p.image ? `<img src="${p.image}" alt="${p.name}" onerror="this.remove()" />` : `<div style="padding:14px 0;font-weight:900;">${slot}</div>`}
-                      <div style="font-size:0.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p ? p.name : "اختر لاعب"}</div>
-                      <select class="slot-select" onchange="updateSquadSlot('${slot}', this.value)">
-                        <option value="">-- فارغ --</option>
-                        ${uniqueOwned.map((id) => {
-                          const item = PLAYER_MAP.get(id);
-                          return `<option value="${id}" ${currentId === id ? "selected" : ""}>${item.ovr} ${item.name} (${item.pos})</option>`;
-                        }).join("")}
-                      </select>
-                    </div>
-                  `;
-                }).join("")}
+          <div class="cards-strip">
+            ${filtered.map((p) => `
+              <div class="mini-wrap">
+                ${createCardHTML(p)}
+                <button class="btn" onclick="buyCard('${p.id}')">شراء • 🪙 ${p.price.toLocaleString("en-US")}</button>
               </div>
             `).join("")}
           </div>
@@ -947,64 +1252,185 @@
         return;
       }
 
-      if (type === "multiSell") {
-        titleEl.textContent = "MULTI SELL";
-        const counts = {};
-        state.owned.forEach((id) => { counts[id] = (counts[id] || 0) + 1; });
-        const dupes = Object.entries(counts).filter(([, c]) => c > 1);
-        bodyEl.innerHTML = `
-          <button class="btn btn-red" onclick="sellDuplicates()">بيع جميع البطاقات المكررة دفعة واحدة 💰</button>
-          ${dupes.length === 0 ? `<p style="color:var(--muted)">لا توجد بطاقات مكررة حاليًا.</p>` : dupes.map(([id, c]) => {
-            const p = PLAYER_MAP.get(id);
-            return `<div class="row-item"><span>${p.ovr} ${p.name}</span><span>مكرر x${c - 1}</span></div>`;
+      if (viewName === "trade") {
+        title.textContent = "PLAYER TRADE";
+        const ownedSet = new Set(state.owned);
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:0.78rem;color:var(--muted)">عروض مقايضة متاحة</span>
+            <button class="btn btn-ghost" onclick="offers=makeOffers();renderView('trade')">تحديث ↻</button>
+          </div>
+          ${offers.map((o, idx) => {
+            const hasWant = ownedSet.has(o.wantCard.id);
+            return `
+              <div class="list-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+                  <strong>${o.trader}</strong>
+                  <span style="color:${hasWant ? "#34d399" : "#f87171"}">${hasWant ? "جاهز للمقايضة" : "ينقصك المطلوب"}</span>
+                </div>
+                <div style="display:flex;justify-content:space-around;gap:8px;font-size:0.78rem;">
+                  <span>تحصل: <strong>${o.giveCard.name} (${o.giveCard.ovr})</strong></span>
+                  <span>تعطي: <strong>${o.wantCard.name} (${o.wantCard.ovr})</strong></span>
+                </div>
+                <button class="btn" onclick="doTrade(${idx})">تأكيد المقايضة</button>
+              </div>
+            `;
           }).join("")}
         `;
         return;
       }
 
-      if (type === "achievements") {
-        titleEl.textContent = "ACHIEVEMENTS";
-        bodyEl.innerHTML = `
-          <div class="row-item"><span>عدد البطاقات المملوكة</span><strong>${state.owned.length}</strong></div>
-          <div class="row-item"><span>اللاعبون الفريدون (Collection)</span><strong>${new Set(state.owned).size} / ${TOTAL_PLAYERS}</strong></div>
-          <div class="row-item"><span>الباكدجات المفتوحة</span><strong>${state.packsOpened}</strong></div>
-          <div class="row-item"><span>عمليات المقايضة الناجحة</span><strong>${state.tradesDone}</strong></div>
+      if (viewName === "squad") {
+        title.textContent = "CONCEPT SQUAD";
+        const st = getSquadStats();
+        const rows = FORMATIONS[state.formation] || FORMATIONS["3-4-1-2"];
+        const uniqueOwned = [...new Set(state.owned)];
+        const usedInPitch = new Set(rows.flat().map((s) => state.squad[s]).filter(Boolean));
+
+        body.innerHTML = `
+          <div class="squad-top-stats">
+            <div>
+              <div class="stat-box-val">${st.ovr}</div>
+              <div class="stat-box-lbl">OVR</div>
+            </div>
+            <div>
+              <div class="stat-box-val">${st.chem}</div>
+              <div class="stat-box-lbl">CHEM</div>
+            </div>
+            <div>
+              <div class="stat-box-val">${st.filled}/${st.total}</div>
+              <div class="stat-box-lbl">PLAYERS</div>
+            </div>
+          </div>
+
+          <div class="squad-toolbar">
+            <select class="picker" onchange="state.formation=this.value;saveState();renderView('squad')">
+              ${Object.keys(FORMATIONS).map((f) => `<option value="${f}" ${state.formation === f ? "selected" : ""}>خطة ${f}</option>`).join("")}
+            </select>
+            <button class="btn" onclick="autoBuildSquad()">⚡ أفضل تشكيلة</button>
+          </div>
+
+          <div class="pitch-board">
+            ${rows.map((line) => `
+              <div class="pitch-row">
+                ${line.map((slot) => {
+                  const p = state.squad[slot] ? PLAYER_MAP.get(state.squad[slot]) : null;
+                  const labelPos = normalizePos(slot);
+                  return `
+                    <div class="pos-node ${p ? "" : "empty"}" onclick="editingSlot='${slot}';renderView('squad')">
+                      <span class="pos-tag">${labelPos}</span>
+                      ${p
+                        ? `<img class="pos-avatar" src="${p.image || ""}" alt="${p.name}" onerror="this.style.display='none'" />
+                           <div class="pos-ovr">${p.ovr}</div>
+                           <div class="pos-name">${p.name}</div>`
+                        : `<div style="font-size:1.1rem;color:rgba(255,255,255,0.6);">+</div>
+                           <div class="pos-name">اختيار</div>`}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `).join("")}
+          </div>
+
+          ${editingSlot ? `
+            <div class="list-row" style="flex-direction:column;align-items:stretch;background:#111b33;border-color:rgba(247,201,72,0.5);">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:0.84rem;color:var(--gold-soft);">اختر لاعباً لمركز ${editingSlot}</strong>
+                <button class="btn btn-ghost" onclick="assignPlayerToSlot('${editingSlot}', '')">إفراغ الخانة</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;">
+                ${uniqueOwned.map((id) => {
+                  const item = PLAYER_MAP.get(id);
+                  const taken = usedInPitch.has(id) && state.squad[editingSlot] !== id;
+                  return `
+                    <div class="list-row" style="padding:6px 8px;">
+                      <span style="font-size:0.8rem;"><strong>${item.ovr}</strong> • ${item.name} <small style="color:var(--muted)">(${item.pos})</small></span>
+                      <button class="btn" ${taken ? "disabled style='opacity:0.4;cursor:not-allowed'" : ""} onclick="assignPlayerToSlot('${editingSlot}', '${item.id}')">${taken ? "في التشكيلة" : "تعيين"}</button>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          ` : ""}
         `;
         return;
       }
 
-      titleEl.textContent = "COLLECTION";
+      if (viewName === "multiSell") {
+        title.textContent = "MULTI SELL";
+        const counts = {};
+        state.owned.forEach((id) => { counts[id] = (counts[id] || 0) + 1; });
+        const dupes = Object.entries(counts).filter(([, c]) => c > 1);
+        body.innerHTML = `
+          <button class="btn btn-crimson" onclick="sellAllDupes()">بيع جميع البطاقات المكررة (75%)</button>
+          ${dupes.length === 0
+            ? `<div class="list-row"><span style="color:var(--muted)">لا توجد بطاقات مكررة حالياً</span></div>`
+            : dupes.map(([id, c]) => {
+                const p = PLAYER_MAP.get(id);
+                return `<div class="list-row"><span>${p.ovr} ${p.name}</span><strong>x${c - 1} مكرر</strong></div>`;
+              }).join("")}
+        `;
+        return;
+      }
+
+      if (viewName === "achievements") {
+        title.textContent = "PLAYER STATS";
+        const st = getSquadStats();
+        body.innerHTML = `
+          <div class="list-row"><span>تقييم التشكيلة الحالي</span><strong>${st.ovr} OVR • ${st.chem} CHEM</strong></div>
+          <div class="list-row"><span>إجمالي البطاقات المملوكة</span><strong>${state.owned.length}</strong></div>
+          <div class="list-row"><span>الباكدجات المفتوحة</span><strong>${state.packsOpened}</strong></div>
+          <div class="list-row"><span>المقايضات المكتملة</span><strong>${state.tradesDone}</strong></div>
+        `;
+        return;
+      }
+
+      title.textContent = "COLLECTION";
       const ownedSet = new Set(state.owned);
-      const q = searchQ.trim().toLowerCase();
-      const sample = PLAYERS_DB.filter((p) => !q || p.name.toLowerCase().includes(q) || p.nation.toLowerCase().includes(q)).slice(0, 12);
-      bodyEl.innerHTML = `
-        <input class="input" placeholder="ابحث في المجموعة..." value="${searchQ}" oninput="searchQ=this.value;renderModal('collection')" />
-        <div class="card-center-wrap">
-          ${sample.map((p) => {
-            const has = ownedSet.has(p.id);
-            return `<div style="opacity:${has ? 1 : 0.45};display:flex;flex-direction:column;align-items:center;gap:4px;">${createCardByDesign(p, "tots-crimson")}<span>${has ? "✅ مملوك" : "🔒 مقفول"}</span></div>`;
+      const q = searchText.trim().toLowerCase();
+      const list = PLAYERS_DB.filter((p) => !q || p.name.toLowerCase().includes(q) || p.nation.toLowerCase().includes(q)).slice(0, 12);
+      body.innerHTML = `
+        <input class="field" placeholder="ابحث في المجموعة..." value="${searchText}" oninput="searchText=this.value;renderView('collection')" />
+        <div class="cards-strip">
+          ${list.map((p) => {
+            const own = ownedSet.has(p.id);
+            return `
+              <div class="mini-wrap" style="opacity:${own ? 1 : 0.45}">
+                ${createCardHTML(p)}
+                <span style="font-size:0.76rem;font-weight:800;">${own ? "✅ مملوك" : "🔒 غير مملوك"}</span>
+              </div>
+            `;
           }).join("")}
         </div>
       `;
     }
 
-    document.querySelectorAll(".tile[data-modal]").forEach((tile) => {
-      tile.addEventListener("click", () => openModal(tile.dataset.modal));
+    document.querySelectorAll(".mode-card[data-open]").forEach((el) => {
+      el.addEventListener("click", () => openSheet(el.dataset.open));
     });
 
-    document.getElementById("goatsBox").addEventListener("click", () => openModal("goats"));
-    document.getElementById("collectionBar").addEventListener("click", () => openModal("collection"));
-    document.getElementById("adRewardBtn").addEventListener("click", claimFreeCoins);
-    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("homeCardSlot").addEventListener("click", () => openSheet("goats"));
+    document.getElementById("openDexCard").addEventListener("click", () => openSheet("collection"));
+    document.getElementById("nextFeaturedBtn").addEventListener("click", () => {
+      state.featuredIdx = (state.featuredIdx + 1) % FEATURED.length;
+      saveState();
+    });
+    document.getElementById("quickAddCoins").addEventListener("click", () => {
+      state.coins += 50000;
+      saveState();
+      showToast("+50,000 عملة");
+    });
+    document.getElementById("rewardBtn").addEventListener("click", () => {
+      state.coins += 50000;
+      saveState();
+      showToast("+50,000 عملة تمت إضافتها!");
+    });
+    document.getElementById("closeSheetBtn").addEventListener("click", closeSheet);
     document.getElementById("modalBackdrop").addEventListener("click", (e) => {
-      if (e.target === e.currentTarget) closeModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && currentModal) closeModal();
+      if (e.target === e.currentTarget) closeSheet();
     });
 
-    renderPlayerWithDesign(FEATURED[3], "tots-crimson", "homeCardContainer");
-    updateHUD();
+    refreshHUD();
   </script>
 </body>
 </html>
