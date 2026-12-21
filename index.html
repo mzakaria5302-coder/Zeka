@@ -7,7 +7,7 @@
   <!-- ضع كود شبكة الإعلانات الحقيقي (مثل Google AdSense) هنا بعد الموافقة على موقعك -->
   <style>
     :root {
-      --bg-overlay: rgba(8, 12, 22, 0.56);
+      --bg-overlay: rgba(8, 12, 22, 0.52);
       --tile-grad: linear-gradient(135deg, rgba(14, 116, 144, 0.88), rgba(29, 78, 216, 0.88));
       --border: rgba(255, 255, 255, 0.28);
       --gold: #f5c542;
@@ -34,7 +34,7 @@
       padding: 12px;
     }
 
-    /* كود التصميم كما أرسلته مع قص وتناسق أوضح لصورة اللاعب */
+    /* كود التصميم كما أرسلته */
     .card-tots-crimson {
       position: relative;
       width: 340px;
@@ -61,12 +61,9 @@
       border-radius: 22px 22px 82px 82px;
       border: 1.5px solid rgba(255, 215, 120, 0.65);
       pointer-events: none;
-      z-index: 4;
     }
 
     .tots-banner-top {
-      position: relative;
-      z-index: 3;
       text-align: center;
       font-size: 11px;
       letter-spacing: 2px;
@@ -78,7 +75,7 @@
 
     .card-header {
       position: relative;
-      z-index: 3;
+      z-index: 2;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -125,25 +122,18 @@
     .player-img-wrap {
       position: relative;
       z-index: 2;
-      width: 220px;
       height: 235px;
-      margin: -22px auto 0;
       display: flex;
       justify-content: center;
       align-items: flex-end;
-      overflow: hidden;
-      border-radius: 26px 26px 12px 12px;
-      -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+      margin-top: -16px;
     }
 
     .player-img {
-      width: 100%;
-      height: 100%;
       max-height: 245px;
-      object-fit: cover;
-      object-position: 50% 8%;
-      filter: contrast(1.06) saturate(1.08) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.65));
+      max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.65));
     }
 
     .player-name {
@@ -424,10 +414,10 @@
     }
 
     .slot-box img {
-      width: 62px;
-      height: 62px;
+      width: 58px;
+      height: 58px;
       object-fit: cover;
-      object-position: 50% 8%;
+      object-position: 50% 6%;
       border-radius: 8px;
       margin: 0 auto;
     }
@@ -588,7 +578,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // الدالة تستقبل بيانات أي لاعب وكود التصميم كما أرسلتها
     function createCardByDesign(player, designCode = "tots-crimson") {
       const designs = {
         "tots-crimson": "card-tots-crimson"
@@ -638,7 +627,7 @@
     const NATIONS = ["BRA", "ARG", "FRA", "ESP", "ENG", "PRT", "DEU", "ITA", "NLD", "EGY", "MAR", "NOR"];
     const CLUBS = ["Real Madrid", "FC Barcelona", "Manchester City", "Liverpool", "Arsenal", "Bayern Munich", "Inter Milan", "PSG", "AC Milan", "Juventus"];
     const POSITIONS = ["ST", "LW", "RW", "CAM", "CM", "CDM", "LB", "CB", "RB", "GK"];
-    const STORAGE_KEY = "goats_single_screen_v16";
+    const STORAGE_KEY = "goats_single_screen_v15";
 
     function generatePlayers() {
       const arr = [...FEATURED];
